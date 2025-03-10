@@ -13,7 +13,7 @@
       <% topics.each do |topic| %>
         <tr>
           <td>
-            <%= topic.name %>
+            <%= link_to topic.name, [:admin, topic], class: 'text-dark text-decoration-none' %>
             <% if topic.parent.present? %>
               <small class='text-muted d-block'><%= topic.label %></small>
             <% end %>

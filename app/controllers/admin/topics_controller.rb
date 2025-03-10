@@ -1,12 +1,13 @@
 class Admin::TopicsController < Admin::BaseController
+  add_breadcrumb "Topics", :admin_topics_path
   before_action :set_topic, only: %i[ show edit update destroy ]
 
   def index
-    @parent        = Topic.find(params[:parent])         if params[:parent].present?
     @topics        = Topic.all
+    @parent        = Topic.find(params[:parent])         if params[:parent].present?
+    @topics        = @topics.where(parent: @parent)      if @parent.present?
     @topics        = @topics.send(params[:scope])        if params[:scope].present?
-    @topics        = @topics.where(parent: @parent.id)   if @parent.present?
-    @topics        = @topics.contains(params[:q]) if params[:q].present?
+    @topics        = @topics.contains(params[:q])        if params[:q].present?
     @pagy, @topics = pagy(@topics)
     
     respond_to do |format|
@@ -20,9 +21,11 @@ class Admin::TopicsController < Admin::BaseController
 
   def new
     @topic = Topic.new
+    add_breadcrumb 'New', new_admin_topic_path(@topic)
   end
 
   def edit
+    add_breadcrumb 'Edit', edit_admin_topic_path(@topic)
   end
 
   def create
@@ -58,6 +61,7 @@ class Admin::TopicsController < Admin::BaseController
   private
     def set_topic
       @topic = Topic.find(params.expect(:id))
+      add_breadcrumb @topic.name, admin_topic_path(@topic)
     end
 
     def topic_params

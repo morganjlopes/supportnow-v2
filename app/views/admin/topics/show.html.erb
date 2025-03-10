@@ -3,4 +3,23 @@
   <%= render 'admin/topics/actions', topic: @topic %>
 <% end %>
 
-<%= render @topic %>
+<div class='row'>
+  <div class='col-sm-8'>
+    <ul class="nav nav-tabs mb-3">
+      <li class="nav-item">
+        <%= link_to 'Details', url_for(), class: "nav-link #{'active' if params[:content].nil?}" %>
+      </li>
+      <li class="nav-item">
+        <%= link_to 'Subtopics', url_for(content: 'subtopics'), class: "nav-link #{'active' if params[:content] == 'subtopics'}" %>
+      </li>
+    </ul>
+
+    <% if params[:content].nil? %>
+      <%= render @topic %>
+    <% elsif params[:content] == 'subtopics' %>
+      <%= render 'table', topics: @topic.subtopics %>
+    <% end %>
+  </div>
+  <div class='col-sm-4'>
+  </div>
+</div>

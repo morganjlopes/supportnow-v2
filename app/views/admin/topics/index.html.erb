@@ -6,33 +6,7 @@
   <% end %>
 <% end %>
 
-<div class='bg-light p-3 mb-3'>
-  <div class='row'>
-    <div class='col-sm-6'>
-      <p class='pt-2 mb-0 text-muted'>
-        <%== pagy_info(@pagy, item_name: 'Topic'.pluralize(@pagy.count)) %>
-        <%= params[:q].present? ? "with '#{params[:q]}'" : '' %>
-      </p>
-    </div>
-    <div class='col-sm-6'>
-      <ul class='list-inline float-end d-flex mb-0'>
-        <li class='list-inline-item'>
-          <%= render 'shared/search', url: url_for() %>
-        </li>
-        <li class='list-inline-item'>
-          <%= render 'shared/button_filter', filter_options: Topic.filter_options %>
-        </li>
-        <li class='list-inline-item'>
-          <%= link_to url_for(format: :csv), class: 'btn btn-outline-secondary' do %>
-            <i class="fa-regular fa-download me-1"></i>
-            Download
-          <% end %>
-        </li>
-      </ul>
-    </div>
-  </div>
-</div>
+<%= render 'admin/shared/index_menu', item_name: 'Topic', filter_options: Topic.filter_options %>
 
 <%= render 'table', topics: @topics %>
 
-<%= render 'shared/pagination' %>

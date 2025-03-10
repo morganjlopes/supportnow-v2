@@ -10,7 +10,7 @@
     <div class="container-fluid">
       <div class="row flex-nowrap">
         <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 bg-light border-end">
-          <div class="d-flex flex-column align-items-center align-items-sm-start pt-3 text-white min-vh-100 sticky-top" style='top: 4rem;'>
+          <div class="d-flex flex-column align-items-center align-items-sm-start pt-3 text-white min-vh-100" style='top: 4rem;'>
             <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start w-100" id="menu">
               <li class="nav-item w-100">
                 <%= link_to admin_topics_path, class: "nav-link active d-block text-white" do %>
@@ -35,6 +35,16 @@
           <div id='main'>
             <%= yield %>
           </div>
+
+          <% if params[:action] == 'index' %>
+            <%= render 'shared/pagination' %>
+          <% else %>
+            <div class='sticky-bottom pb-2'>
+              <nav aria-label="breadcrumb" class='breadcrumb bg-white shadow rounded p-3'>
+                <%= render_breadcrumbs tag: :li, separator: "/" %>
+              </nav>
+            </div>
+          <% end %>
 
           <%= render 'layouts/footer' %>
         </div>

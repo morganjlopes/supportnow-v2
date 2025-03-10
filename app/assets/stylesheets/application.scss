@@ -11,6 +11,10 @@ td {
   vertical-align: middle;
 }
 
+a {
+  color: var(--color-tertiary);
+}
+
 #main {
   min-height: 80vh;
 }
@@ -91,5 +95,21 @@ trix-editor,
   }
   .dropdown-divider {
     margin: 0;
+  }
+}
+
+.breadcrumb {
+  margin-bottom: 0px;
+  li {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+    color: #ccc;
+    a {
+      color: var(--bs-secondary);
+      text-decoration: none;
+    }
+  }
+  li:first-child{
+    padding-left: 0;
   }
 }

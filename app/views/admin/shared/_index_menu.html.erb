@@ -1,0 +1,23 @@
+<div class='bg-light p-3 mb-3'>
+  <div class='row'>
+    <div class='col-sm-6'>
+      <p class='pt-2 mb-0 text-muted'>
+        <%== pagy_info(@pagy, item_name: (item_name || 'Record').pluralize(@pagy.count)) %>
+        <%= params[:q].present? ? "with '#{params[:q]}'" : '' %>
+      </p>
+    </div>
+    <div class='col-sm-6'>
+      <ul class='list-inline float-end d-flex mb-0'>
+        <li class='list-inline-item'>
+          <%= render 'shared/search', url: url_for() %>
+        </li>
+        <li class='list-inline-item'>
+          <%= render 'shared/button_filter', filter_options: (filter_options || {}) %>
+        </li>
+        <li class='list-inline-item'>
+          <%= render 'shared/button_download' %>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -91,6 +91,8 @@ GEM
       popper_js (>= 2.11.8, < 3)
     brakeman (7.0.0)
       racc
+    breadcrumbs_on_rails (4.1.0)
+      railties (>= 5.0)
     builder (3.3.0)
     capybara (3.40.0)
       addressable
@@ -434,6 +436,7 @@ DEPENDENCIES
   bootsnap
   bootstrap (~> 5.3.3)
   brakeman
+  breadcrumbs_on_rails
   capybara
   dartsass-rails
   debug

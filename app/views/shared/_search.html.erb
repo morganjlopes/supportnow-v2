@@ -5,7 +5,7 @@
   <%= hidden_field_tag :parent, params[:parent] if params[:parent].present? %>
 
   <input name='q' value='<%= params[:q] %>' class="form-control submit-admin-search" type="search" placeholder="" aria-label="Search">
-  <button class="<%= button_classes %>" type="button" id="button-addon2">
+  <button class="<%= button_classes %>" type="submit">
     <i class="fa-regular fa-search"></i>
     Search
   </button>
