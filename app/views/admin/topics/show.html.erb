@@ -10,7 +10,7 @@
         <%= link_to 'Details', url_for(), class: "nav-link #{'active' if params[:content].nil?}" %>
       </li>
       <li class="nav-item">
-        <%= link_to 'Subtopics', url_for(content: 'subtopics'), class: "nav-link #{'active' if params[:content] == 'subtopics'}" %>
+        <%= link_to 'Subordinates', url_for(content: 'subordinates'), class: "nav-link #{'active' if params[:content] == 'subordinates'}" %>
       </li>
       <li class="nav-item">
         <%= link_to 'Change Log', url_for(content: 'change_log'), class: "nav-link #{'active' if params[:content] == 'change_log'}" %>
@@ -19,8 +19,8 @@
 
     <% if params[:content].nil? %>
       <%= render @topic %>
-    <% elsif params[:content] == 'subtopics' %>
-      <%= render 'table', topics: @topic.subtopics %>
+    <% elsif params[:content] == 'subordinates' %>
+      <%= render 'table', topics: @topic.subordinates %>
     <% elsif params[:content] == 'change_log' %>
       <%= render 'admin/audits/accordion', auditable: @topic %>
     <% end %>

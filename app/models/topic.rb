@@ -7,14 +7,14 @@ class Topic < ApplicationRecord
 
   belongs_to :parent, class_name: "Topic", optional: true
   
-  has_many :subtopics, class_name: "Topic", foreign_key: :parent_id
+  has_many :subordinates, class_name: "Topic", foreign_key: :parent_id
   
   has_rich_text :description
 
   default_scope { order(:position, :name) }
   scope :primary,        -> { where(parent_id: nil) }
-  scope :subtopics,      -> { where.not(parent_id: nil) }
-  scope :with_subtopics, -> { includes(:subtopics).where.not(subtopics: { id: nil }) }
+  scope :subordinates,      -> { where.not(parent_id: nil) }
+  scope :with_subordinates, -> { includes(:subordinates).where.not(subordinates: { id: nil }) }
   
   validates :name, presence: true, uniqueness: true
 
@@ -52,8 +52,8 @@ class Topic < ApplicationRecord
     {
       'All'        => nil,
       'Primary'    => 'primary',
-      'Subtopics'  => 'subtopics',
-      'By Primary' => Topic.primary.with_subtopics
+      'Subordinates'  => 'subordinates',
+      'By Primary' => Topic.primary.with_subordinates
     }
   end
 end

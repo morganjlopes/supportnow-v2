@@ -63,6 +63,6 @@ document.addEventListener('turbo:load', () => {
       dropdownMenu.appendChild(listItem);
     });
   } else if (shortcutMenu) {
-    shortcutMenu.style.display = "none";
+    shortcutMenu.remove(); // Remove the shortcut menu if there are no elements with ⌘
   }
 })

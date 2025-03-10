@@ -1,13 +1,15 @@
 # WIP
 - javascript (no CDN for bootstrap)
+- track audit on rich_text
 
 # extend FriendlyId
 # friendly_id :name, use: :slugged
 
 UserTag (@username)
+===
 
-rails g scaffold Topic name:string slug:string position:integer uuid:uuid
-add_reference :topics, :parent, index: true, foreign_key: { to_table: :topics }
+Note 
+===
 
 rails g scaffold Location name:string abbreviation:string location_type:string slug:string uuid:uuid
 
@@ -19,6 +21,10 @@ location_type (country, state, city, neighborhood)
 slug
 uuid
 
+===
+
+rails g scaffold Topic name:string slug:string position:integer uuid:uuid
+add_reference :topics, :parent, index: true, foreign_key: { to_table: :topics }
 
 Topic
 name

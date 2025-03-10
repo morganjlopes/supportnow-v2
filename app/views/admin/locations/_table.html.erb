@@ -1,0 +1,29 @@
+<% if locations.empty? %>
+  <p class='p-3'>No locations found</p>
+<% else %>
+  <table id="locations" class='table'>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th class='text-center'>Subordinates</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% locations.each do |location| %>
+        <tr>
+          <td>
+            <%= link_to location.name, [:admin, location], class: 'text-dark text-decoration-none' %>
+            <% if location.parent.present? %>
+              <small class='text-muted d-block'><%= location.label %></small>
+            <% end %>
+          </td>
+          <td><%= location.location_type %></td>
+          <td class='text-center'><%= location.subordinates.count %></td>
+          <td class='text-end'><%= render 'actions', location: location %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

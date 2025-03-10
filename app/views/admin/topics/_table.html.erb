@@ -5,7 +5,7 @@
     <thead>
       <tr>
         <th>Name</th>
-        <th class='text-center'>Subtopics</th>
+        <th class='text-center'>Subordinates</th>
         <th></th>
       </tr>
     </thead>
@@ -18,7 +18,7 @@
               <small class='text-muted d-block'><%= topic.label %></small>
             <% end %>
           </td>
-          <td class='text-center'><%= topic.subtopics.count %></td>
+          <td class='text-center'><%= topic.subordinates.count %></td>
           <td class='text-end'><%= render 'actions', topic: topic %></td>
         </tr>
       <% end %>

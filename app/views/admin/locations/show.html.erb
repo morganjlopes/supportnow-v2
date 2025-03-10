@@ -1,0 +1,29 @@
+<% content_for :title, @location.name %>
+<% content_for :page_actions do %>
+  <%= render 'admin/locations/actions', location: @location %>
+<% end %>
+
+<div class='row'>
+  <div class='col-sm-8'>
+    <% tabs = [
+      { name: 'Details', key: nil, partial: @location },
+      { name: 'Subordinates', key: 'subordinates', partial: 'table', locals: { locations: @location.subordinates } },
+      { name: 'Change Log', key: 'change_log', partial: 'admin/audits/accordion', locals: { auditable: @location } }
+    ] %>
+
+    <ul class="nav nav-tabs mb-3">
+      <% tabs.each do |tab| %>
+        <li class="nav-item">
+          <%= link_to tab[:name], url_for(content: tab[:key]), class: "nav-link #{'active' if params[:content] == tab[:key]}" %>
+        </li>
+      <% end %>
+    </ul>
+
+    <% active_tab = tabs.find { |tab| params[:content] == tab[:key] } || tabs.first %>
+    <%= render active_tab[:partial], active_tab[:locals] || {} %>
+
+  </div>
+  <div class='col-sm-4'>
+  </div>
+</div>
+

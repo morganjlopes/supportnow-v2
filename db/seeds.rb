@@ -14,7 +14,7 @@ topic_legal          = Topic.create(name: 'Legal')
 topic_family         = Topic.create(name: 'Family')
 
 topic_memorial = Topic.create(name: "Memorial")
-topic_memorial.subtopics.create([
+topic_memorial.subordinates.create([
   { name: 'Suicide' },
   { name: 'Adolescent' },
   { name: 'Spouse' },
@@ -22,7 +22,7 @@ topic_memorial.subtopics.create([
 ])
 
 topic_medical  = Topic.create(name: 'Medical')
-topic_medical.subtopics.create([
+topic_medical.subordinates.create([
   { name: 'Cancer' },
   { name: 'Near Drowning' },
   { name: 'Stroke' },
@@ -30,7 +30,7 @@ topic_medical.subtopics.create([
 ])
 
 topic_emergency = Topic.create(name: 'Emergency')
-topic_emergency.subtopics.create([
+topic_emergency.subordinates.create([
   { name: 'Accident' },
   { name: 'Fire' },
   { name: 'Flood' },
@@ -47,7 +47,7 @@ topic_emergency.subtopics.create([
 ])
 
 topic_faith          = Topic.create(name: 'Faith')
-topic_faith.subtopics.create([
+topic_faith.subordinates.create([
   { name: 'Judaism' },
   { name: 'Christianity' },
   { name: 'Buddhism' },
@@ -63,7 +63,7 @@ topic_faith.subtopics.create([
 ])
 
 topic_events         = Topic.create(name: 'Events')
-topic_events.subtopics.create([
+topic_events.subordinates.create([
   { name: 'Birthday' },
   { name: 'Potluck' },
   { name: 'Wedding' },
@@ -74,7 +74,7 @@ topic_events.subtopics.create([
 ])
 
 topic_sports         = Topic.create(name: 'Sports')
-topic_sports.subtopics.create([
+topic_sports.subordinates.create([
   { name: 'Baseball' },
   { name: 'Basketball' },
   { name: 'Football' },
@@ -108,7 +108,7 @@ topic_sports.subtopics.create([
 ])
 
 topic_military       = Topic.create(name: 'Military & First Responders')
-topic_military.subtopics.create([
+topic_military.subordinates.create([
   { name: 'Army' },
   { name: 'Navy' },
   { name: 'Air Force' },
@@ -121,3 +121,60 @@ topic_military.subtopics.create([
   { name: 'EMT' },
   { name: 'Paramedics' },
 ])
+
+puts "Creating Locations"
+
+location_usa = Location.create(name: 'United States', location_type: :country)
+location_usa.subordinates.create([
+  { name: 'Alabama', location_type: :state },
+  { name: 'Alaska', location_type: :state },
+  { name: 'Arizona', location_type: :state },
+  { name: 'Arkansas', location_type: :state },
+  { name: 'California', location_type: :state },
+  { name: 'Colorado', location_type: :state },
+  { name: 'Connecticut', location_type: :state },
+  { name: 'Delaware', location_type: :state },
+  { name: 'Florida', location_type: :state },
+  { name: 'Georgia', location_type: :state },
+  { name: 'Hawaii', location_type: :state },
+  { name: 'Idaho', location_type: :state },
+  { name: 'Illinois', location_type: :state },
+  { name: 'Indiana', location_type: :state },
+  { name: 'Iowa', location_type: :state },
+  { name: 'Kansas', location_type: :state },
+  { name: 'Kentucky', location_type: :state },
+  { name: 'Louisiana', location_type: :state },
+  { name: 'Maine', location_type: :state },
+  { name: 'Maryland', location_type: :state },
+  { name: 'Massachusetts', location_type: :state },
+  { name: 'Michigan', location_type: :state },
+  { name: 'Minnesota', location_type: :state },
+  { name: 'Mississippi', location_type: :state },
+  { name: 'Missouri', location_type: :state },
+  { name: 'Montana', location_type: :state },
+  { name: 'Nebraska', location_type: :state },
+  { name: 'Nevada', location_type: :state },
+  { name: 'New Hampshire', location_type: :state },
+  { name: 'New Jersey', location_type: :state },
+  { name: 'New Mexico', location_type: :state },
+  { name: 'New York', location_type: :state },
+  { name: 'North Carolina', location_type: :state },
+  { name: 'North Dakota', location_type: :state },
+  { name: 'Ohio', location_type: :state },
+  { name: 'Oklahoma', location_type: :state },
+  { name: 'Oregon', location_type: :state },
+  { name: 'Pennsylvania', location_type: :state },
+  { name: 'Rhode Island', location_type: :state },
+  { name: 'South Carolina', location_type: :state },
+  { name: 'South Dakota', location_type: :state },
+  { name: 'Tennessee', location_type: :state },
+  { name: 'Texas', location_type: :state },
+  { name: 'Utah', location_type: :state },
+  { name: 'Vermont', location_type: :state },
+  { name: 'Virginia', location_type: :state },
+  { name: 'Washington', location_type: :state },
+  { name: 'West Virginia', location_type: :state },
+  { name: 'Wisconsin', location_type: :state },
+  { name: 'Wyoming', location_type: :state },
+])
+

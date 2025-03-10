@@ -68,6 +68,7 @@ class Admin::TopicsController < Admin::BaseController
       params.expect(topic: [
         :name,
         :description,
+        :parent_id,
         :slug,
         :position,
       ])
