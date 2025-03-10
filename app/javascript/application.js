@@ -28,12 +28,32 @@ document.addEventListener('turbo:load', () => {
         downloadButton.click(); // Simulate a button click
       }
     }
+
+    // Detect Cmd + → (Mac) or Ctrl + → (Windows/Linux)
+    if ((event.metaKey || event.ctrlKey) && event.key === "ArrowRight") {
+      event.preventDefault(); // Prevent default browser behavior (e.g., navigating history)
+
+      let nextButton = document.querySelector(".pagination li:last-child a"); // Update the selector if needed
+      if (nextButton) {
+        nextButton.click(); // Trigger a click on the next button
+      }
+    }
+
+    // Detect Cmd + ← (Mac) or Ctrl + ← (Windows/Linux)
+    if ((event.metaKey || event.ctrlKey) && event.key === "ArrowLeft") {
+      event.preventDefault(); // Prevent default browser behavior (e.g., navigating history)
+
+      let prevButton = document.querySelector(".pagination li:first-child a"); // Update the selector if needed
+      if (prevButton) {
+        prevButton.click(); // Trigger a click on the previous button
+      }
+    }
   });
 
   let elementsWithCommand = document.querySelectorAll("[title*='⌘']"); // Find all elements with ⌘ in title
+  let shortcutMenu        = document.getElementById("keyboardShortcutMenu");
   let dropdownMenu        = document.querySelector("#keyboardShortcutMenu .dropdown-menu"); // Get the dropdown menu
   
-  console.log(dropdownMenu)
   if (elementsWithCommand.length > 0 && dropdownMenu) {
     elementsWithCommand.forEach(el => {
       let listItem = document.createElement("li");
@@ -41,10 +61,8 @@ document.addEventListener('turbo:load', () => {
 
       listItem.innerHTML = `<div class="px-3 mb-2">${shortcutTitle}</div>`;
       dropdownMenu.appendChild(listItem);
-      console.log(shortcutTitle)
     });
-  } else {
-    // hide the dropdown menu if no shortcuts are found
-    dropdownMenu.style.display = "none";
+  } else if (shortcutMenu) {
+    shortcutMenu.style.display = "none";
   }
 })
