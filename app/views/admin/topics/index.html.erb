@@ -1,0 +1,34 @@
+<% content_for :title, "Topics" %>
+
+<h1>Topics</h1>
+
+<%= link_to "New topic", new_admin_topic_path, class: 'btn btn-primary' %>
+
+<ul class="nav nav-pills">
+  <% {
+    'All' => nil,
+    'Primary' => 'primary',
+    'Subtopics' => 'subtopics',
+    'Topics' => Topic.primary
+  }.each do |label, scope| %>
+    <% if scope.present? && scope.class != String %>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Topics</a>
+        <ul class="dropdown-menu">
+          <% scope.each do |scope_item| %>
+            <li>
+              <%= link_to scope_item.name, url_for(scope: scope_item), class: 'dropdown-item' %>
+            </li>
+          <% end %>
+        </ul>
+      </li>
+    <% else %>
+      <li class="nav-item">
+        <%= link_to label, url_for(scope: scope), class: "nav-link #{'active' if params[:scope] == scope }" %>
+      </li>
+    <% end %>
+  <% end %>
+</ul>
+
+<%= render 'table', topics: @topics %>
+

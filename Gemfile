@@ -42,6 +42,7 @@ gem "image_processing", "~> 1.2"
 gem 'simple_form'
 gem 'friendly_id', '~> 5.5.0'
 gem 'rails-settings-cached'
+gem 'jquery-rails'
 gem 'dartsass-rails'
 gem 'bootstrap', '~> 5.3.3'
 

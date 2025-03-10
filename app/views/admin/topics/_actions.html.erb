@@ -1,0 +1,17 @@
+<div class="dropdown">
+  <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="fa-solid fa-ellipsis me-1"></i> Actions
+  </button>
+  <ul class="dropdown-menu">
+    <li>
+      <%= link_to 'Edit', edit_admin_topic_path(topic), class: 'dropdown-item' %>
+    </li>
+    <li>
+      <%= link_to 'View', admin_topic_path(topic), class: 'dropdown-item' %> 
+    </li>
+    <li><hr class="dropdown-divider"></li>
+    <li>
+      <%= link_to 'Delete', admin_topic_path(topic), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item' %>
+    </li>
+  </ul>
+</div>
