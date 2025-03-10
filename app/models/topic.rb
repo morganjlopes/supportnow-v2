@@ -1,4 +1,5 @@
 class Topic < ApplicationRecord
+  include EnsureUuid
   extend FriendlyId
   friendly_id :name
 
