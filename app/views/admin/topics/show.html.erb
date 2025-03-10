@@ -5,25 +5,22 @@
 
 <div class='row'>
   <div class='col-sm-8'>
+    <% tabs = [
+      { name: "#{icon('attributes', 'me-1')} Details", key: nil, partial: @topic },
+      { name: "#{icon('subordinates', 'me-1')} Subordinates", key: 'subordinates', partial: 'table', locals: { topics: @topic.subordinates } },
+      { name: "#{icon('changelog', 'me-1')} Change Log", key: 'change_log', partial: 'admin/audits/accordion', locals: { auditable: @topic } }
+    ] %>
+
     <ul class="nav nav-tabs mb-3">
-      <li class="nav-item">
-        <%= link_to 'Details', url_for(), class: "nav-link #{'active' if params[:content].nil?}" %>
-      </li>
-      <li class="nav-item">
-        <%= link_to 'Subordinates', url_for(content: 'subordinates'), class: "nav-link #{'active' if params[:content] == 'subordinates'}" %>
-      </li>
-      <li class="nav-item">
-        <%= link_to 'Change Log', url_for(content: 'change_log'), class: "nav-link #{'active' if params[:content] == 'change_log'}" %>
-      </li>
+      <% tabs.each do |tab| %>
+        <li class="nav-item">
+          <%= link_to tab[:name].html_safe, url_for(content: tab[:key]), class: "nav-link #{'active' if params[:content] == tab[:key]}" %>
+        </li>
+      <% end %>
     </ul>
 
-    <% if params[:content].nil? %>
-      <%= render @topic %>
-    <% elsif params[:content] == 'subordinates' %>
-      <%= render 'table', topics: @topic.subordinates %>
-    <% elsif params[:content] == 'change_log' %>
-      <%= render 'admin/audits/accordion', auditable: @topic %>
-    <% end %>
+    <% active_tab = tabs.find { |tab| params[:content] == tab[:key] } || tabs.first %>
+    <%= render active_tab[:partial], active_tab[:locals] || {} %>
   </div>
   <div class='col-sm-4'>
   </div>
