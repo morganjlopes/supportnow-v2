@@ -8,6 +8,12 @@ import 'jquery'
 import 'jquery_ujs'
 
 document.addEventListener('turbo:load', () => {
+
+  const elements = document.querySelectorAll('.choicesSelect');
+  elements.forEach(element => {
+    new Choices(element);
+  });
+
   document.addEventListener("keydown", function (event) {
     // Detect Cmd + K on Mac or Ctrl + K on Windows/Linux
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {

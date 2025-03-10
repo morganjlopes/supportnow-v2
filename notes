@@ -2,6 +2,9 @@
 - javascript (no CDN for bootstrap)
 - track audit on rich_text
 
+# DOCS
+- keyboard shortcuts
+
 # extend FriendlyId
 # friendly_id :name, use: :slugged
 

@@ -20,9 +20,42 @@ a {
 }
 
 trix-editor,
-.form-control {
+.form-control,
+.choices__inner {
   border-color: var(--bs-secondary);
   border-radius: var(--bs-border-radius);
+  background-color: white;
+  font-size: 14px;
+}
+
+.choices[data-type*=select-one] .choices__inner {
+  padding-bottom: 0.75rem;
+  border-radius: var(--bs-border-radius);
+}
+
+.choices__inner,
+.field .form-control {
+  min-height: inherit;
+  padding: 0.75rem;
+  padding: 0.75rem;
+}
+
+.is-focused {
+  border-radius: var(--bs-border-radius);
+  border-color: $focus-ring-color; /* Desired border color on focus */
+  box-shadow: 0 0 0 0.2rem $focus-ring-color; /* Desired shadow effect */
+}
+
+.choices__list--dropdown {
+  height: 250px;
+}
+
+.choicesSelect {
+  padding: 12px;
+}
+
+.choices__list--single {
+  padding: 0px;
 }
 
 .trix-inset-editor {
