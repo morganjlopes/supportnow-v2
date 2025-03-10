@@ -1,31 +1,124 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
   hello: "Hello world"
+  icons:
+    search: 'fa-light fa-search'
+    filter: 'fa-light fa-filter'
+    download: 'fa-light fa-download'
+    ellipsis: 'fa-light fa-ellipsis-v'
+    edit: 'fa-light fa-edit'
+    delete: 'fa-light fa-trash-alt'
+    add: 'fa-light fa-plus'
+    show: 'fa-light fa-eye'
+    changelog: 'fa-light fa-code-compare'
+    subordinates: 'fa-light fa-sitemap'
+    attributes: 'fa-light fa-circle-info'
+    command: 'fa-light fa-command'
+    messages: 'fa-light fa-messages'
+    notifications: 'fa-light fa-bell'
+    locations: 'fa-light fa-map-location'
+    topics: 'fa-light fa-book'
+  topics:
+    accident:
+      icon: 'fa-light fa-person-falling-burst'
+    adolescent:
+      icon: 'fa-light fa-child'
+    animal:
+      icon: 'fa-light fa-paw'
+    community:
+      icon: 'fa-light fa-chart-network'
+    competition:
+      icon: 'fa-light fa-trophy'
+    creative:
+      icon: 'fa-light fa-palette'
+    education:
+      icon: 'fa-light fa-graduation-cap'
+    emergency:
+      icon: 'fa-light fa-siren-on'
+    environmental:
+      icon: 'fa-light fa-leaf'
+    events:
+      icon: 'fa-light fa-calendar'
+    faith:
+      icon: 'fa-light fa-praying-hands'
+    family:
+      icon: 'fa-light fa-people-roof'
+    legal:
+      icon: 'fa-light fa-scale-unbalanced'
+    medical:
+      icon: 'fa-light fa-hospital'
+    memorial:
+      icon: 'fa-light fa-candle-holder'
+    military-first-responders:
+      icon: 'fa-light fa-person-military-rifle'
+    organizations:
+      icon: 'fa-light fa-briefcase'
+    sports:
+      icon: 'fa-light fa-wreath-laurel'
+    travel:
+      icon: 'fa-light fa-person-walking-luggage'
+    volunteer:
+      icon: 'fa-light fa-hands-heart'
+    wishes:
+      icon: 'fa-light fa-star-shooting'
+    air-force:
+      icon: 'fa-light fa-jet-fighter-up'
+    navy:
+      icon: 'fa-light fa-anchor'
+    avalanche:
+      icon: 'fa-light fa-hill-avalanche'
+    anniversary:
+      icon: 'fa-light fa-heart'
+    baseball:
+      icon: 'fa-light fa-baseball'
+    basketball:
+      icon: 'fa-light fa-basketball'
+    birthday:
+      icon: 'fa-light fa-birthday-cake'
+    cancer:
+      icon: 'fa-light fa-ribbon'
+    boxing:
+      icon: 'fa-light fa-boxing-glove'
+    bowling:
+      icon: 'fa-light fa-bowling-ball'
+    billiards:
+      icon: 'fa-light fa-pool-8-ball'
+    cycling:
+      icon: 'fa-light fa-person-biking'
+    earthquake:
+      icon: 'fa-light fa-house-crack'
+    fire:
+      icon: 'fa-light fa-fire'
+    drought:
+      icon: 'fa-light fa-sun-plant-wilt'
+    disability:
+      icon: 'fa-light fa-wheelchair'
+    fishing:
+      icon: 'fa-light fa-fishing-rod'
+    flood:
+      icon: 'fa-light fa-house-water'
+    golf:
+      icon: 'fa-light fa-golf-ball'
+    pickle-ball:
+      icon: 'fa-light fa-pickleball'
+    tsunami:
+      icon: 'fa-light fa-house-tsunami'
+    cheerleading:
+      icon: 'fa-light fa-megaphone'
+    christianity:
+      icon: 'fa-light fa-bible'
+    coast-guard:
+      icon: 'fa-light fa-ship'
+    police:
+      icon: 'fa-light fa-user-police'
+    firefighters:
+      icon: 'fa-light fa-fire-extinguisher'
+    paramedics:
+      icon: 'fa-light fa-ambulance'
+    veterans:
+      icon: 'fa-light fa-medal'
+    army:
+      icon: 'fa-light fa-person-military-pointing'
+    marines:
+      icon: 'fa-light fa-person-military-rifle'
+    emt:
+      icon: 'fa-light fa-bandage'

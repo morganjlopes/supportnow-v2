@@ -6,15 +6,15 @@
 <div class='row'>
   <div class='col-sm-8'>
     <% tabs = [
-      { name: 'Details', key: nil, partial: @location },
-      { name: 'Subordinates', key: 'subordinates', partial: 'table', locals: { locations: @location.subordinates } },
-      { name: 'Change Log', key: 'change_log', partial: 'admin/audits/accordion', locals: { auditable: @location } }
+      { name: "#{icon('attributes', 'me-1')} Details", key: nil, partial: @location },
+      { name: "#{icon('subordinates', 'me-1')} Subordinates", key: 'subordinates', partial: 'table', locals: { locations: @location.subordinates } },
+      { name: "#{icon('changelog', 'me-1')} Change Log", key: 'change_log', partial: 'admin/audits/accordion', locals: { auditable: @location } }
     ] %>
 
     <ul class="nav nav-tabs mb-3">
       <% tabs.each do |tab| %>
         <li class="nav-item">
-          <%= link_to tab[:name], url_for(content: tab[:key]), class: "nav-link #{'active' if params[:content] == tab[:key]}" %>
+          <%= link_to tab[:name].html_safe, url_for(content: tab[:key]), class: "nav-link #{'active' if params[:content] == tab[:key]}" %>
         </li>
       <% end %>
     </ul>

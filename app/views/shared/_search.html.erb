@@ -6,7 +6,7 @@
   
   <input id='searchInput' name='q' value='<%= params[:q] %>' class="form-control submit-admin-search" type="search" placeholder="⌘K" aria-label="Search">
   <button class="<%= button_classes %>" type="submit">
-    <i class="fa-regular fa-search"></i>
+    <%= icon('search', 'me-1') %>
     Search
   </button>
 </form>

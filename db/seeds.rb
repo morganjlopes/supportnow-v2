@@ -105,6 +105,7 @@ topic_sports.subordinates.create([
   { name: 'Fishing' },
   { name: 'Hunting' },
   { name: 'Horseback Riding' },
+  { name: 'Pickle Ball' },
 ])
 
 topic_military       = Topic.create(name: 'Military & First Responders')
@@ -114,7 +115,6 @@ topic_military.subordinates.create([
   { name: 'Air Force' },
   { name: 'Marines' },
   { name: 'Coast Guard' },
-  { name: 'National Guard' },
   { name: 'Veterans' },
   { name: 'Firefighters' },
   { name: 'Police' },

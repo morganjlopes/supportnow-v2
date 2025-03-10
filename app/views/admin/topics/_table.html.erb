@@ -4,6 +4,7 @@
   <table id="topics" class='table'>
     <thead>
       <tr>
+        <th width='20'></th>
         <th>Name</th>
         <th class='text-center'>Subordinates</th>
         <th></th>
@@ -12,6 +13,9 @@
     <tbody>
       <% topics.each do |topic| %>
         <tr>
+          <td class='text-center'>
+            <i class='<%= t("topics.#{topic.slug}.icon") %>'></i>
+          </td>
           <td>
             <%= link_to topic.name, [:admin, topic], class: 'text-dark text-decoration-none' %>
             <% if topic.parent.present? %>
