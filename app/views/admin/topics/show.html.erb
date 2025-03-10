@@ -1,10 +1,5 @@
-<p style="color: green"><%= notice %></p>
-
+<% content_for :title, @topic.name %>
+<% content_for :page_actions do %>
+  <%= render 'admin/topics/actions', topic: @topic %>
+<% end %>
 <%= render @topic %>
-
-<div>
-  <%= link_to "Edit this topic", edit_topic_path(@topic) %> |
-  <%= link_to "Back to topics", topics_path %>
-
-  <%= button_to "Destroy this topic", @topic, method: :delete %>
-</div>

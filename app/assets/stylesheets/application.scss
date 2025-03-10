@@ -1,5 +1,45 @@
+$primary: #0030b9;
+
 @import "bootstrap";
 
 td {
   vertical-align: middle;
+}
+
+#main {
+  min-height: 80vh;
+}
+
+.form-control {
+  border-color: var(--bs-secondary);
+}
+
+.dropdown-toggle::after {
+  display: none;
+}
+
+.nav-link {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--bs-secondary);
+  font-style: italic;
+}
+
+.form-actions {
+  text-align: right;
+}
+
+.nav{
+  --bs-nav-pills-border-radius: var(--bs-border-radius);
+  --bs-nav-pills-link-active-color: #fff;
+  --bs-nav-pills-link-active-bg: #188aec;
+  --bs-nav-link-color: #188aec;
 }

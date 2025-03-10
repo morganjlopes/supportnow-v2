@@ -1,34 +1,63 @@
 <% content_for :title, "Topics" %>
+<% content_for :page_actions do %>
+  <%= link_to new_admin_topic_path, class: 'btn btn-primary' do %>
+    <i class="fa-regular fa-plus me-1"></i>
+    New Topic
+  <% end %>
+<% end %>
 
-<h1>Topics</h1>
-
-<%= link_to "New topic", new_admin_topic_path, class: 'btn btn-primary' %>
-
-<ul class="nav nav-pills">
-  <% {
-    'All' => nil,
-    'Primary' => 'primary',
-    'Subtopics' => 'subtopics',
-    'Topics' => Topic.primary
-  }.each do |label, scope| %>
-    <% if scope.present? && scope.class != String %>
-      <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Topics</a>
-        <ul class="dropdown-menu">
-          <% scope.each do |scope_item| %>
-            <li>
-              <%= link_to scope_item.name, url_for(scope: scope_item), class: 'dropdown-item' %>
+<div class='bg-light p-3 mb-3'>
+  <div class='row'>
+    <div class='col-sm-6'>
+      <ul class="nav nav-pills">
+        <% {
+          'All' => nil,
+          'Primary' => 'primary',
+          'Subtopics' => 'subtopics',
+          'Topics' => Topic.primary.with_subtopics
+        }.each do |label, scope| %>
+          <% if scope.present? && scope.class != String %>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle <%= 'active' if params[:parent].present? %>" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
+                <%= @parent.present? ? @parent.name : label %>
+              </a>
+              <ul class="dropdown-menu">
+                <% scope.each do |scope_item| %>
+                  <li>
+                    <%= link_to scope_item.name, url_for(parent: scope_item), class: "dropdown-item #{'active' if params[:parent] == scope_item.slug }" %>
+                  </li>
+                <% end %>
+              </ul>
+            </li>
+          <% else %>
+            <li class="nav-item">
+              <%= link_to label, url_for(scope: scope), class: "nav-link #{'active' if params[:scope] == scope && params[:parent].nil? }" %>
             </li>
           <% end %>
-        </ul>
-      </li>
-    <% else %>
-      <li class="nav-item">
-        <%= link_to label, url_for(scope: scope), class: "nav-link #{'active' if params[:scope] == scope }" %>
-      </li>
-    <% end %>
-  <% end %>
-</ul>
+        <% end %>
+      </ul>
+    </div>
+    <div class='col-sm-6'>
+      <ul class='list-inline float-end d-flex mb-0'>
+        <li class='list-inline-item'>
+          <%= render 'shared/search', url: url_for() %>
+        </li>
+        <li class='list-inline-item'>
+          <%= link_to '', class: 'btn btn-outline-secondary' do %>
+            <i class="fa-regular fa-filter me-1"></i>
+            Filter
+          <% end %>
+        </li>
+        <li class='list-inline-item'>
+          <%= link_to url_for(format: :csv), class: 'btn btn-outline-secondary' do %>
+            <i class="fa-regular fa-download me-1"></i>
+            Download
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
 
 <%= render 'table', topics: @topics %>
 

@@ -4,6 +4,18 @@ class Admin::TopicsController < Admin::BaseController
   def index
     @topics = Topic.all
     @topics = @topics.send(params[:scope]) if params[:scope].present?
+    
+    if params[:parent].present?
+      @parent = Topic.find(params[:parent])
+      @topics = @topics.where(parent: @parent.id)
+    end
+
+    @topics = @topics.contains(params[:q]) if params[:q].present?
+    
+    respond_to do |format|
+      format.html
+      format.csv { send_data @topics.to_csv, filename: "topics-#{Time.now.to_i}.csv" }
+    end
   end
 
   def show
