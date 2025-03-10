@@ -8,6 +8,11 @@
       <%= f.input :name, input_html: { class: 'form-control' } %>
     </div>
 
+    <div class='field trix-inset-editor'>
+      <%= f.label :description %>
+      <%= f.rich_text_area :description, input_html: { class: 'form-control' } %>
+    </div>
+
     <div class='field'>
       <%= f.input :position, input_html: { class: 'form-control' }, hint: 'Using a position will override the default, alphabetical order.' %>
     </div>

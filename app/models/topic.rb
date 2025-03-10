@@ -6,6 +6,8 @@ class Topic < ApplicationRecord
   
   has_many :subtopics, class_name: "Topic", foreign_key: :parent_id
 
+  has_rich_text :description
+
   default_scope { order(:position, :name) }
   scope :primary,        -> { where(parent_id: nil) }
   scope :subtopics,      -> { where.not(parent_id: nil) }
@@ -41,5 +43,14 @@ class Topic < ApplicationRecord
         csv << topic.admin_export_attributes.values
       end
     end
+  end
+
+  def self.filter_options
+    {
+      'All'        => nil,
+      'Primary'    => 'primary',
+      'Subtopics'  => 'subtopics',
+      'By Primary' => Topic.primary.with_subtopics
+    }
   end
 end

@@ -4,7 +4,7 @@
 # extend FriendlyId
 # friendly_id :name, use: :slugged
 
-UserTag
+UserTag (@username)
 
 rails g scaffold Topic name:string slug:string position:integer uuid:uuid
 add_reference :topics, :parent, index: true, foreign_key: { to_table: :topics }

@@ -1,0 +1,23 @@
+<div class="dropdown">
+  <button class="btn btn-outline-secondary dropdown-toggle <%= 'active' if params[:scope].present? || params[:parent].present? %>" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class="fa-regular fa-filter me-1"></i>
+    Filter
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <% filter_options.each do |label, scope| %>
+      <% if scope.present? && scope.class != String %>
+        <li><hr class="dropdown-divider"></li>
+        <li><h6 class="dropdown-header"><%= label %></h6></li>
+        <% scope.each do |scope_item| %>
+          <li>
+            <%= link_to truncate(scope_item.name, length: 20), url_for(parent: scope_item), class: "dropdown-item #{'active' if params[:parent] == scope_item.slug }" %>
+          </li>
+        <% end %>
+      <% else %>
+        <li>
+          <%= link_to label, url_for(scope: scope), class: "dropdown-item #{'active' if params[:scope] == scope && params[:parent].nil? }" %>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+</div>

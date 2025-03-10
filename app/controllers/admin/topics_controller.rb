@@ -2,15 +2,12 @@ class Admin::TopicsController < Admin::BaseController
   before_action :set_topic, only: %i[ show edit update destroy ]
 
   def index
-    @topics = Topic.all
-    @topics = @topics.send(params[:scope]) if params[:scope].present?
-    
-    if params[:parent].present?
-      @parent = Topic.find(params[:parent])
-      @topics = @topics.where(parent: @parent.id)
-    end
-
-    @topics = @topics.contains(params[:q]) if params[:q].present?
+    @parent        = Topic.find(params[:parent])         if params[:parent].present?
+    @topics        = Topic.all
+    @topics        = @topics.send(params[:scope])        if params[:scope].present?
+    @topics        = @topics.where(parent: @parent.id)   if @parent.present?
+    @topics        = @topics.contains(params[:q]) if params[:q].present?
+    @pagy, @topics = pagy(@topics)
     
     respond_to do |format|
       format.html
@@ -66,6 +63,7 @@ class Admin::TopicsController < Admin::BaseController
     def topic_params
       params.expect(topic: [
         :name,
+        :description,
         :slug,
         :position,
       ])
