@@ -12,12 +12,17 @@
       <li class="nav-item">
         <%= link_to 'Subtopics', url_for(content: 'subtopics'), class: "nav-link #{'active' if params[:content] == 'subtopics'}" %>
       </li>
+      <li class="nav-item">
+        <%= link_to 'Change Log', url_for(content: 'change_log'), class: "nav-link #{'active' if params[:content] == 'change_log'}" %>
+      </li>
     </ul>
 
     <% if params[:content].nil? %>
       <%= render @topic %>
     <% elsif params[:content] == 'subtopics' %>
       <%= render 'table', topics: @topic.subtopics %>
+    <% elsif params[:content] == 'change_log' %>
+      <%= render 'admin/audits/accordion', auditable: @topic %>
     <% end %>
   </div>
   <div class='col-sm-4'>

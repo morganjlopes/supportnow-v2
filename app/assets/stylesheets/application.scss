@@ -52,6 +52,7 @@ trix-editor,
 }
 
 .nav-link {
+  --bs-nav-link-color: var(--bs-secondary);
   padding-top: 0.45rem;
   padding-bottom: 0.45rem;
 }
@@ -112,4 +113,8 @@ trix-editor,
   li:first-child{
     padding-left: 0;
   }
+}
+
+input.form-control::placeholder {
+  color: #ccc;
 }

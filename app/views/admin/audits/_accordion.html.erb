@@ -1,0 +1,32 @@
+<div class="accordion accordion-flush" id="accordion<%= auditable.class.to_s %>">
+  <% auditable.audits.reverse.each do |audit| %>
+    <div class="accordion-item">
+      <h2 class="accordion-header">
+        <button class="accordion-button collapsed rounded" type="button" data-bs-toggle="collapse" data-bs-target="#<%= audit.id %>" aria-expanded="false" aria-controls="<%= audit.id %>">
+          <%= format_date(audit.created_at) %>
+          <span class="ms-2 badge bg-<%= audit.action == 'create' ? 'success' : 'warning' %>"><%= audit.action.capitalize %></span>
+        </button>
+      </h2>
+      <div id="<%= audit.id %>" class="accordion-collapse collapse" data-bs-parent="#accordion<%= auditable.class.to_s %>">
+        <div class="accordion-body bg-light">
+          <table class='w-100'>
+            <tbody>
+              <% audit.audited_changes.each do |field, values| %>
+                <tr>
+                  <td><%= field.humanize %></td>
+                  <% if values.is_a?(Array) %>
+                    <td class='text-muted'><%= values[0] %></td>
+                    <td>→</td>
+                    <td class='text-success'><%= values[1] %></td>
+                  <% else %>
+                    <td colspan="3"><%= values %></td>
+                  <% end %>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -3,10 +3,12 @@ class Topic < ApplicationRecord
   extend FriendlyId
   friendly_id :name
 
+  audited
+
   belongs_to :parent, class_name: "Topic", optional: true
   
   has_many :subtopics, class_name: "Topic", foreign_key: :parent_id
-
+  
   has_rich_text :description
 
   default_scope { order(:position, :name) }
