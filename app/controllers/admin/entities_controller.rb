@@ -70,6 +70,7 @@ class Admin::EntitiesController < Admin::BaseController
         :contact_phone,
         :employee_count,
         :parent_id,
+        location_ids: [],
         social_profiles_attributes: [[
           :id,
           :brand,

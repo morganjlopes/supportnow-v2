@@ -1,14 +1,16 @@
 <div id="<%= dom_id entity %>">
-  <div class='bg-light p-3 mb-3 rounded'>
-    <%= render 'shared/list_social_profiles', social_profiles: entity.social_profiles %>
-  </div>
+  <% if entity.social_profiles.present? %>
+    <div class='bg-light p-3 mb-3 rounded'>
+      <%= render 'shared/list_social_profiles', social_profiles: entity.social_profiles %>
+    </div>
+  <% end %>
+
+  <strong>Locations</strong>
+  <ul>
+    <% entity.locations.each do |location| %>
+      <li><%= location.label %></li>
+    <% end %>
+  </ul>
   
   <%= render 'admin/shared/show_attributes', resource: entity %>
-
-  <% entity.social_profiles.each do |social_profile| %>
-    <p>
-      <strong><%= social_profile.brand.humanize %>:</strong>
-      <%= social_profile.url %>
-    </p>
-  <% end %>
 </div>

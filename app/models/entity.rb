@@ -7,6 +7,8 @@ class Entity < ApplicationRecord
   audited
 
   has_many :social_profiles, as: :profilable, dependent: :destroy
+  has_many :entity_locations, dependent: :destroy
+  has_many :locations, through: :entity_locations
 
   has_rich_text :description
 

@@ -6,6 +6,11 @@ class Location < ApplicationRecord
 
   audited
 
+  has_many :entity_locations, dependent: :destroy
+  has_many :entities, through: :entity_locations
+  
+  has_rich_text :description
+
   enum :location_type, { 
     country:      0,
     state:        1,
@@ -13,8 +18,6 @@ class Location < ApplicationRecord
     city:         3,
     neighborhood: 4
   }
-  
-  has_rich_text :description
 
   default_scope { order(:name) }
 
