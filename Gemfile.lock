@@ -357,7 +357,6 @@ GEM
     sass-embedded (1.85.1-x86_64-linux-musl)
       google-protobuf (~> 4.29)
     securerandom (0.4.1)
-    select2-rails (4.0.13)
     selenium-webdriver (4.29.1)
       base64 (~> 0.2)
       logger (~> 1.4)
@@ -458,7 +457,6 @@ DEPENDENCIES
   rails (~> 8.0.1)
   rails-settings-cached
   rubocop-rails-omakase
-  select2-rails
   selenium-webdriver
   simple_form
   solid_cable

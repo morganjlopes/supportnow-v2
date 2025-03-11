@@ -8,6 +8,44 @@ import 'jquery'
 import 'jquery_ujs'
 
 document.addEventListener('turbo:load', () => {
+  if ($('.datetimePicker').length != 0) {
+    flatpickr(".datetimePicker", {
+      enableTime: true,
+      altInput: true,
+      dateFormat: "Y-m-d H:i",
+      altFormat: "F j, Y G:i K",
+    });
+  }
+
+  if ($('.multiDatePicker').length != 0) {
+    flatpickr(".multiDatePicker", {
+      // enableTime: true,
+      altInput: true,
+      inline: true,
+      dateFormat: "Y-m-d",
+      mode: 'multiple',
+      altFormat: "F j Y",
+      minDate: new Date()
+    });
+  }
+
+  if ($('.timePicker').length != 0) {
+    flatpickr(".timePicker", {
+      // enableTime: true,
+      enableTime: true,
+      noCalendar: true,
+      dateFormat: "h:i K",
+    });
+  }
+
+  document.querySelectorAll('.targetValueChange').forEach(link => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault()
+
+      const target = document.querySelector(link.getAttribute('data-target'));
+      target.value = link.getAttribute('data-value');
+    })
+  })
 
   const choices_elements = document.querySelectorAll('.choicesSelect');
   choices_elements.forEach(element => {

@@ -64,6 +64,7 @@ class Admin::PostsController < Admin::BaseController
         :name,
         :content,
         :slug,
+        :parent_id,
         :post_type,
         :visibility,
         :is_pinned,

@@ -1,23 +1,34 @@
-<div class="dropdown">
-  <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-    <%= icon('ellipsis') %>
-  </button>
-  <ul class="dropdown-menu">
-    <li>
-      <%= link_to edit_admin_topic_path(topic), class: 'dropdown-item' do %>
-        <%= icon('edit', 'me-1') %> Edit
-      <% end %>
+<% standard_actions = [
+  { name: "Edit", path: edit_admin_topic_path(topic), icon: 'edit' },
+  { name: "View", path: admin_topic_path(topic), icon: 'show' },
+] %>
+
+<ul class='list-inline mb-0 list-actions'>
+  <% standard_actions.each do |action| %>
+    <li class='list-inline-item'>
+      <%= link_with icon(action[:icon]), action[:path], 'btn btn-light' %>
     </li>
-    <li>
-      <%= link_to admin_topic_path(topic), class: 'dropdown-item' do %>
-        <%= icon('show', 'me-1') %> View
-      <% end %>
-    </li>
-    <li><hr class="dropdown-divider"></li>
-    <li>
-      <%= link_to admin_topic_path(topic), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item text-danger' do %>
-        <%= icon('delete', 'me-1') %> Delete
-      <% end %>
-    </li>
-  </ul>
-</div>
+  <% end %>
+
+  <li class='list-inline-item'>
+    <div class="dropdown">
+      <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <%= icon('ellipsis') %>
+      </button>
+
+      <ul class="dropdown-menu">
+        <% standard_actions.each do |action| %>
+          <li>
+            <%= link_with "#{icon(action[:icon], 'me-1')} #{action[:name]}", action[:path], 'dropdown-item' %>
+          </li>
+        <% end %>
+        <li><hr class="dropdown-divider"></li>
+        <li>
+          <%= link_to admin_topic_path(topic), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item text-danger' do %>
+            <%= icon('delete', 'me-1') %> Delete
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </li>
+</ul>

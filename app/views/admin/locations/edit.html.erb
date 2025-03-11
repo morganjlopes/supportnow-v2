@@ -1,3 +1,6 @@
-<% content_for :title, "Editing location" %>
+<% content_for :title, "Editing Location" %>
+<% content_for :page_actions do %>
+  <%= render 'actions', location: @location %>
+<% end %>
 
 <%= render "form", location: @location %>

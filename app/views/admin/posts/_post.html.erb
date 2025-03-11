@@ -1,47 +1,11 @@
 <div id="<%= dom_id post %>">
-  <p>
-    <strong>Name:</strong>
-    <%= post.name %>
-  </p>
+  <% post.attributes.sort.each do |attr| %>
+    <p>
+      <strong><%= attr.first.humanize %>:</strong>
+      <%= attr.last %>
+    </p>
+  <% end %>
 
-  <p>
-    <strong>Slug:</strong>
-    <%= post.slug %>
-  </p>
-
-  <p>
-    <strong>Content:</strong>
-    <%= post.content %>
-  </p>
-
-  <p>
-    <strong>Uuid:</strong>
-    <%= post.uuid %>
-  </p>
-
-  <p>
-    <strong>Post type:</strong>
-    <%= post.post_type %>
-  </p>
-
-  <p>
-    <strong>Visibility:</strong>
-    <%= post.visibility %>
-  </p>
-
-  <p>
-    <strong>Is pinned:</strong>
-    <%= post.is_pinned %>
-  </p>
-
-  <p>
-    <strong>Published at:</strong>
-    <%= post.published_at %>
-  </p>
-
-  <p>
-    <strong>Tags:</strong>
-    <%= post.tags %>
-  </p>
-
+  <strong>Content:</strong>
+  <%= post.content %>
 </div>

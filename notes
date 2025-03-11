@@ -27,14 +27,28 @@ content
 parent
 ===
 
+rails g scaffold Entity name:string slug:string uuid:uuid website_url:string contact_email:string contact_phone:string employee_count:integer parent:references
+add_reference :entities, :parent, index: true, foreign_key: { to_table: :entities }
 Entity
 name
 slug
-uuid
-parent
+uuid:uuid
 website_url
+contact_email
+contact_phone
+employee_count:integer
+parent
+
 
 description
+
+t.integer "status", default: 0
+t.integer "employee_count"
+t.string "stripe_customer_id"
+t.boolean "is_customer", default: false
+t.datetime "stripe_subscription_initiated_at"
+t.datetime "free_trial_ends_at"
+t.datetime "deleted_at"
 ===
 
 rails g scaffold Location name:string abbreviation:string location_type:string slug:string uuid:uuid

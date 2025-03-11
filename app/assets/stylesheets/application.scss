@@ -145,6 +145,10 @@ trix-editor,
   }
 }
 
+.btn-link {
+  text-decoration: none;
+}
+
 .breadcrumb {
   margin-bottom: 0px;
   li {
@@ -163,4 +167,8 @@ trix-editor,
 
 input.form-control::placeholder {
   color: #ccc;
+}
+
+.list-actions li.list-inline-item {
+  margin-right: 0rem;
 }
