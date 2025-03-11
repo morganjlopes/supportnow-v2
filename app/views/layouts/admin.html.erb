@@ -27,7 +27,12 @@
                   <%= icon('posts', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Posts</span>
                 <% end %>
               </li>
-              
+
+              <li class="nav-item w-100">
+                <%= link_to admin_entities_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/entities'}" do %>
+                  <%= icon('entities', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Entities</span>
+                <% end %>
+              </li>
             </ul>
           </div>
         </div>
@@ -50,8 +55,9 @@
           <% if params[:action] == 'index' %>
             <%= render 'shared/pagination' %>
           <% else %>
-            <div class='sticky-bottom pb-2'>
+            <div class='sticky-bottom py-3'>
               <nav aria-label="breadcrumb" class='breadcrumb bg-white shadow rounded p-3'>
+                <%= icon('breadcrumb', 'mt-1 me-1 text-muted') %>
                 <%= render_breadcrumbs tag: :li, separator: "/" %>
               </nav>
             </div>

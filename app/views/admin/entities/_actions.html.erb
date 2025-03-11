@@ -1,0 +1,24 @@
+<div class="dropdown">
+  <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <%= icon('ellipsis') %>
+  </button>
+
+  <ul class="dropdown-menu">
+    <li>
+      <%= link_to edit_admin_entity_path(entity), class: 'dropdown-item' do %>
+        <%= icon('edit', 'me-1') %> Edit
+      <% end %>
+    </li>
+    <li>
+      <%= link_to admin_entity_path(entity), class: 'dropdown-item' do %>
+        <%= icon('show', 'me-1') %> View
+      <% end %>
+    </li>
+    <li><hr class="dropdown-divider"></li>
+    <li>
+      <%= link_to admin_entity_path(entity), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item text-danger' do %>
+        <%= icon('delete', 'me-1') %> Delete
+      <% end %>
+    </li>
+  </ul>
+</div>

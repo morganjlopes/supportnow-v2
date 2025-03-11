@@ -178,3 +178,15 @@ location_usa.subordinates.create([
   { name: 'Wyoming', location_type: :state },
 ])
 
+Entity.create([
+  { name: 'SupportNow', website_url: 'https://supportnow.org', contact_email: '', contact_phone: '' },
+  { name: 'Team Luke Hope for Minds', website_url: 'https://teamlukehopeforminds.org/', contact_email: 'chelsea@teamlukehopeforminds.org', contact_phone: '512-845-1466' },
+  { name: 'Project Sweet Peas', website_url: 'https://www.projectsweetpeas.com/', contact_email: 'Info@ProjectSweetPeas.com', contact_phone: '' },
+  { name: 'HealingStrong', website_url: 'https://healingstrong.org/', contact_email: 'help@healingstrong.org', contact_phone: '' },
+  { name: 'Family Support Network of Central Carolina', website_url: 'https://www.fsncc.org/', contact_email: 'support@fsncc.org', contact_phone: '336-832-6507' },
+  { name: 'Monkey in My Chair', website_url: 'https://www.monkeyinmychair.org/', contact_email: '', contact_phone: '785-515-2211' }
+])
+
+Post.create([
+  { name: 'User Roles', content: "Admin: SupportNow staff who are responsible for maintaining the product and organization.<br>Organizers: Individuals who manage Workspaces and Campaigns.<br>Beneficiaries: The individual who receives funds from a Workspace.<br>Supporters: Individuals who chip in to help via acts of service, such as: Donations, Meals, To-todos, and more."}
+])

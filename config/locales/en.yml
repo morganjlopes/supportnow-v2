@@ -15,11 +15,13 @@ en:
     pin: 'fa-light fa-thumbtack'
     external-link: 'fa-light fa-arrow-up-right-from-square'
     command: 'fa-light fa-command'
+    breadcrumb: 'fa-light fa-route'
     posts: 'fa-light fa-envelopes-bulk'
     messages: 'fa-light fa-messages'
     notifications: 'fa-light fa-bell'
     locations: 'fa-light fa-map-location'
     topics: 'fa-light fa-book'
+    entities: 'fa-light fa-store'
   topics:
     accident:
       icon: 'fa-light fa-person-falling-burst'

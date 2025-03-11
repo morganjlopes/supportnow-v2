@@ -1,0 +1,69 @@
+class Admin::EntitiesController < Admin::BaseController
+  add_breadcrumb "Entities", :admin_entities_path
+  before_action :set_entity, only: %i[ show edit update destroy ]
+
+  def index
+    @entities = Entity.all
+  end
+
+  def show
+  end
+
+  def new
+    @entity = Entity.new
+    add_breadcrumb "New Entity", new_admin_entity_path
+  end
+
+  def edit
+    add_breadcrumb "Edit Entity", edit_admin_entity_path(@entity)
+  end
+
+  def create
+    @entity = Entity.new(entity_params)
+
+    respond_to do |format|
+      if @entity.save
+        format.html { redirect_to [:admin, @entity], notice: "Entity was successfully created." }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def update
+    respond_to do |format|
+      if @entity.update(entity_params)
+        format.html { redirect_to [:admin, @entity], notice: "Entity was successfully updated." }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def destroy
+    @entity.destroy!
+
+    respond_to do |format|
+      format.html { redirect_to admin_entities_path, status: :see_other, notice: "Entity was successfully destroyed." }
+    end
+  end
+
+  private
+    def set_entity
+      @entity = Entity.find(params.expect(:id))
+      add_breadcrumb @entity.name, admin_entity_path(@entity)
+    end
+
+    def entity_params
+      params.expect(entity: [
+        :name,
+        :slug,
+        :description,
+        :website_url,
+        :contact_email,
+        :contact_phone,
+        :employee_count,
+        :parent_id
+      ])
+    end
+end

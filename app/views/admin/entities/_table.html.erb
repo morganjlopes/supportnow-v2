@@ -1,0 +1,28 @@
+<% if entities.empty? %>
+  <p class='p-3'>No entities found</p>
+<% else %>
+  <table id="entities" class='table'>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Website</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% entities.each do |entity| %>
+        <tr>
+          <td>
+            <%= link_to entity.name, [:admin, entity], class: 'text-dark text-decoration-none' %>
+          </td>
+          <td>
+            <%= entity.website_url %>
+          </td>
+          <td class='text-end'>
+            <%= render 'actions', entity: entity %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

@@ -11,7 +11,10 @@ document.addEventListener('turbo:load', () => {
 
   const choices_elements = document.querySelectorAll('.choicesSelect');
   choices_elements.forEach(element => {
-    new Choices(element);
+    new Choices(element, {
+      removeItemButton: true,
+      removeItems: true,
+    });
   });
 
   const choice_input_elements = document.querySelectorAll('.choicesInput');

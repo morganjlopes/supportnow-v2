@@ -1,0 +1,45 @@
+
+<%= simple_form_for([:admin, @entity]) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <div class='field'>
+      <%= f.input :name, input_html: { class: 'form-control'} %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :slug, input_html: { class: 'form-control'} %>
+    </div>
+
+    <div class='field trix-inset-editor'>
+        <%= f.label :description %>
+        <%= f.rich_text_area :description, input_html: { class: 'form-control' } %>
+      </div>
+
+    <div class='field'>
+      <%= f.input :website_url, input_html: { class: 'form-control'} %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :contact_email, input_html: { class: 'form-control'} %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :contact_phone, input_html: { class: 'form-control'} %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :employee_count, input_html: { class: 'form-control'} %>
+    </div>
+
+    <div class='field'>
+      <%= f.association :parent, input_html: { class: 'form-control choicesSelect'} %>
+    </div>
+
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit, class: 'btn btn-primary' %>
+  </div>
+<% end %>
