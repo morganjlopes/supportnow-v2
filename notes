@@ -10,6 +10,22 @@
 # friendly_id :name, use: :slugged
 
 UserTag (@username)
+
+# rails g model PostTopic entity:references topic:references
+
+rails g model EntityLocation entity:references location:references
+rails g model EntityTopic entity:references topic:references
+
+===
+rails g scaffold SocialProfile profilable:references{polymorphic} brand:integer url:string bio:text username:string photo_url:string
+SocialProfile
+- profilable:polymorphic
+- brand:integer
+- url
+- bio:text
+- username
+- photo_url
+
 ===
 
 rails g scaffold Post name:string slug:string uuid:uuid post_type:integer visibility:integer is_pinned:boolean published_at:datetime tags:jsonb

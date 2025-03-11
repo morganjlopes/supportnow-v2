@@ -16,6 +16,7 @@ en:
     external-link: 'fa-light fa-arrow-up-right-from-square'
     command: 'fa-light fa-command'
     back: 'fa-light fa-arrow-left'
+    advanced-settings: 'fa-light fa-sliders'
     breadcrumb: 'fa-light fa-route'
     posts: 'fa-light fa-envelopes-bulk'
     social_profiles: 'fa-light fa-icons'

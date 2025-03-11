@@ -9,6 +9,7 @@
         <th>Published</th>
         <th>Visibility</th>
         <th>Type</th>
+        <th class='text-center'>Topics</th>
         <th></th>
       </tr>
     </thead>
@@ -29,6 +30,9 @@
           </td>
           <td>
             <%= post.post_type %>
+          </td>
+          <td class='text-center'>
+            <%= link_to post.topics.length, admin_topics_path(ids: post.topics.ids.join(',')), class: 'btn' %>
           </td>
           <td class='text-end'>
             <%= render 'actions', post: post %>

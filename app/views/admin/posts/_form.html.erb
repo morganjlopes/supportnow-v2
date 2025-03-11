@@ -4,7 +4,7 @@
   <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
   <div class="row">
-    <div class="col-sm-9">
+    <div class="col-sm-8">
       <div class='field'>
         <%= f.input :name, input_html: { class: 'form-control' } %>
       </div>
@@ -14,9 +14,34 @@
       <div class='field trix-inset-editor'>
         <%= f.rich_text_area :content, input_html: { class: 'form-control' } %>
       </div>
+
+       <div class="accordion mb-3" id="accordionAdvancedSettings">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+              <%= icon('advanced-settings', 'me-2') %> Advanced Settings
+            </button>
+          </h2>
+          <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionAdvancedSettings">
+            <div class="accordion-body">
+              <div class='field'>
+                <%= f.association :parent, collection: Post.where.not(id: @post.id), input_html: { class: 'form-control choicesSelect'} %>
+              </div>
+
+              <div class='field'>
+                <%= f.association :topics, collection: Topic.all.map {|l| [l.label, l.id]}, input_html: { class: 'form-control choicesSelect' } %>
+              </div>
+
+              <div class='field'>
+                <%= f.input :tags_array, input_html: { class: 'form-control choicesInput', value: @post.tags.join(',') }, label: 'Tags' %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="col-sm-3">
+    <div class="col-sm-4">
       <div class='field'>
         <%= f.input :published_at, as: :string, input_html: { class: 'form-control datetimePicker' }, label: 'Publish Date' %>
       </div>
@@ -27,14 +52,6 @@
 
       <div class='field'>
         <%= f.input :visibility, collection: Post.visibilities.keys, input_html: { class: 'form-control choicesSelect' }, include_blank: false %>
-      </div>
-
-      <div class='field'>
-        <%= f.association :parent, collection: Post.where.not(id: @post.id), input_html: { class: 'form-control choicesSelect' } %>
-      </div>
-
-      <div class='field'>
-        <%= f.input :tags_array, input_html: { class: 'form-control choicesInput', value: @post.tags.join(',') }, label: 'Tags' %>
       </div>
 
       <div class='field'>

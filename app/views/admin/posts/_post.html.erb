@@ -1,6 +1,13 @@
 <div id="<%= dom_id post %>">
   <%= render 'admin/shared/show_attributes', resource: post %>
 
+  <strong>Topics</strong>
+  <ul>
+    <% post.topics.each do |topic| %>
+      <li><%= topic.label %></li>
+    <% end %>
+  </ul>
+
   <strong>Content:</strong>
   <%= post.content %>
 </div>

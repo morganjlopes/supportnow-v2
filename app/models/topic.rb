@@ -8,6 +8,8 @@ class Topic < ApplicationRecord
 
   has_many :entity_topics, dependent: :destroy
   has_many :entities, through: :entity_topics
+  has_many :post_topics, dependent: :destroy
+  has_many :posts, through: :post_topics
 
   has_rich_text :description
 

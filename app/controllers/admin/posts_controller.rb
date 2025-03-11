@@ -70,6 +70,7 @@ class Admin::PostsController < Admin::BaseController
         :is_pinned,
         :published_at,
         :tags_array,
+        topic_ids: [],
         tags: []
       ])
     end
