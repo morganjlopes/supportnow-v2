@@ -1,0 +1,10 @@
+<ul class="nav nav-tabs mb-3">
+  <% tabs.each do |tab| %>
+    <li class="nav-item">
+      <%= link_to tab[:name].html_safe, url_for(content: tab[:key]), class: "nav-link #{'active' if params[:content] == tab[:key]}" %>
+    </li>
+  <% end %>
+</ul>
+
+<% active_tab = tabs.find { |tab| params[:content] == tab[:key] } || tabs.first %>
+<%= render active_tab[:partial], active_tab[:locals] || {} %>

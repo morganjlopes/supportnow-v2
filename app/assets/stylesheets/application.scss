@@ -28,6 +28,10 @@ trix-editor,
   font-size: 14px;
 }
 
+.w-icon {
+  width: 1rem;
+}
+
 .choices[data-type*=select-one] .choices__inner {
   padding-bottom: 0.75rem;
   border-radius: var(--bs-border-radius);

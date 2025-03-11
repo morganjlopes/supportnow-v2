@@ -14,12 +14,12 @@
             <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start w-100" id="menu">
               <li class="nav-item w-100">
                 <%= link_to admin_topics_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/topics'}" do %>
-                  <%= icon('topics', 'me-1') %> <span class="ms-1 d-none d-sm-inline">Topics</span>
+                  <%= icon('topics', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Topics</span>
                 <% end %>
               </li>
               <li class="nav-item w-100">
                 <%= link_to admin_locations_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/locations'}" do %>
-                  <%= icon('locations', 'me-1') %> <span class="ms-1 d-none d-sm-inline">Locations</span>
+                  <%= icon('locations', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Locations</span>
                 <% end %>
               </li>
             </ul>
