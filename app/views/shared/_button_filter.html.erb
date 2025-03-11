@@ -9,9 +9,13 @@
         <li><hr class="dropdown-divider"></li>
         <li><h6 class="dropdown-header"><%= label %></h6></li>
         <% scope.each do |scope_item| %>
-          <li>
-            <%= link_to truncate(scope_item.name, length: 20), url_for(parent: scope_item), class: "dropdown-item #{'active' if params[:parent] == scope_item.slug }" %>
-          </li>
+          <% if scope_item.class == Array %>
+            <%= link_to truncate(scope_item.first, length: 20), url_for(scope: scope_item.first), class: "dropdown-item #{'active' if params[:scope] == scope_item.first }" %>
+          <% else %>
+            <li>
+              <%= link_to truncate(scope_item.name, length: 20), url_for(parent: scope_item), class: "dropdown-item #{'active' if params[:parent] == scope_item.slug }" %>
+            </li>
+          <% end %>
         <% end %>
       <% else %>
         <li>

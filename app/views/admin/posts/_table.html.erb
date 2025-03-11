@@ -8,6 +8,7 @@
         <th>Name</th>
         <th>Published</th>
         <th>Visibility</th>
+        <th>Type</th>
         <th></th>
       </tr>
     </thead>
@@ -25,6 +26,9 @@
           </td>
           <td>
             <%= post.visibility %>
+          </td>
+          <td>
+            <%= post.post_type %>
           </td>
           <td class='text-end'>
             <%= render 'actions', post: post %>

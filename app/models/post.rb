@@ -37,13 +37,14 @@ class Post < ApplicationRecord
 
   def self.filter_options
     {
-      'All'       => nil,
-      'Recent'    => 'recent',
-      'Published' => 'published',
-      'Pinned'    => 'pinned',
-      'Public'    => 'visibility_public',
-      'Private'   => 'visibility_private',
-      'Hidden'    => 'visibility_hidden',
+      'All'            => nil,
+      'Recent'         => 'recent',
+      'Published'      => 'published',
+      'Pinned'         => 'pinned',
+      'Public'         => 'visibility_public',
+      'Private'        => 'visibility_private',
+      'Hidden'         => 'visibility_hidden',
+      'By Post Types'  => Post.post_types
     }
   end
 

@@ -3,7 +3,12 @@ class Admin::EntitiesController < Admin::BaseController
   before_action :set_entity, only: %i[ show edit update destroy ]
 
   def index
-    @entities = Entity.all
+    @entities        = Entity.all
+    @parent          = Entity.find(params[:parent])     if params[:parent].present?
+    @entities        = @entities.where(parent: @parent) if @parent.present?
+    @entities        = @entities.send(params[:scope])   if params[:scope].present?
+    @entities        = @entities.contains(params[:q])   if params[:q].present?
+    @pagy, @entities = pagy(@entities)
   end
 
   def show

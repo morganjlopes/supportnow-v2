@@ -4,6 +4,7 @@
       <p class='pt-2 mb-0 text-muted'>
         <%== pagy_info(@pagy, item_name: (item_name || 'Record').pluralize(@pagy.count)) if @pagy.present? %>
         <%= params[:q].present? ? "with '#{params[:q]}'" : '' %>
+        <%= params[:scope].present? ? "by '#{params[:scope]}'" : '' %>
       </p>
     </div>
     <div class='col-sm-6'>

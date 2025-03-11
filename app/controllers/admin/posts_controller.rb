@@ -4,7 +4,7 @@ class Admin::PostsController < Admin::BaseController
 
   def index
     @posts        = Post.all
-    @parent       = Location.find(params[:parent])     if params[:parent].present?
+    @parent       = Post.find(params[:parent])     if params[:parent].present?
     @posts        = @posts.where(parent: @parent)      if @parent.present?
     @posts        = @posts.send(params[:scope])        if params[:scope].present?
     @posts        = @posts.contains(params[:q])        if params[:q].present?
