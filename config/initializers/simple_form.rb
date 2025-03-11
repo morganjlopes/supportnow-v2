@@ -64,6 +64,13 @@ SimpleForm.setup do |config|
     # b.use :full_error, wrap_with: { tag: :span, class: :error }
   end
 
+  config.wrappers :switch, tag: 'div', class: 'form-check form-switch', error_class: 'is-invalid' do |b|
+    b.use :html5
+    b.optional :readonly
+    b.use :input, class: 'form-check-input me-1', error_class: 'is-invalid'
+    b.use :label, class: 'form-check-label'
+  end
+
   # The default wrapper to be used by the FormBuilder.
   config.default_wrapper = :default
 

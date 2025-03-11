@@ -1,0 +1,59 @@
+
+<%= simple_form_for([:admin, @post]) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="row">
+    <div class="col-sm-9">
+      <div class='field'>
+        <%= f.input :name, input_html: { class: 'form-control' } %>
+      </div>
+
+      <% unless @post.slug.nil? || @post.id.nil? %>
+        <div class='field'>
+          <%= f.label :slug %>
+          <div class="input-group">
+            <span class="input-group-text bg-white"><%= posts_url %>/</span>
+            <%= f.text_field :slug, class: "form-control" %>
+            <%= link_to post_url(@post), target: "_blank", title: 'Open in New Window', class: "btn btn-outline-secondary" do %>
+              <%= icon('external-link', 'fa-lg pt-3') %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class='field trix-inset-editor'>
+        <%= f.label :content %>
+        <%= f.rich_text_area :content, input_html: { class: 'form-control' } %>
+      </div>
+    </div>
+
+    <div class="col-sm-3">
+      <div class='field'>
+        <%= f.input :post_type, collection: Post.post_types.keys, input_html: { class: 'form-control choicesSelect' }, include_blank: false %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :visibility, collection: Post.visibilities.keys, input_html: { class: 'form-control choicesSelect' }, include_blank: false %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :published_at, as: :string, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :tags_array, input_html: { class: 'form-control choicesInput', value: @post.tags.join(',') }, label: 'Tags' %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :is_pinned, wrapper: :switch, label: "#{icon('pin', 'me-1')} Pin to Top".html_safe %>
+      </div>
+      
+      <div class="form-actions">
+        <%= f.button :submit, class: 'btn btn-primary w-100' %>
+      </div>
+    </div>
+
+  </div>
+
+<% end %>

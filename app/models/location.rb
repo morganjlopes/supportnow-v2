@@ -1,13 +1,10 @@
 class Location < ApplicationRecord
+  include Parentable
   include EnsureUuid
   extend FriendlyId
   friendly_id :name
 
   audited
-
-  belongs_to :parent, class_name: "Location", optional: true
-  
-  has_many :subordinates, class_name: "Location", foreign_key: :parent_id
 
   enum :location_type, { 
     country:      0,
@@ -21,22 +18,8 @@ class Location < ApplicationRecord
 
   default_scope { order(:name) }
 
-  scope :primary,           -> { where(parent_id: nil) }
-  scope :subordinates,      -> { where.not(parent_id: nil) }
-  scope :with_subordinates, -> { includes(:subordinates).where.not(subordinates: { id: nil }) }
-
   validates :name,          presence: true, uniqueness: { scope: :parent_id }
   validates :location_type, presence: true
-
-  def label
-    arry = parent_hierarchy.map(&:name)
-    arry << name
-    arry.join(" / ")
-  end
-
-  def parent_hierarchy
-    parent ? [parent.parent_hierarchy, parent].flatten : []
-  end
 
   def admin_export_attributes
     {

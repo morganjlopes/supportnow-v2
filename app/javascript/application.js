@@ -9,9 +9,19 @@ import 'jquery_ujs'
 
 document.addEventListener('turbo:load', () => {
 
-  const elements = document.querySelectorAll('.choicesSelect');
-  elements.forEach(element => {
+  const choices_elements = document.querySelectorAll('.choicesSelect');
+  choices_elements.forEach(element => {
     new Choices(element);
+  });
+
+  const choice_input_elements = document.querySelectorAll('.choicesInput');
+  choice_input_elements.forEach(element => {
+    new Choices(element, {
+      addItems: true,
+      removeItems: true,
+      removeItemButton: true,
+      duplicateItemsAllowed: false,
+    });
   });
 
   document.addEventListener("keydown", function (event) {
@@ -36,23 +46,19 @@ document.addEventListener('turbo:load', () => {
     }
 
     // Detect Cmd + → (Mac) or Ctrl + → (Windows/Linux)
-    if ((event.metaKey || event.ctrlKey) && event.key === "ArrowRight") {
+    let nextButton = document.querySelector(".pagination li:last-child a"); // Update the selector if needed
+    if (nextButton && (event.metaKey || event.ctrlKey) && event.key === "ArrowRight") {
       event.preventDefault(); // Prevent default browser behavior (e.g., navigating history)
 
-      let nextButton = document.querySelector(".pagination li:last-child a"); // Update the selector if needed
-      if (nextButton) {
-        nextButton.click(); // Trigger a click on the next button
-      }
+      nextButton.click(); // Trigger a click on the next button
     }
 
     // Detect Cmd + ← (Mac) or Ctrl + ← (Windows/Linux)
-    if ((event.metaKey || event.ctrlKey) && event.key === "ArrowLeft") {
+    let prevButton = document.querySelector(".pagination li:first-child a"); // Update the selector if needed
+    if (prevButton && (event.metaKey || event.ctrlKey) && event.key === "ArrowLeft") {
       event.preventDefault(); // Prevent default browser behavior (e.g., navigating history)
 
-      let prevButton = document.querySelector(".pagination li:first-child a"); // Update the selector if needed
-      if (prevButton) {
-        prevButton.click(); // Trigger a click on the previous button
-      }
+      prevButton.click(); // Trigger a click on the previous button
     }
   });
 

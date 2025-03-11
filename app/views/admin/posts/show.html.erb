@@ -1,0 +1,18 @@
+<% content_for :title, @post.name %>
+<% content_for :page_actions do %>
+  <%= render 'admin/posts/actions', post: @post %>
+<% end %>
+
+<div class='row'>
+  <div class='col-sm-8'>
+    <% tabs = [
+      { name: "#{icon('attributes', 'me-1')} Details", key: nil, partial: @post },
+      { name: "#{icon('subordinates', 'me-1')} Subordinates", key: 'subordinates', partial: 'table', locals: { posts: @post.subordinates } },
+      { name: "#{icon('changelog', 'me-1')} Change Log", key: 'change_log', partial: 'admin/audits/accordion', locals: { auditable: @post } }
+    ] %>
+
+    <%= render 'admin/shared/show_menu', tabs: tabs %>
+  </div>
+  <div class='col-sm-4'>
+  </div>
+</div>

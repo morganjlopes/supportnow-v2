@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_10_195334) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_11_004126) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -97,6 +97,24 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_10_195334) do
     t.index ["parent_id"], name: "index_locations_on_parent_id"
   end
 
+  create_table "posts", force: :cascade do |t|
+    t.string "postable_type"
+    t.bigint "postable_id"
+    t.string "name"
+    t.string "slug"
+    t.uuid "uuid"
+    t.integer "post_type", default: 0
+    t.integer "visibility", default: 0
+    t.boolean "is_pinned", default: false
+    t.datetime "published_at"
+    t.jsonb "tags", default: []
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "parent_id"
+    t.index ["parent_id"], name: "index_posts_on_parent_id"
+    t.index ["postable_type", "postable_id"], name: "index_posts_on_postable"
+  end
+
   create_table "settings", force: :cascade do |t|
     t.string "var", null: false
     t.text "value"
@@ -119,5 +137,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_10_195334) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "locations", "locations", column: "parent_id"
+  add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "topics", "topics", column: "parent_id"
 end

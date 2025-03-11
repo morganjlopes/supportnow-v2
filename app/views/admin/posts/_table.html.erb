@@ -1,0 +1,36 @@
+<% if posts.empty? %>
+  <p class='p-3'>No posts found</p>
+<% else %>
+  <table id="posts" class='table'>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Name</th>
+        <th>Published</th>
+        <th>Visibility</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% posts.each do |post| %>
+        <tr>
+          <td class='text-center w-icon'>
+            <%= post.is_pinned ? icon('pin') : '' %>
+          </td>
+          <td>
+            <%= link_to truncate(post.name, length: 40), [:admin, post], class: 'text-dark text-decoration-none', title: post.name %>
+          </td>
+          <td>
+            <%= format_date(post.published_at) %>
+          </td>
+          <td>
+            <%= post.visibility %>
+          </td>
+          <td class='text-end'>
+            <%= render 'actions', post: post %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

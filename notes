@@ -1,6 +1,7 @@
 # WIP
 - javascript (no CDN for bootstrap)
 - track audit on rich_text
+- add workspace to post
 
 # DOCS
 - keyboard shortcuts
@@ -11,7 +12,29 @@
 UserTag (@username)
 ===
 
-Note 
+rails g scaffold Post name:string slug:string uuid:uuid post_type:integer visibility:integer is_pinned:boolean published_at:datetime tags:jsonb
+Post
+name
+slug
+uuid
+post_type:integer
+visibility:integer
+is_pinned:boolean
+published_at:datetime
+tags:jsonb
+
+content
+parent
+===
+
+Entity
+name
+slug
+uuid
+parent
+website_url
+
+description
 ===
 
 rails g scaffold Location name:string abbreviation:string location_type:string slug:string uuid:uuid

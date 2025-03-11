@@ -21,11 +21,14 @@ a {
 
 trix-editor,
 .form-control,
-.choices__inner {
+.choices__inner,
+.choices__input,
+.input-group-text {
   border-color: var(--bs-secondary);
   border-radius: var(--bs-border-radius);
   background-color: white;
   font-size: 14px;
+  margin-bottom: 0px;
 }
 
 .w-icon {
@@ -51,7 +54,7 @@ trix-editor,
 }
 
 .choices__list--dropdown {
-  height: 250px;
+  min-height: 150px;
 }
 
 .choicesSelect {
@@ -62,6 +65,12 @@ trix-editor,
   padding: 0px;
 }
 
+.choices__list--multiple .choices__item {
+  background: var(--color-tertiary);
+  border: 1px solid var(--color-tertiary);
+  margin-bottom: 0px;
+}
+
 .trix-inset-editor {
   .trix-button {
     border-bottom: 0;
@@ -69,7 +78,7 @@ trix-editor,
   }
 
   trix-editor {
-    min-height: 200px;
+    min-height: 300px;
     margin-top: -57px;
     padding-top: 47px;
   }
