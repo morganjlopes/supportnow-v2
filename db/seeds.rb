@@ -216,3 +216,19 @@ end
 Post.create([
   { name: 'User Roles', content: "Admin: SupportNow staff who are responsible for maintaining the product and organization.<br>Organizers: Individuals who manage Workspaces and Campaigns.<br>Beneficiaries: The individual who receives funds from a Workspace.<br>Supporters: Individuals who chip in to help via acts of service, such as: Donations, Meals, To-todos, and more." }
 ])
+
+puts "Create Task Types"
+TaskType.create([
+  { name: 'Meals',             position: 1 },
+  { name: 'Transportation',    position: 2 },
+  { name: 'Errands',           position: 3 },
+  { name: 'Pet Care',          position: 4 },
+  { name: 'Inside the House',  position: 5 },
+  { name: 'Outside the House', position: 6 },
+  { name: 'Child Care',        position: 7 },
+  { name: 'Prayer',            position: 8 },
+  { name: 'Other',             position: 9 },
+])
+
+
+  

@@ -1,0 +1,17 @@
+<% content_for :title, @task_type.name %>
+<% content_for :page_actions do %>
+  <%= render 'admin/task_types/actions', task_type: @task_type %>
+<% end %>
+
+<div class='row'>
+  <div class='col-sm-8'>
+    <% tabs = [
+      { name: "#{icon('attributes', 'me-1')} Details", key: nil, partial: @task_type },
+      { name: "#{icon('changelog', 'me-1')} Change Log", key: 'change_log', partial: 'admin/audits/accordion', locals: { auditable: @task_type } }
+    ] %>
+
+    <%= render 'admin/shared/show_menu', tabs: tabs %>
+  </div>
+  <div class='col-sm-4'>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+<% if task_types.empty? %>
+  <p class='p-3'>No todo types found</p>
+<% else %>
+  <table id="task_types" class='table'>
+    <thead>
+      <tr>
+        <th></th>
+        <th>Name</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% task_types.each do |task_type| %>
+        <tr>
+          <td class='w-icon text-center'>
+            <%= icon(task_type.slug) %>
+          </td>
+          <td>
+            <%= link_to task_type.name, [:admin, task_type], class: 'text-dark text-decoration-none' %>
+          </td>
+          <td class='text-end'><%= render 'actions', task_type: task_type %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

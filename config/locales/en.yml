@@ -22,9 +22,19 @@ en:
     social_profiles: 'fa-light fa-icons'
     messages: 'fa-light fa-messages'
     notifications: 'fa-light fa-bell'
+    task_types: 'fa-light fa-square-sliders'
     locations: 'fa-light fa-map-location'
     topics: 'fa-light fa-book'
     entities: 'fa-light fa-store'
+    meals: 'fa-light fa-utensils'
+    transportation: 'fa-light fa-car'
+    errands: 'fa-light fa-list-check'
+    pet-care: 'fa-light fa-dog'
+    inside-the-house: 'fa-light fa-broom-wide'
+    outside-the-house: 'fa-light fa-house-tree'
+    child-care: 'fa-light fa-child'
+    prayer: 'fa-light fa-praying-hands'
+    other: 'fa-light fa-box-heart'
   topics:
     accident:
       icon: 'fa-light fa-person-falling-burst'
@@ -130,3 +140,5 @@ en:
       icon: 'fa-light fa-person-military-rifle'
     emt:
       icon: 'fa-light fa-bandage'
+  task_types:
+    name: Todo Type

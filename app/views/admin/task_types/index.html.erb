@@ -1,0 +1,10 @@
+<% content_for :title, t('task_types.name').pluralize %>
+<% content_for :page_actions do %>
+  <%= link_to new_admin_task_type_path, class: 'btn btn-primary' do %>
+    <%= icon('add', 'me-1') %> New <%= t('task_types.name') %>
+  <% end %>
+<% end %>
+
+<%= render 'admin/shared/index_menu', item_name: t('task_types.name').pluralize, filter_options: TaskType.filter_options %>
+
+<%= render 'table', task_types: @task_types %>

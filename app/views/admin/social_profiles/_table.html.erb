@@ -1,22 +1,26 @@
-<table class='table'>
-  <thead>
-    <tr>
-      <th class='text-center w-icon'></th>
-      <th>Profilable</th>
-      <th>Url</th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <% social_profiles.each do |profile| %>
+<% if social_profiles.empty? %>
+  <p class='p-3'>No socials found</p>
+<% else %>
+  <table class='table'>
+    <thead>
       <tr>
-        <td><i class='fab fa-<%= profile.brand %>'></i></td>
-        <td>
-          <%= profile.profilable&.name %>
-        </td>
-        <td><%= profile.url %></td>
-        <td class='text-end'><%= render 'actions', social_profile: profile %></td>
+        <th class='text-center w-icon'></th>
+        <th>Profilable</th>
+        <th>Url</th>
+        <th></th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <% social_profiles.each do |profile| %>
+        <tr>
+          <td><i class='fab fa-<%= profile.brand %>'></i></td>
+          <td>
+            <%= profile.profilable&.name %>
+          </td>
+          <td><%= profile.url %></td>
+          <td class='text-end'><%= render 'actions', social_profile: profile %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

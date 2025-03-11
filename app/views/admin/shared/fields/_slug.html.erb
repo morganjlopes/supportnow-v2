@@ -1,12 +1,18 @@
 <% resource = f.object %>
+<% no_url_elements = defined?(disable_url) && disable_url %>
 
 <% unless resource.slug.nil? || resource.id.nil? %>
   <div class='field'>
     <div class="input-group">
-      <span class="input-group-text bg-white"><%= polymorphic_url(resource.class) %>/</span>
+      <% unless no_url_elements %>
+        <span class="input-group-text bg-white"><%= polymorphic_url(resource.class) %>/</span>
+      <% end %>
       <%= f.text_field :slug, class: "form-control" %>
-      <%= link_to polymorphic_url(resource), target: "_blank", title: 'Open in New Window', class: "btn btn-outline-secondary" do %>
-        <%= icon('external-link', 'fa-lg pt-3') %>
+      
+      <% unless no_url_elements %>
+        <%= link_to polymorphic_url(resource), target: "_blank", title: 'Open in New Window', class: "btn btn-outline-secondary" do %>
+          <%= icon('external-link', 'fa-lg pt-3') %>
+        <% end %>
       <% end %>
     </div>
   </div>
