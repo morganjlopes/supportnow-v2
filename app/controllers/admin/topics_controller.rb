@@ -4,10 +4,11 @@ class Admin::TopicsController < Admin::BaseController
 
   def index
     @topics        = Topic.all
-    @parent        = Topic.find(params[:parent])         if params[:parent].present?
-    @topics        = @topics.where(parent: @parent)      if @parent.present?
-    @topics        = @topics.send(params[:scope])        if params[:scope].present?
-    @topics        = @topics.contains(params[:q])        if params[:q].present?
+    @parent        = Topic.find(params[:parent])                if params[:parent].present?
+    @topics        = @topics.where(parent: @parent)             if @parent.present?
+    @topics        = @topics.send(params[:scope])               if params[:scope].present?
+    @topics        = @topics.contains(params[:q])               if params[:q].present?
+    @topics        = @topics.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
     @pagy, @topics = pagy(@topics)
     
     respond_to do |format|

@@ -178,6 +178,7 @@ location_usa.subordinates.create([
   { name: 'Wyoming', location_type: :state },
 ])
 
+puts "Creating Entities"
 Entity.create([
   { name: 'SupportNow', website_url: 'https://supportnow.org', contact_email: '', contact_phone: '' },
   { name: 'Team Luke Hope for Minds', website_url: 'https://teamlukehopeforminds.org/', contact_email: 'chelsea@teamlukehopeforminds.org', contact_phone: '512-845-1466' },
@@ -187,6 +188,31 @@ Entity.create([
   { name: 'Monkey in My Chair', website_url: 'https://www.monkeyinmychair.org/', contact_email: '', contact_phone: '785-515-2211' }
 ])
 
+puts "Creating Edge Entities"
+Entity.create([
+  { name: 'w/o Website', website_url: '', contact_email: '', contact_phone: '' },
+  { name: 'w/ Facebook Profile', social_profiles_attributes: [{ brand: 'facebook', url: 'https://www.facebook.com/SupportNowOrg' }] },
+  { name: 'w/ Twitter Profile', social_profiles_attributes: [{ brand: 'twitter', url: 'https://twitter.com/SupportNowOrg' }] },
+  { name: 'w/ Instagram Profile', social_profiles_attributes: [{ brand: 'instagram', url: 'https://www.instagram.com/SupportNowOrg' }] },
+  { 
+    name: 'w/ All Profiles', social_profiles_attributes: [
+      { brand: 'facebook', url: 'https://www.facebook.com/SupportNowOrg' },
+      { brand: 'twitter', url: 'https://twitter.com/SupportNowOrg' },
+      { brand: 'instagram', url: 'https://www.instagram.com/SupportNowOrg' },
+      { brand: 'linkedin', url: 'https://www.linkedin.com/company/SupportNowOrg' },
+      { brand: 'youtube', url: 'https://www.youtube.com/channel/SupportNowOrg' },
+      { brand: 'pinterest', url: 'https://www.pinterest.com/SupportNowOrg' },
+      { brand: 'tiktok', url: 'https://www.tiktok.com/@SupportNowOrg' },
+    ] 
+  }
+])
+
+puts "Entity Associations"
+Entity.all.each do |entity|
+  entity.topics << Topic.all.sample((0..5).to_a.sample)
+  entity.locations << Location.all.sample((0..5).to_a.sample)
+end
+
 Post.create([
-  { name: 'User Roles', content: "Admin: SupportNow staff who are responsible for maintaining the product and organization.<br>Organizers: Individuals who manage Workspaces and Campaigns.<br>Beneficiaries: The individual who receives funds from a Workspace.<br>Supporters: Individuals who chip in to help via acts of service, such as: Donations, Meals, To-todos, and more."}
+  { name: 'User Roles', content: "Admin: SupportNow staff who are responsible for maintaining the product and organization.<br>Organizers: Individuals who manage Workspaces and Campaigns.<br>Beneficiaries: The individual who receives funds from a Workspace.<br>Supporters: Individuals who chip in to help via acts of service, such as: Donations, Meals, To-todos, and more." }
 ])

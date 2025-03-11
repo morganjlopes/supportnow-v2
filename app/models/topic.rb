@@ -6,6 +6,9 @@ class Topic < ApplicationRecord
 
   audited
 
+  has_many :entity_topics, dependent: :destroy
+  has_many :entities, through: :entity_topics
+
   has_rich_text :description
 
   default_scope { order(:position, :name) }

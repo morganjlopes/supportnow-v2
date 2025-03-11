@@ -5,8 +5,9 @@
     <thead>
       <tr>
         <th>Name</th>
-        <th>Website</th>
         <th>Socials</th>
+        <th class='text-center'>Locations</th>
+        <th class='text-center'>Topics</th>
         <th></th>
       </tr>
     </thead>
@@ -17,10 +18,13 @@
             <%= link_to entity.name, [:admin, entity], class: 'text-dark text-decoration-none' %>
           </td>
           <td>
-            <%= entity.website_url %>
-          </td>
-          <td>
             <%= render 'shared/list_social_profiles', social_profiles: entity.social_profiles %>
+          </td>
+          <td class='text-center'>
+            <%= link_to entity.locations.length, admin_locations_path(ids: entity.locations.ids.join(',')), class: 'btn' %>
+          </td>
+          <td class='text-center'>
+            <%= link_to entity.topics.length, admin_topics_path(ids: entity.topics.ids.join(',')), class: 'btn' %>
           </td>
           <td class='text-end'>
             <%= render 'actions', entity: entity %>

@@ -4,10 +4,11 @@ class Admin::EntitiesController < Admin::BaseController
 
   def index
     @entities        = Entity.all
-    @parent          = Entity.find(params[:parent])     if params[:parent].present?
-    @entities        = @entities.where(parent: @parent) if @parent.present?
-    @entities        = @entities.send(params[:scope])   if params[:scope].present?
-    @entities        = @entities.contains(params[:q])   if params[:q].present?
+    @parent          = Entity.find(params[:parent])                 if params[:parent].present?
+    @entities        = @entities.where(parent: @parent)             if @parent.present?
+    @entities        = @entities.send(params[:scope])               if params[:scope].present?
+    @entities        = @entities.contains(params[:q])               if params[:q].present?
+    @entities        = @entities.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
     @pagy, @entities = pagy(@entities)
   end
 
@@ -71,6 +72,7 @@ class Admin::EntitiesController < Admin::BaseController
         :employee_count,
         :parent_id,
         location_ids: [],
+        topic_ids: [],
         social_profiles_attributes: [[
           :id,
           :brand,

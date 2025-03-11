@@ -31,8 +31,9 @@ trix-editor,
   margin-bottom: 0px;
 }
 
-.w-icon {
-  width: 1rem;
+.w-icon,
+.dropdown-menu i {
+  width: 1.3rem;
 }
 
 .choices[data-type*=select-one] .choices__inner {

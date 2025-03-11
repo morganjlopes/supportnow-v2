@@ -9,6 +9,8 @@ class Entity < ApplicationRecord
   has_many :social_profiles, as: :profilable, dependent: :destroy
   has_many :entity_locations, dependent: :destroy
   has_many :locations, through: :entity_locations
+  has_many :entity_topics, dependent: :destroy
+  has_many :topics, through: :entity_topics
 
   has_rich_text :description
 
@@ -16,14 +18,21 @@ class Entity < ApplicationRecord
 
   default_scope { order(:name) }
 
-  scope :with_website_url, -> { where.not(website_url: nil) }
+  scope :with_website_url,     -> { where.not(website_url: nil) }
+  scope :with_locations,       -> { joins(:locations).distinct }
+  scope :with_topics,          -> { joins(:topics).distinct }
+  scope :with_social_profiles, -> { joins(:social_profiles).distinct }
 
   validates :name, presence: true, uniqueness: { scope: :parent_id }
 
   def self.filter_options
     {
+      'All' => nil,
       'Recent' => 'recent',
-      'With Website' => 'with_website_url'
+      'With Website' => 'with_website_url',
+      'With Locations' => 'with_locations',
+      'With Topics' => 'with_topics',
+      'With Socials' => 'with_social_profiles'
     }
   end
 end

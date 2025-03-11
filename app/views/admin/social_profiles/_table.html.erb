@@ -1,8 +1,8 @@
 <table class='table'>
   <thead>
     <tr>
+      <th class='text-center w-icon'></th>
       <th>Profilable</th>
-      <th>Brand</th>
       <th>Url</th>
       <th></th>
     </tr>
@@ -10,10 +10,10 @@
   <tbody>
     <% social_profiles.each do |profile| %>
       <tr>
+        <td><i class='fab fa-<%= profile.brand %>'></i></td>
         <td>
           <%= profile.profilable&.name %>
         </td>
-        <td><%= profile.brand %></td>
         <td><%= profile.url %></td>
         <td class='text-end'><%= render 'actions', social_profile: profile %></td>
       </tr>

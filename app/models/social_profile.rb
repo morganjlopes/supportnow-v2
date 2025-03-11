@@ -18,6 +18,8 @@ class SocialProfile < ApplicationRecord
     medium:    11,
   }
 
+  scope :contains, -> (q) { where("url iLIKE ?", "%#{q}%") }
+
   validates :brand, presence: true
   validates :url, presence: true, format: { with: VALID_URL_REGEX, message: 'is not a valid URL' }
 
@@ -25,6 +27,13 @@ class SocialProfile < ApplicationRecord
 
   def name
     (brand + ": " + profilable.name).titleize
+  end
+
+  def self.filter_options
+    {
+      'All' => nil,
+      'By Brand' => self.brands
+    }
   end
 
   private

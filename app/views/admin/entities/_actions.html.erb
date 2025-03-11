@@ -22,6 +22,10 @@
             <%= link_with "#{icon(action[:icon], 'me-1')} #{action[:name]}", action[:path], 'dropdown-item' %>
           </li>
         <% end %>
+        <li>
+          <%= link_to entity.website_url, target: '_blank', class: "dropdown-item #{'disabled bg-light' unless entity.website_url.present?}" do %>
+            <%= icon('external-link', 'me-1') %> Visit Website
+          <% end %>
         <li><hr class="dropdown-divider"></li>
         <li>
           <%= link_to admin_entity_path(entity), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item text-danger' do %>

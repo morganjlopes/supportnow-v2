@@ -50,7 +50,7 @@ class Location < ApplicationRecord
       'Countries'     => 'country',
       'States'        => 'state',
       'Cities'        => 'city',
-      'By Country'    => Location.country
+      'By Country'    => self.country
     }
   end
 end

@@ -11,6 +11,13 @@
       <li><%= location.label %></li>
     <% end %>
   </ul>
+
+  <strong>Topics</strong>
+  <ul>
+    <% entity.topics.each do |topic| %>
+      <li><%= topic.label %></li>
+    <% end %>
+  </ul>
   
   <%= render 'admin/shared/show_attributes', resource: entity %>
 </div>

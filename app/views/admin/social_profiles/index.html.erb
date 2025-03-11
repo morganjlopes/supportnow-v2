@@ -1,4 +1,9 @@
-<% content_for :title, "Social profiles" %>
+<% content_for :title, "Socials" %>
+<% content_for :page_actions do %>
+  <%= render 'shared/button_shortcuts' %>
+<% end %>
+
+<%= render 'admin/shared/index_menu', item_name: 'Socials', filter_options: SocialProfile.filter_options %>
 
 <%= render 'table', social_profiles: @social_profiles %>
 

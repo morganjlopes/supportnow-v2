@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_11_182458) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_11_183819) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -97,6 +97,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_11_182458) do
     t.index ["location_id"], name: "index_entity_locations_on_location_id"
   end
 
+  create_table "entity_topics", force: :cascade do |t|
+    t.bigint "entity_id", null: false
+    t.bigint "topic_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["entity_id"], name: "index_entity_topics_on_entity_id"
+    t.index ["topic_id"], name: "index_entity_topics_on_topic_id"
+  end
+
   create_table "friendly_id_slugs", force: :cascade do |t|
     t.string "slug", null: false
     t.integer "sluggable_id", null: false
@@ -175,6 +184,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_11_182458) do
   add_foreign_key "entities", "entities", column: "parent_id"
   add_foreign_key "entity_locations", "entities"
   add_foreign_key "entity_locations", "locations"
+  add_foreign_key "entity_topics", "entities"
+  add_foreign_key "entity_topics", "topics"
   add_foreign_key "locations", "locations", column: "parent_id"
   add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "topics", "topics", column: "parent_id"

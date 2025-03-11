@@ -4,10 +4,11 @@ class Admin::LocationsController < Admin::BaseController
 
   def index
     @locations        = Location.all
-    @parent           = Location.find(params[:parent])         if params[:parent].present?
-    @locations        = @locations.where(parent: @parent)      if @parent.present?
-    @locations        = @locations.send(params[:scope])        if params[:scope].present?
-    @locations        = @locations.contains(params[:q])        if params[:q].present?
+    @parent           = Location.find(params[:parent])                if params[:parent].present?
+    @locations        = @locations.where(parent: @parent)             if @parent.present?
+    @locations        = @locations.send(params[:scope])               if params[:scope].present?
+    @locations        = @locations.contains(params[:q])               if params[:q].present?
+    @locations        = @locations.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
     @pagy, @locations = pagy(@locations)
     
     respond_to do |format|

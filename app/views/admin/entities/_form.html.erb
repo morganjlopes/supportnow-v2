@@ -16,7 +16,15 @@
       </div>
 
       <div class='field'>
+        <%= f.association :parent, input_html: { class: 'form-control choicesSelect'} %>
+      </div>
+
+      <div class='field'>
         <%= f.association :locations, collection: Location.all.map {|l| [l.label, l.id]}, input_html: { class: 'form-control choicesSelect' } %>
+      </div>
+      
+      <div class='field'>
+        <%= f.association :topics, collection: Topic.all.map {|l| [l.label, l.id]}, input_html: { class: 'form-control choicesSelect' } %>
       </div>
     </div>
 
@@ -31,10 +39,6 @@
 
       <div class='field'>
         <%= f.input :employee_count, input_html: { class: 'form-control'} %>
-      </div>
-
-      <div class='field'>
-        <%= f.association :parent, input_html: { class: 'form-control choicesSelect'} %>
       </div>
 
       <div class='field'>
