@@ -1,0 +1,22 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Profilable</th>
+      <th>Brand</th>
+      <th>Url</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% social_profiles.each do |profile| %>
+      <tr>
+        <td>
+          <%= profile.profilable&.name %>
+        </td>
+        <td><%= profile.brand %></td>
+        <td><%= profile.url %></td>
+        <td class='text-end'><%= render 'actions', social_profile: profile %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

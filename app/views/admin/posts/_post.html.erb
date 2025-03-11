@@ -1,10 +1,5 @@
 <div id="<%= dom_id post %>">
-  <% post.attributes.sort.each do |attr| %>
-    <p>
-      <strong><%= attr.first.humanize %>:</strong>
-      <%= attr.last %>
-    </p>
-  <% end %>
+  <%= render 'admin/shared/show_attributes', resource: post %>
 
   <strong>Content:</strong>
   <%= post.content %>

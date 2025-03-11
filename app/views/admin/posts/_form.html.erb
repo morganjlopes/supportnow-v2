@@ -9,17 +9,7 @@
         <%= f.input :name, input_html: { class: 'form-control' } %>
       </div>
 
-      <% unless @post.slug.nil? || @post.id.nil? %>
-        <div class='field'>
-          <div class="input-group">
-            <span class="input-group-text bg-white"><%= posts_url %>/</span>
-            <%= f.text_field :slug, class: "form-control" %>
-            <%= link_to post_url(@post), target: "_blank", title: 'Open in New Window', class: "btn btn-outline-secondary" do %>
-              <%= icon('external-link', 'fa-lg pt-3') %>
-            <% end %>
-          </div>
-        </div>
-      <% end %>
+      <%= render 'admin/shared/fields/slug', f: f %>
 
       <div class='field trix-inset-editor'>
         <%= f.rich_text_area :content, input_html: { class: 'form-control' } %>

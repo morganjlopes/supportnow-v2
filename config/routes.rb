@@ -10,9 +10,11 @@ Rails.application.routes.draw do
     resources :locations
     resources :posts
     resources :entities
+    resources :social_profiles
   end
 
   resources :posts, only: [:index, :show]
+  resources :entities, only: [:index, :show]
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

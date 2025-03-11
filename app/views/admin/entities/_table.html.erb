@@ -6,6 +6,7 @@
       <tr>
         <th>Name</th>
         <th>Website</th>
+        <th>Socials</th>
         <th></th>
       </tr>
     </thead>
@@ -17,6 +18,9 @@
           </td>
           <td>
             <%= entity.website_url %>
+          </td>
+          <td>
+            <%= render 'shared/list_social_profiles', social_profiles: entity.social_profiles %>
           </td>
           <td class='text-end'>
             <%= render 'actions', entity: entity %>

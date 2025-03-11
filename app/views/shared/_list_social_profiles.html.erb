@@ -1,0 +1,9 @@
+<ul class='list-inline mb-0'>
+  <% social_profiles.each do |profile| %>
+    <li class='list-inline-item me-1'>
+      <%= link_to profile.url, class: 'text-dark', target: :_blank do %>
+        <i class='fa-lg fab fa-<%= profile.brand %>'></i>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

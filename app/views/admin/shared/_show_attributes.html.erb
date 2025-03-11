@@ -1,0 +1,6 @@
+<% resource.attributes.sort.each do |attr| %>
+  <p>
+    <strong><%= attr.first.humanize %>:</strong>
+    <%= attr.last %>
+  </p>
+<% end %>

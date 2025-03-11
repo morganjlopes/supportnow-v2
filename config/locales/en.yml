@@ -18,6 +18,7 @@ en:
     back: 'fa-light fa-arrow-left'
     breadcrumb: 'fa-light fa-route'
     posts: 'fa-light fa-envelopes-bulk'
+    social_profiles: 'fa-light fa-icons'
     messages: 'fa-light fa-messages'
     notifications: 'fa-light fa-bell'
     locations: 'fa-light fa-map-location'

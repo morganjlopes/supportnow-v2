@@ -16,6 +16,7 @@ class Admin::EntitiesController < Admin::BaseController
 
   def new
     @entity = Entity.new
+    @entity.social_profiles.build
     add_breadcrumb "New Entity", new_admin_entity_path
   end
 
@@ -68,7 +69,13 @@ class Admin::EntitiesController < Admin::BaseController
         :contact_email,
         :contact_phone,
         :employee_count,
-        :parent_id
+        :parent_id,
+        social_profiles_attributes: [[
+          :id,
+          :brand,
+          :url,
+          :_destroy
+        ]]
       ])
     end
 end

@@ -1,0 +1,11 @@
+<% content_for :title, "New social profile" %>
+
+<h1>New social profile</h1>
+
+<%= render "form", social_profile: @social_profile %>
+
+<br>
+
+<div>
+  <%= link_to "Back to social profiles", social_profiles_path %>
+</div>

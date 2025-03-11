@@ -145,6 +145,11 @@ trix-editor,
   }
 }
 
+fieldset .btn {
+  --bs-btn-padding-x: 1.3rem;
+  --bs-btn-padding-y: 0.7rem;
+}
+
 .btn-link {
   text-decoration: none;
 }

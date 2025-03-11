@@ -1,0 +1,37 @@
+
+<%= simple_form_for([:admin, @social_profile]) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <div class='field'>
+      <label>Belongs To</label>
+      <div class='form-control bg-light text-muted'><%= @social_profile.profilable&.name %></div>
+    </div>
+  
+    <div class='field'>
+      <%= f.input :brand, collection: SocialProfile.brands.keys, input_html: { class: 'form-control' }, include_blank: false %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :url, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :bio, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :username, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :photo_url, input_html: { class: 'form-control' } %>
+    </div>
+
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit, class: 'btn btn-primary' %>
+  </div>
+<% end %>

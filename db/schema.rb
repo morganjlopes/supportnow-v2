@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_11_022801) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_11_160435) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -135,6 +135,19 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_11_022801) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["var"], name: "index_settings_on_var", unique: true
+  end
+
+  create_table "social_profiles", force: :cascade do |t|
+    t.string "profilable_type"
+    t.bigint "profilable_id"
+    t.integer "brand"
+    t.string "url"
+    t.text "bio"
+    t.string "username"
+    t.string "photo_url"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["profilable_type", "profilable_id"], name: "index_social_profiles_on_profilable"
   end
 
   create_table "topics", force: :cascade do |t|

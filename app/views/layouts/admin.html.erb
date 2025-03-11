@@ -33,6 +33,12 @@
                   <%= icon('entities', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Entities</span>
                 <% end %>
               </li>
+
+              <li class="nav-item w-100">
+                <%= link_to admin_social_profiles_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/social_profiles'}" do %>
+                  <%= icon('social_profiles', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Socials</span>
+                <% end %>
+              </li>
             </ul>
           </div>
         </div>

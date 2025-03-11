@@ -6,7 +6,11 @@ class Entity < ApplicationRecord
 
   audited
 
+  has_many :social_profiles, as: :profilable, dependent: :destroy
+
   has_rich_text :description
+
+  accepts_nested_attributes_for :social_profiles, allow_destroy: true
 
   default_scope { order(:name) }
 

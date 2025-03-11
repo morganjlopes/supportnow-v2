@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  profilable: one
+  profilable_type: Profilable
+  brand: 1
+  url: MyString
+  bio: MyText
+  username: MyString
+  photo_url: MyString
+
+two:
+  profilable: two
+  profilable_type: Profilable
+  brand: 1
+  url: MyString
+  bio: MyText
+  username: MyString
+  photo_url: MyString

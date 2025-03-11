@@ -1,0 +1,13 @@
+<% resource = f.object %>
+
+<% unless resource.slug.nil? || resource.id.nil? %>
+  <div class='field'>
+    <div class="input-group">
+      <span class="input-group-text bg-white"><%= polymorphic_url(resource.class) %>/</span>
+      <%= f.text_field :slug, class: "form-control" %>
+      <%= link_to polymorphic_url(resource), target: "_blank", title: 'Open in New Window', class: "btn btn-outline-secondary" do %>
+        <%= icon('external-link', 'fa-lg pt-3') %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

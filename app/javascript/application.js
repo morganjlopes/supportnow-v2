@@ -8,6 +8,32 @@ import 'jquery'
 import 'jquery_ujs'
 
 document.addEventListener('turbo:load', () => {
+  document.querySelector('form').addEventListener('click', function(event) {
+    if (event.target.classList.contains('add_fields')) {
+      event.preventDefault();
+  
+      var time = new Date().getTime();
+      var regexp = new RegExp(event.target.dataset.id, 'g');
+      event.target.insertAdjacentHTML('beforebegin', event.target.dataset.fields.replace(regexp, time));
+    }
+  });
+
+  document.querySelector('form').addEventListener('click', function(event) {
+    if (event.target.classList.contains('remove_fields')) {
+      event.preventDefault();
+  
+      var hiddenField = event.target.previousElementSibling;
+      if (hiddenField && hiddenField.type === 'hidden') {
+        hiddenField.value = '1';
+      }
+  
+      var fieldset = event.target.closest('fieldset');
+      if (fieldset) {
+        fieldset.style.display = 'none';
+      }
+    }
+  });
+  
   if ($('.datetimePicker').length != 0) {
     flatpickr(".datetimePicker", {
       enableTime: true,
