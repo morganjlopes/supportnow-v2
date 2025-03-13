@@ -7,6 +7,10 @@ Rails.application.routes.draw do
     confirmations: 'users/confirmations',
     # omniauth_callbacks: 'users/omniauth_callbacks'
   }
+
+  scope module: 'users', path: '/' do
+    get 'feed', to: 'pages#feed'
+  end
   
   namespace :admin do
     resources :topics
