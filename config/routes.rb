@@ -20,6 +20,7 @@ Rails.application.routes.draw do
     resources :social_profiles
     resources :task_types
     resources :users
+    resources :capabilities
   end
 
   resources :posts, only: [:index, :show]

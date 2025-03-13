@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  slug: MyString
+  uuid: 
+  visibility: 1
+  applies_to: 
+  is_enabled: false
+  position: 1
+
+two:
+  name: MyString
+  slug: MyString
+  uuid: 
+  visibility: 1
+  applies_to: 
+  is_enabled: false
+  position: 1

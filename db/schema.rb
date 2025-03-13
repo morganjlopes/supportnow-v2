@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_13_030712) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_13_210808) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -127,6 +127,20 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_13_030712) do
     t.index ["created_at"], name: "index_audits_on_created_at"
     t.index ["request_uuid"], name: "index_audits_on_request_uuid"
     t.index ["user_id", "user_type"], name: "user_index"
+  end
+
+  create_table "capabilities", force: :cascade do |t|
+    t.string "name"
+    t.integer "visibility"
+    t.jsonb "applies_to", default: ["workspace"]
+    t.boolean "is_enabled", default: true
+    t.integer "position"
+    t.string "slug"
+    t.uuid "uuid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "parent_id"
+    t.index ["parent_id"], name: "index_capabilities_on_parent_id"
   end
 
   create_table "entities", force: :cascade do |t|
@@ -284,6 +298,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_13_030712) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "capabilities", "capabilities", column: "parent_id"
   add_foreign_key "entities", "entities", column: "parent_id"
   add_foreign_key "entity_locations", "entities"
   add_foreign_key "entity_locations", "locations"

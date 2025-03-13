@@ -1,0 +1,28 @@
+<% if capabilities.empty? %>
+  <p class='p-3'>No capabilities found</p>
+<% else %>
+  <table class='table'>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Applies To</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% capabilities.each do |capability| %>
+        <tr>
+          <td>
+            <%= link_to capability.name, [:admin, capability] %>
+          </td>
+          <td>
+            <%= capability.applies_to.join(', ') %>
+          </td>
+          <td class='text-end'>
+            <%= render 'actions', capability: capability %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

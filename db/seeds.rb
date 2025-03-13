@@ -236,4 +236,14 @@ User.create!([
   { email: "morgan@supportnow.org", password: "123123123", first_name: "Morgan", last_name: "Lopes", is_admin: true },
 ])
 
-  
+puts "Create Capabilities"
+Capability.create!([
+  { name: "To-dos",      visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 1 },
+  { name: "Messages",    visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 2 },
+  { name: "Giving",      visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 3 },
+  { name: "Meals",       visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 4 },
+  { name: "Grants",      visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 5 },
+  { name: "Events",      visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 6 },
+  { name: "Memories",    visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 7 },
+  { name: "Marketplace", visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 8 },
+])

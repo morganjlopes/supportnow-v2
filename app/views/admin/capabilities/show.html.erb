@@ -1,0 +1,18 @@
+<% content_for :title, @capability.name %>
+<% content_for :page_actions do %>
+  <%= render 'admin/capabilities/actions', capability: @capability %>
+<% end %>
+
+<div class='row'>
+  <div class='col-sm-8'>
+    <% tabs = [
+      { name: "#{icon('attributes', 'me-1')} Details", key: nil, partial: @capability },
+      { name: "#{icon('subordinates', 'me-1')} Subordinates", key: 'subordinates', partial: 'table', locals: { capabilities: @capability.subordinates } },
+      { name: "#{icon('changelog', 'me-1')} Change Log", key: 'change_log', partial: 'admin/audits/accordion', locals: { auditable: @capability } }
+    ] %>
+
+    <%= render 'admin/shared/show_menu', tabs: tabs %>
+  </div>
+  <div class='col-sm-4'>
+  </div>
+</div>
