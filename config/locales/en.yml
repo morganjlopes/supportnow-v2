@@ -1,6 +1,9 @@
 en:
   hello: "Hello world"
   icons:
+    sign-out: 'fa-light fa-person-walking-dashed-line-arrow-right'
+    dark-mode: 'fa-light fa-moon-stars'
+    light-mode: 'fa-light fa-sun-bright'
     search: 'fa-light fa-search'
     filter: 'fa-light fa-filter'
     download: 'fa-light fa-download'
@@ -16,6 +19,7 @@ en:
     external-link: 'fa-light fa-arrow-up-right-from-square'
     command: 'fa-light fa-command'
     back: 'fa-light fa-arrow-left'
+    settings: 'fa-light fa-cog'
     advanced-settings: 'fa-light fa-sliders'
     breadcrumb: 'fa-light fa-route'
     posts: 'fa-light fa-envelopes-bulk'

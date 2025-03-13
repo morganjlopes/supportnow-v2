@@ -36,6 +36,10 @@ trix-editor,
   width: 1.3rem;
 }
 
+.w-sm {
+  max-width: 400px;
+}
+
 .choices[data-type*=select-one] .choices__inner {
   padding-bottom: 0.75rem;
   border-radius: var(--bs-border-radius);

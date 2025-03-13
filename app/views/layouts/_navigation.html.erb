@@ -29,10 +29,17 @@
                 <label class="form-check-label" for="darkModeSwitch">Dark Mode</label>
               </div>
             </li>
-            <li><a class="dropdown-item" href="#">Action</a></li>
-            <li><a class="dropdown-item" href="#">Another action</a></li>
+            <li>
+              <%= link_to edit_user_registration_path, class: 'dropdown-item' do %>
+                <%= icon('settings', 'me-1') %> Profile Settings
+              <% end %>
+            </li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Something else here</a></li>
+            <li>
+              <%= link_to destroy_user_session_path, method: :delete, class: 'dropdown-item text-danger' do %>
+                <%= icon('sign-out', 'me-1') %> Sign out
+              <% end %>
+            </li>
           </ul>
         </li>
       </ul>
