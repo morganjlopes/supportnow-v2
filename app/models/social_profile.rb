@@ -1,4 +1,6 @@
 class SocialProfile < ApplicationRecord
+  include PgSearch::Model
+
   audited
   
   belongs_to :profilable, polymorphic: true, optional: true
@@ -19,6 +21,15 @@ class SocialProfile < ApplicationRecord
   }
 
   scope :contains, -> (q) { where("url iLIKE ?", "%#{q}%") }
+
+  pg_search_scope :contains, 
+                  against: [
+                    :url,
+                    :username
+                  ],
+                  using: {
+                    tsearch: { prefix: true }
+                  }
 
   validates :brand, presence: true
   validates :url, presence: true, format: { with: VALID_URL_REGEX, message: 'is not a valid URL' }

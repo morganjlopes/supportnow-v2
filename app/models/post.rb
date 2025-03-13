@@ -1,4 +1,5 @@
 class Post < ApplicationRecord
+  include PgSearch::Model
   include Parentable
   include EnsureUuid
   extend FriendlyId
@@ -29,6 +30,18 @@ class Post < ApplicationRecord
   attr_accessor :tags_array
 
   default_scope { order(is_pinned: :desc, published_at: :desc) }
+
+  pg_search_scope :contains, 
+                  against: [
+                    :name
+                  ],
+                  associated_against: {
+                    topics: [:name],
+                    rich_text_content: [:body]
+                  },
+                  using: {
+                    tsearch: { prefix: true }
+                  }
 
   scope :published, -> { where('published_at <= ?', Time.now) }
   scope :pinned, -> { where(is_pinned: true) }

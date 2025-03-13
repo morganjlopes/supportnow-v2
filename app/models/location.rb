@@ -1,4 +1,5 @@
 class Location < ApplicationRecord
+  include PgSearch::Model
   include Parentable
   include EnsureUuid
   extend FriendlyId
@@ -20,6 +21,18 @@ class Location < ApplicationRecord
   }
 
   default_scope { order(:name) }
+
+  pg_search_scope :contains, 
+                  against: [
+                    :name
+                  ],
+                  associated_against: {
+                    entities: [:name],
+                    rich_text_description: [:body]
+                  },
+                  using: {
+                    tsearch: { prefix: true }
+                  }
 
   validates :name,          presence: true, uniqueness: { scope: :parent_id }
   validates :location_type, presence: true

@@ -1,4 +1,5 @@
 class Entity < ApplicationRecord
+  include PgSearch::Model
   include Parentable
   include EnsureUuid
   extend FriendlyId
@@ -17,6 +18,19 @@ class Entity < ApplicationRecord
   accepts_nested_attributes_for :social_profiles, allow_destroy: true
 
   default_scope { order(:name) }
+
+  pg_search_scope :contains, 
+                  against: [
+                    :name,
+                    :website_url
+                  ],
+                  associated_against: {
+                    social_profiles: [:username],
+                    rich_text_description: [:body]
+                  },
+                  using: {
+                    tsearch: { prefix: true }
+                  }
 
   scope :with_website_url,     -> { where.not(website_url: nil) }
   scope :with_locations,       -> { joins(:locations).distinct }

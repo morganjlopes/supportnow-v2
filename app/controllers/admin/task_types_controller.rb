@@ -4,6 +4,9 @@ class Admin::TaskTypesController < Admin::BaseController
 
   def index
     @task_types = TaskType.all
+    @task_types = @task_types.send(params[:scope])               if params[:scope].present?
+    @task_types = @task_types.contains(params[:q])               if params[:q].present?
+    @task_types = @task_types.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
   end
 
   def show
