@@ -20,6 +20,7 @@ class Admin::UsersController < Admin::BaseController
   end
 
   def edit
+    @user.build_mailing_address unless @user.mailing_address.present?
     add_breadcrumb "Edit User", edit_admin_user_path(@user)
   end
 
@@ -64,6 +65,14 @@ class Admin::UsersController < Admin::BaseController
         :first_name,
         :last_name,
         :username,
+        mailing_address_attributes: [
+          :id,
+          :street_line_1,
+          :street_line_2,
+          :city,
+          :state,
+          :zip_code,
+        ]
       ])
     end
 end
