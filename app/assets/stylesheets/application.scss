@@ -179,3 +179,32 @@ input.form-control::placeholder {
 .list-actions li.list-inline-item {
   margin-right: 0rem;
 }
+
+$color-mode-type: data;
+
+.bg-theme-secondary {
+  color: var(--bs-primary-text-emphasis);
+  background-color: var(--bs-secondary-bg-subtle);
+}
+
+[data-bs-theme=dark] { 
+  --bs-body-bg: #191919;
+  .bg-light,
+  .bg-white,
+  .btn-light {
+    background-color: #202020!important;
+    color: #d4d4d4;
+  }
+
+  .text-dark {
+    color: #d4d4d4!important;
+  }
+
+  .form-control,
+  trix-editor,
+  trix-toolbar .trix-button,
+  .choices__inner {
+    background-color: #202020;
+    color: #d4d4d4;
+  }
+}

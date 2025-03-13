@@ -6,13 +6,13 @@
 <ul class='list-inline mb-0 list-actions'>
   <% standard_actions.each do |action| %>
     <li class='list-inline-item'>
-      <%= link_with icon(action[:icon]), action[:path], 'btn btn-light' %>
+      <%= link_with icon(action[:icon]), action[:path], 'btn btn-secondary' %>
     </li>
   <% end %>
 
   <li class='list-inline-item'>
     <div class="dropdown">
-      <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
         <%= icon('ellipsis') %>
       </button>
 

@@ -16,7 +16,7 @@
             <%= icon(task_type.slug) %>
           </td>
           <td>
-            <%= link_to task_type.name, [:admin, task_type], class: 'text-dark text-decoration-none' %>
+            <%= link_to task_type.name, [:admin, task_type], class: 'text-decoration-none' %>
           </td>
           <td class='text-end'><%= render 'actions', task_type: task_type %></td>
         </tr>

@@ -215,6 +215,7 @@ end
 
 Post.create([
   { name: 'User Roles', content: "Admin: SupportNow staff who are responsible for maintaining the product and organization.<br>Organizers: Individuals who manage Workspaces and Campaigns.<br>Beneficiaries: The individual who receives funds from a Workspace.<br>Supporters: Individuals who chip in to help via acts of service, such as: Donations, Meals, To-todos, and more." }
+  { name: 'Social Capital', content: "Social Capital is the value that comes from relationships and networks. It is the currency of trust, goodwill, and reciprocity. It is the glue that holds communities together. It is the foundation of SupportNow." }
 ])
 
 puts "Create Task Types"
