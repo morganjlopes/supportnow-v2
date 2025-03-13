@@ -4,6 +4,7 @@ en:
     sign-out: 'fa-light fa-person-walking-dashed-line-arrow-right'
     dark-mode: 'fa-light fa-moon-stars'
     light-mode: 'fa-light fa-sun-bright'
+    feed: 'fa-light fa-rss'
     search: 'fa-light fa-search'
     filter: 'fa-light fa-filter'
     download: 'fa-light fa-download'

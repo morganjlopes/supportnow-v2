@@ -21,7 +21,6 @@ document.addEventListener('turbo:load', () => {
   switchElement.checked = currentTheme === 'dark';
   
   switchElement.addEventListener('change', function () {
-    console.log('asdf')
     if (this.checked) {
       htmlElement.setAttribute('data-bs-theme', 'dark');
       localStorage.setItem('bsTheme', 'dark');
@@ -89,6 +88,7 @@ document.addEventListener('turbo:load', () => {
   });
 
   document.addEventListener("keydown", function (event) {
+    
     // Detect Cmd + K on Mac or Ctrl + K on Windows/Linux
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault(); // Prevent default browser behavior

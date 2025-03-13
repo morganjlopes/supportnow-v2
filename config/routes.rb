@@ -8,7 +8,7 @@ Rails.application.routes.draw do
     # omniauth_callbacks: 'users/omniauth_callbacks'
   }
 
-  scope module: 'users', path: '/' do
+  namespace :users, path: '' do
     get 'feed', to: 'pages#feed'
   end
   

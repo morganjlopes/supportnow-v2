@@ -30,6 +30,11 @@
               </div>
             </li>
             <li>
+              <%= link_to users_feed_path, class: 'dropdown-item' do %>
+                <%= icon('feed', 'me-1') %> My Feed
+              <% end %>
+            </li>
+            <li>
               <%= link_to edit_user_registration_path, class: 'dropdown-item' do %>
                 <%= icon('settings', 'me-1') %> Edit Profile
               <% end %>
