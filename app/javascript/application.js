@@ -141,4 +141,40 @@ document.addEventListener('turbo:load', () => {
   } else if (shortcutMenu) {
     shortcutMenu.remove(); // Remove the shortcut menu if there are no elements with ⌘
   }
+
+  const form = document.querySelector('form');
+
+  // Run only if the form contains add_fields or remove_fields buttons
+  if (form && (document.querySelector('.add_fields') || document.querySelector('.remove_fields'))) {
+    form.addEventListener('click', function (event) {
+      if (event.target.classList.contains('add_fields')) {
+        event.preventDefault();
+
+        let time = new Date().getTime();
+        let id = event.target.dataset.id;
+        let fields = event.target.dataset.fields;
+
+        if (id && fields) {
+          let regex = new RegExp(id, 'g');
+          let newFields = fields.replace(regex, time);
+          event.target.insertAdjacentHTML('beforebegin', newFields);
+        }
+      }
+
+      if (event.target.classList.contains('remove_fields')) {
+        event.preventDefault();
+
+        let hiddenInput = event.target.previousElementSibling;
+        if (hiddenInput && hiddenInput.type === 'hidden') {
+          hiddenInput.value = '1';
+        }
+
+        let fieldset = event.target.closest('fieldset');
+        if (fieldset) {
+          fieldset.style.display = 'none';
+        }
+      }
+    });
+  }
+
 })

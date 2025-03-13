@@ -23,7 +23,8 @@ trix-editor,
 .form-control,
 .choices__inner,
 .choices__input,
-.input-group-text {
+.input-group-text,
+.accordion-item {
   border-color: var(--bs-secondary);
   border-radius: var(--bs-border-radius);
   background-color: white;
