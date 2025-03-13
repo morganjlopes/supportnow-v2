@@ -1,0 +1,6 @@
+<% content_for :title, "Editing User" %>
+<% content_for :page_actions do %>
+  <%= render 'actions', user: @user %>
+<% end %>
+
+<%= render "form", user: @user %>

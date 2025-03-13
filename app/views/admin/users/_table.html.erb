@@ -1,0 +1,32 @@
+<% if users.empty? %>
+  <p class='p-3'>No users found</p>
+<% else %>
+  <table class='table'>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Username</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.each do |user| %>
+        <tr>
+          <td>
+            <%= link_to user.name, [:admin, user], class: 'text-dark text-decoration-none' %>
+          </td>
+          <td>
+            <%= user.email %>
+          </td>
+          <td>
+            <%= user.username %>
+          </td>
+          <td class='text-end'>
+            <%= render 'actions', user: user %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

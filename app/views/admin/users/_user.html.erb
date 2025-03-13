@@ -1,0 +1,7 @@
+<% if user.social_profiles.present? %>
+  <div class='bg-light p-3 mb-3 rounded'>
+    <%= render 'shared/list_social_profiles', social_profiles: user.social_profiles %>
+  </div>
+
+  <%= render 'admin/shared/show_attributes', resource: user %>
+<% end %>

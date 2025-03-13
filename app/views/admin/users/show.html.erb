@@ -1,0 +1,17 @@
+<% content_for :title, @user.name %>
+<% content_for :page_actions do %>
+  <%= render 'admin/users/actions', user: @user %>
+<% end %>
+
+<div class='row'>
+  <div class='col-sm-8'>
+    <% tabs = [
+      { name: "#{icon('attributes', 'me-1')} Details", key: nil, partial: @user },
+      { name: "#{icon('changelog', 'me-1')} Change Log", key: 'change_log', partial: 'admin/audits/accordion', locals: { auditable: @user } }
+    ] %>
+
+    <%= render 'admin/shared/show_menu', tabs: tabs %>
+  </div>
+  <div class='col-sm-4'>
+  </div>
+</div>
