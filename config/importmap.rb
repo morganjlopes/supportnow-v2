@@ -10,3 +10,4 @@ pin "@rails/actiontext", to: "actiontext.esm.js"
 pin "jquery", to: "jquery.min.js", preload: true
 pin "jquery_ujs", to: "jquery_ujs.js", preload: true
 pin 'flatpickr', to: 'flatpickr.min.js'
+pin "ahoy", to: "ahoy.js"

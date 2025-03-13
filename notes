@@ -12,6 +12,13 @@
 UserTag (@username)
 
 # rails g model PostTopic entity:references topic:references
+===
+
+visitable :ahoy_visit
+
+====
+
+rails g model Address street_line_1:string street_line_2:string city:string state:string zip_code:string latitude:float longitude:float
 
 rails g model EntityLocation entity:references location:references
 rails g model EntityTopic entity:references topic:references

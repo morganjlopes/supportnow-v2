@@ -6,8 +6,11 @@ import "trix"
 import "@rails/actiontext"
 import 'jquery'
 import 'jquery_ujs'
+import "ahoy"
 
 document.addEventListener('turbo:load', () => {
+
+  ahoy.trackClicks(".ahoyClick");
 
   const htmlElement = document.documentElement;
   const switchElement = document.getElementById('darkModeSwitch');
@@ -25,32 +28,6 @@ document.addEventListener('turbo:load', () => {
     } else {
       htmlElement.setAttribute('data-bs-theme', 'light');
       localStorage.setItem('bsTheme', 'light');
-    }
-  });
-  
-  document.querySelector('form').addEventListener('click', function(event) {
-    if (event.target.classList.contains('add_fields')) {
-      event.preventDefault();
-  
-      var time = new Date().getTime();
-      var regexp = new RegExp(event.target.dataset.id, 'g');
-      event.target.insertAdjacentHTML('beforebegin', event.target.dataset.fields.replace(regexp, time));
-    }
-  });
-
-  document.querySelector('form').addEventListener('click', function(event) {
-    if (event.target.classList.contains('remove_fields')) {
-      event.preventDefault();
-  
-      var hiddenField = event.target.previousElementSibling;
-      if (hiddenField && hiddenField.type === 'hidden') {
-        hiddenField.value = '1';
-      }
-  
-      var fieldset = event.target.closest('fieldset');
-      if (fieldset) {
-        fieldset.style.display = 'none';
-      }
     }
   });
   
