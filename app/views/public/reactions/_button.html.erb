@@ -3,11 +3,11 @@
   <%= f.input :reactable_id, as: :hidden, input_html: { value: reactable.id } %>
   <%= f.input :emoji, as: :hidden %>
   <%= f.input :unified, as: :hidden %>
-  <%= f.input :keywords %>
+  <%= f.input :keywords, as: :hidden %>
   
   <div class="dropdown">
     <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-      <i class="fa-thin fa-heart-circle-plus fa-lg me-1"></i> Add Reaction
+      <i class="fa-thin fa-heart-circle-plus fa-lg me-1"></i>
     </button>
     <div class="dropdown-menu border-0 shadow emojiMart">
     </div>

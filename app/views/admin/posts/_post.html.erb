@@ -1,4 +1,10 @@
 <div id="<%= dom_id post %>">
+  <div class='field'>
+    <%= link_to post_url(post), target: '_blank' do %>
+      <%= post_url(post) %>
+    <% end %>
+  </div>
+
   <%= render 'admin/reactions/list', reactable: post %>
   
   <%= render 'admin/shared/show_attributes', resource: post %>
