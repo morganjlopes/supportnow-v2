@@ -1,0 +1,8 @@
+<ul class='list-inline'>
+  <% reactable.reactions.group(:emoji).count.each do |emoji, count| %>
+    <li class='list-inline-item me-0 btn btn-light'>
+      <%= emoji %>
+      <%= count %>
+    </li>
+  <% end %>
+</ul>

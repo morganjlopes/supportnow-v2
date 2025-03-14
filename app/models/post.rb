@@ -11,6 +11,7 @@ class Post < ApplicationRecord
 
   has_many :post_topics, dependent: :destroy
   has_many :topics, through: :post_topics
+  has_many :reactions, as: :reactable, dependent: :destroy
 
   has_rich_text :content
 

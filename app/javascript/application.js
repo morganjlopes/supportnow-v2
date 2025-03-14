@@ -177,4 +177,25 @@ document.addEventListener('turbo:load', () => {
     });
   }
 
+  const pickerOptions = {
+    parent: document.querySelector('.emojiMart'),
+    onEmojiSelect: handleEmojiSelect,
+    icons: 'auto',
+    theme: currentTheme,
+  }
+  
+  const picker = new EmojiMart.Picker(pickerOptions);
+
+  function handleEmojiSelect(emoji) {
+    const emoji_input    = document.querySelector('#reaction_emoji'),
+          unified_input  = document.querySelector('#reaction_unified'),
+          keywords_input = document.querySelector('#reaction_keywords'),
+          form           = emoji_input.closest('form');
+
+    emoji_input.value    = emoji['native'];
+    unified_input.value  = emoji['unified'];
+    keywords_input.value = emoji['keywords'];
+
+    form.requestSubmit();
+  }
 })

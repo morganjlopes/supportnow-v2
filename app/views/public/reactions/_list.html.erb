@@ -1,0 +1,14 @@
+<ul class='list-inline'>
+  <% reactable.reactions.group(:emoji).count.each do |emoji, count| %>
+    <li class='list-inline-item me-0'>
+      <%= link_to reactions_path(reaction: {reactable_type: reactable.class, reactable_id: reactable, emoji: emoji}), method: :post, class: "btn #{current_user.present? && current_user.emojis_by_reactable(reactable).include?(emoji) ? 'btn-primary-light' : 'btn-light'}" do %>
+        <%= emoji %>
+        <%= count %>
+      <% end %>
+    </li>
+  <% end %>
+
+  <li class='list-inline-item me-0'>
+    <%= render 'public/reactions/button', reactable: reactable %>
+  </li>
+</ul>

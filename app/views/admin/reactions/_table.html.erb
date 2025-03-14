@@ -1,0 +1,32 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Reactable</th>
+      <th>Name</th>
+      <th class='text-center'>Emoji</th>
+      <th>Unified</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% reactions.each do |reaction| %>
+      <tr>
+        <td>
+          <%= reaction.reactable_type %>
+        </td>
+        <td>
+          <%= reaction.reactable.name %>
+        </td>
+        <td class='text-center'>
+          <%= reaction.emoji %>
+        </td>
+        <td>
+          <span class='text-muted'><%= reaction.unified %></span>
+        </td>
+        <td class='text-end'>
+          <%= render 'actions', reaction: reaction %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

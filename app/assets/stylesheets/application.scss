@@ -41,6 +41,14 @@ trix-editor,
   max-width: 400px;
 }
 
+.w-md {
+  max-width: 600px;
+}
+
+.w-lg {
+  max-width: 800px;
+}
+
 .choices[data-type*=select-one] .choices__inner {
   padding-bottom: 0.75rem;
   border-radius: var(--bs-border-radius);
@@ -159,6 +167,11 @@ fieldset .btn {
 
 .btn-link {
   text-decoration: none;
+}
+
+.btn-primary-light {
+  background-color: #c9e6ff;
+  color: var(--color-tertiary);
 }
 
 .breadcrumb {

@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+
   devise_for :users, controllers: {
     sessions: 'users/sessions',
     registrations: 'users/registrations',
@@ -21,10 +22,15 @@ Rails.application.routes.draw do
     resources :task_types
     resources :users
     resources :capabilities
+    resources :reactions, only: [:index, :show, :destroy]
   end
 
-  resources :posts, only: [:index, :show]
-  resources :entities, only: [:index, :show]
+  scope module: 'public' do
+    resources :reactions, only: [:create]
+    resources :posts, only: [:index, :show]
+    resources :entities, only: [:index, :show]
+  end
+
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest

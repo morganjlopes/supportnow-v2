@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_13_210808) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_14_002916) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -225,6 +225,21 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_13_210808) do
     t.index ["postable_type", "postable_id"], name: "index_posts_on_postable"
   end
 
+  create_table "reactions", force: :cascade do |t|
+    t.string "reactable_type", null: false
+    t.bigint "reactable_id", null: false
+    t.bigint "user_id", null: false
+    t.string "emoji"
+    t.string "unified"
+    t.jsonb "keywords"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "ahoy_visit_id"
+    t.index ["ahoy_visit_id"], name: "index_reactions_on_ahoy_visit_id"
+    t.index ["reactable_type", "reactable_id"], name: "index_reactions_on_reactable"
+    t.index ["user_id"], name: "index_reactions_on_user_id"
+  end
+
   create_table "settings", force: :cascade do |t|
     t.string "var", null: false
     t.text "value"
@@ -308,6 +323,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_13_210808) do
   add_foreign_key "post_topics", "posts"
   add_foreign_key "post_topics", "topics"
   add_foreign_key "posts", "posts", column: "parent_id"
+  add_foreign_key "reactions", "users"
   add_foreign_key "topics", "topics", column: "parent_id"
   add_foreign_key "users", "addresses", column: "mailing_address_id"
 end

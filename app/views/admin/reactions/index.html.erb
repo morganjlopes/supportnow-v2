@@ -1,0 +1,10 @@
+<% content_for :title, "Reactions" %>
+<% content_for :page_actions do %>
+  <%= link_to '#', class: "btn btn-primary disabled" do %>
+    <%= icon('add') %> New Reaction
+  <% end %>
+<% end %>
+
+<%= render 'admin/shared/index_menu', item_name: 'Reaction', filter_options: Reaction.filter_options %>
+
+<%= render 'admin/reactions/table', reactions: @reactions %>

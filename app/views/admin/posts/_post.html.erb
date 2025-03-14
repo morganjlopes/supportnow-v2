@@ -1,4 +1,6 @@
 <div id="<%= dom_id post %>">
+  <%= render 'admin/reactions/list', reactable: post %>
+  
   <%= render 'admin/shared/show_attributes', resource: post %>
 
   <strong>Topics</strong>

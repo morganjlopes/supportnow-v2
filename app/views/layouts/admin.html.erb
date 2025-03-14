@@ -51,6 +51,12 @@
                   <%= icon('capabilities', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Capabilities</span>
                 <% end %>
               </li>
+
+              <li class="nav-item w-100">
+                <%= link_to admin_reactions_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/reactions'}" do %>
+                  <%= icon('reactions', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Reactions</span>
+                <% end %>
+              </li>
             </ul>
           </div>
         </div>

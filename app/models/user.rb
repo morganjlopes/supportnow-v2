@@ -10,6 +10,7 @@ class User < ApplicationRecord
   belongs_to :mailing_address, class_name: "Address", optional: true
 
   has_many :social_profiles, as: :profilable, dependent: :destroy
+  has_many :reactions, dependent: :destroy
 
   accepts_nested_attributes_for :mailing_address
 
@@ -17,6 +18,10 @@ class User < ApplicationRecord
 
   def name
     "#{first_name} #{last_name}"
+  end
+
+  def emojis_by_reactable(reactable)
+    reactions.where(reactable: reactable).pluck(:emoji)
   end
 
   def self.filter_options

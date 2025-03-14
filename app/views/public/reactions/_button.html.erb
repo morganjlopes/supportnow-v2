@@ -1,0 +1,15 @@
+<%= simple_form_for(reactable.reactions.new) do |f| %>
+  <%= f.input :reactable_type, as: :hidden, input_html: { value: reactable.class.name } %>
+  <%= f.input :reactable_id, as: :hidden, input_html: { value: reactable.id } %>
+  <%= f.input :emoji, as: :hidden %>
+  <%= f.input :unified, as: :hidden %>
+  <%= f.input :keywords %>
+  
+  <div class="dropdown">
+    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="fa-thin fa-heart-circle-plus fa-lg me-1"></i> Add Reaction
+    </button>
+    <div class="dropdown-menu border-0 shadow emojiMart">
+    </div>
+  </div>
+<% end %>
