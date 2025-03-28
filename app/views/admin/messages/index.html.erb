@@ -1,0 +1,7 @@
+<% content_for :title, "Messages" %>
+<% content_for :page_actions do %>
+  <%= render 'shared/button_shortcuts' %>
+<% end %>
+
+<%= render 'admin/shared/index_menu', item_name: 'Message', filter_options: Message.filter_options %>
+<%= render 'table', messages: @messages %>

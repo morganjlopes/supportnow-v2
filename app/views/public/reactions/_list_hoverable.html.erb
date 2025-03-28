@@ -1,0 +1,17 @@
+<% redirect_url = defined?(redirect_url) ? redirect_url : nil %>
+<ul class='list-inline mb-0' style='width: 50vw;'>
+  <% reactable.reactions.group(:emoji).count.each do |emoji, count| %>
+    <li class='list-inline-item me-0'>
+      <%= link_to reactions_path(redirect_url: redirect_url, reaction: {reactable_type: reactable.class, reactable_id: reactable, emoji: emoji}), method: :post, class: "btn #{current_user.present? && current_user.emojis_by_reactable(reactable).include?(emoji) ? 'btn-primary-light' : 'btn-light'}" do %>
+        <%= emoji %>
+        <%= count %>
+      <% end %>
+    </li>
+  <% end %>
+
+  <% unless reactable.user == current_user %>
+    <li class='list-inline-item me-0 display-on-hover'>
+      <%= render 'public/reactions/button', reactable: reactable, redirect_url: redirect_url %>
+    </li>
+  <% end %>
+</ul>

@@ -3,10 +3,8 @@ class Admin::TaskTypesController < Admin::BaseController
   before_action :set_task_type, only: %i[ show edit update destroy ]
 
   def index
-    @task_types = TaskType.all
-    @task_types = @task_types.send(params[:scope])               if params[:scope].present?
-    @task_types = @task_types.contains(params[:q])               if params[:q].present?
-    @task_types = @task_types.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
+    @task_types        = _process_searchable_params(TaskType.all)
+    @pagy, @task_types = pagy(@task_types)
   end
 
   def show

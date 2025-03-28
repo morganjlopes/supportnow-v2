@@ -1,7 +1,8 @@
-<ul class='list-inline'>
+<% redirect_url = defined?(redirect_url) ? redirect_url : nil %>
+<ul class='list-inline mb-0'>
   <% reactable.reactions.group(:emoji).count.each do |emoji, count| %>
     <li class='list-inline-item me-0'>
-      <%= link_to reactions_path(reaction: {reactable_type: reactable.class, reactable_id: reactable, emoji: emoji}), method: :post, class: "btn #{current_user.present? && current_user.emojis_by_reactable(reactable).include?(emoji) ? 'btn-primary-light' : 'btn-light'}" do %>
+      <%= link_to reactions_path(redirect_url: redirect_url, reaction: {reactable_type: reactable.class, reactable_id: reactable, emoji: emoji}), method: :post, class: "btn #{current_user.present? && current_user.emojis_by_reactable(reactable).include?(emoji) ? 'btn-primary-light' : 'btn-light'}" do %>
         <%= emoji %>
         <%= count %>
       <% end %>
@@ -9,6 +10,6 @@
   <% end %>
 
   <li class='list-inline-item me-0'>
-    <%= render 'public/reactions/button', reactable: reactable %>
+    <%= render 'public/reactions/button', reactable: reactable, redirect_url: redirect_url %>
   </li>
 </ul>

@@ -1,4 +1,5 @@
 class Users::ChatsController < ApplicationController
+  before_action :authenticate_user!
   add_breadcrumb "Chats", :users_chats_path
   before_action :set_chat, only: %i[ show edit update destroy ]
 
@@ -15,7 +16,7 @@ class Users::ChatsController < ApplicationController
   end
 
   def edit
-    add_breadcrumb "Edit Chat", edit_users
+    add_breadcrumb "Edit Chat", edit_users_chat_path(@chat)
   end
 
   def create

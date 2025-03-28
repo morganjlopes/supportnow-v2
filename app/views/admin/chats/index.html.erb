@@ -1,3 +1,11 @@
-<%= render 'table', chats: @chats %>
+<% content_for :title, "Chats" %>
+<% content_for :page_actions do %>
+  <%= render 'shared/button_shortcuts' %>
+  <%= link_to new_admin_chat_path, class: "btn btn-primary" do %>
+    <%= icon('add', 'me-1') %>
+    New Chat
+  <% end %>
+<% end %>
 
-<%= link_to "New chat", new_admin_chat_path, class: 'btn btn-primary' %>
+<%= render 'admin/shared/index_menu', item_name: 'Chat', filter_options: Chat.filter_options %>
+<%= render 'table', chats: @chats %>

@@ -1,12 +1,7 @@
 <div id="<%= dom_id chat %>">
   <p>
     <strong>Chattable:</strong>
-    <%= chat.chattable_id %>
-  </p>
-
-  <p>
-    <strong>Name:</strong>
-    <%= chat.name %>
+    <%= chat.chattable&.name %>
   </p>
 
   <p>
@@ -22,6 +17,11 @@
   <p>
     <strong>Visibility:</strong>
     <%= chat.visibility %>
+  </p>
+
+  <p>
+    <strong>Messages:</strong>
+    <%= chat.messages.count %>
   </p>
 
 </div>

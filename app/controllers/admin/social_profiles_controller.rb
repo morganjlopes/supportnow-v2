@@ -3,10 +3,7 @@ class Admin::SocialProfilesController < Admin::BaseController
   before_action :set_social_profile, only: %i[ show edit update destroy ]
 
   def index
-    @social_profiles        = SocialProfile.all
-    @social_profiles        = @social_profiles.send(params[:scope])               if params[:scope].present?
-    @social_profiles        = @social_profiles.contains(params[:q])               if params[:q].present?
-    @social_profiles        = @social_profiles.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
+    @social_profiles        = _process_searchable_params(SocialProfile.all)
     @pagy, @social_profiles = pagy(@social_profiles)
   end
 

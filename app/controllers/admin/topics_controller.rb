@@ -3,12 +3,7 @@ class Admin::TopicsController < Admin::BaseController
   before_action :set_topic, only: %i[ show edit update destroy ]
 
   def index
-    @topics        = Topic.all
-    @parent        = Topic.find(params[:parent])                if params[:parent].present?
-    @topics        = @topics.where(parent: @parent)             if @parent.present?
-    @topics        = @topics.send(params[:scope])               if params[:scope].present?
-    @topics        = @topics.contains(params[:q])               if params[:q].present?
-    @topics        = @topics.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
+    @topics        = _process_searchable_params(Topic.all)
     @pagy, @topics = pagy(@topics)
     
     respond_to do |format|

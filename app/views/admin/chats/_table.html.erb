@@ -1,20 +1,30 @@
-<% content_for :title, "Chats" %>
-
-<table class='table'>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Chattable</th>
-    </tr>
-  </thead>
-  <tbody>
-    <% chats.each do |chat| %>
+<% if chats.empty? %>
+  <p class='p-3'>No chats found</p>
+<% else %>
+  <table class='table'>
+    <thead>
       <tr>
-        <td>
-          <%= link_to chat.name, admin_chat_path(chat), class: 'text-dark text-decoration-none' %>
-        </td>
-        <td><%= chat.chattable&.name %></td>
+        <th>Name</th>
+        <th>Chattable</th>
+        <th class='text-center'>Messages</th>
+        <th class='text-center'>Reactions</th>
+        <th></th>
       </tr>
-    <% end %>
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      <% chats.each do |chat| %>
+        <tr>
+          <td>
+            <%= link_to chat.name, admin_chat_path(chat), class: 'text-dark text-decoration-none' %>
+          </td>
+          <td><%= chat.chattable&.name %></td>
+          <td class='text-center'><%= chat.messages.count %></td>
+          <td class='text-center'><%= chat.reactions.count %></td>
+          <td class='text-end'>
+            <%= render 'actions', chat: chat %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

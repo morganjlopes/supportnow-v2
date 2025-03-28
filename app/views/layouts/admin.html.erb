@@ -57,6 +57,25 @@
                   <%= icon('reactions', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Reactions</span>
                 <% end %>
               </li>
+
+              <li class="nav-item w-100">
+                <%= link_to admin_chats_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/chats'}" do %>
+                  <%= icon('chats', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Chats</span>
+                <% end %>
+              </li>
+
+              <li class="nav-item w-100">
+                <%= link_to admin_messages_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/messages'}" do %>
+                  <%= icon('messages', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Messages</span>
+                <% end %>
+              </li>
+
+              <li class="nav-item w-100">
+                <%= link_to admin_users_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/users'}" do %>
+                  <%= icon('users', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Users</span>
+                <% end %>
+              </li>
+
             </ul>
           </div>
         </div>

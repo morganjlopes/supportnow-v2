@@ -1,10 +1,15 @@
-<p style="color: green"><%= notice %></p>
+<% content_for :title, @chat.name %>
+<% content_for :page_actions do %>
+  <%= render 'admin/chats/actions', chat: @chat %>
+<% end %>
 
-<%= render @chat %>
-
-<div>
-  <%= link_to "Edit this chat", edit_chat_path(@chat) %> |
-  <%= link_to "Back to chats", chats_path %>
-
-  <%= button_to "Destroy this chat", @chat, method: :delete %>
+<div class='row'>
+  <div class='col-sm-6'>
+    <%= render @chat %>
+  </div>
+  <div class='col-sm-6'>
+    <div class='card bg-light'>
+      <%= render 'users/chats/chat', chat: @chat %>
+    </div>
+  </div>
 </div>

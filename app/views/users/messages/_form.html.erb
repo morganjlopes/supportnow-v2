@@ -1,0 +1,19 @@
+
+<%= simple_form_for([:users, message]) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+  <%= f.input :messageable_id, as: :hidden %>
+  <%= f.input :messageable_type, as: :hidden %>
+  <%= f.input :parent_id, as: :hidden %>
+
+  <div class="field trix-inset-editor">
+    <%= f.rich_text_area :content, class: "h-form-control", placeholder: ("Write the first message..." if message.messageable.messages.count == 0), autofocus: true %>
+  </div>
+
+  <div class="form-actions">
+    <%= button_tag type: 'submit', class: 'btn btn-primary' do %>
+      <%= icon('send', 'me-1') %>
+      Send
+    <% end %>
+  </div>
+<% end %>

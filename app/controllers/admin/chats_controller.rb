@@ -3,10 +3,7 @@ class Admin::ChatsController < Admin::BaseController
   before_action :set_chat, only: %i[ show edit update destroy ]
 
   def index
-    @chats        = Chat.all
-    @chats        = @chats.send(params[:scope])               if params[:scope].present?
-    @chats        = @chats.contains(params[:q])               if params[:q].present?
-    @chats        = @chats.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
+    @chats        = _process_searchable_params(Chat.all)
     @pagy, @chats = pagy(@chats)
   end
 
@@ -19,7 +16,7 @@ class Admin::ChatsController < Admin::BaseController
   end
 
   def edit
-    add_breadcrumb "Edit Chat", edit_admin
+    add_breadcrumb "Edit Chat", edit_admin_chat_path(@chat)
   end
 
   def create
@@ -55,6 +52,7 @@ class Admin::ChatsController < Admin::BaseController
   private
     def set_chat
       @chat = Chat.find(params.expect(:id))
+      add_breadcrumb @chat.name, admin_chat_path(@chat)
     end
 
     def chat_params

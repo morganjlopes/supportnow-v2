@@ -3,10 +3,7 @@ class Admin::ReactionsController < Admin::BaseController
   before_action :set_reaction, only: %i[ show destroy ]
 
   def index
-    @reactions  = Reaction.all
-    @reactions  = @reactions.send(params[:scope])               if params[:scope].present?
-    @reactions  = @reactions.contains(params[:q])               if params[:q].present?
-    @reactions  = @reactions.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
+    @reactions        = _process_searchable_params(Reaction.all)
     @pagy, @reactions = pagy(@reactions)
   end
 

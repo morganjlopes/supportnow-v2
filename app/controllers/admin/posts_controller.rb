@@ -3,11 +3,7 @@ class Admin::PostsController < Admin::BaseController
   before_action :set_post, only: %i[ show edit update destroy ]
 
   def index
-    @posts        = Post.all
-    @parent       = Post.find(params[:parent])     if params[:parent].present?
-    @posts        = @posts.where(parent: @parent)      if @parent.present?
-    @posts        = @posts.send(params[:scope])        if params[:scope].present?
-    @posts        = @posts.contains(params[:q])        if params[:q].present?
+    @posts        = _process_searchable_params(Post.all)
     @pagy, @posts = pagy(@posts)
   end
 

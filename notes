@@ -12,6 +12,61 @@
 UserTag (@username)
 
 # rails g model PostTopic entity:references topic:references
+
+rails g scaffold Chat chattable:references{polymorphic} name:string slug:string uuid:uuid visibility:integer
+
+Chat
+chattable:polymorphic (workspace, entity, )
+name
+slug
+uuid
+visibility:integer (public, private, hidden)
+
+description
+
+created_by:references
+
+
+ChatUser
+role:integer (member, manager)
+is_muted:boolean
+
+rails g scaffold Message parent:references messageable:references{polymorphic} user:references status:integer is_pinned:boolean
+
+Message
+parent:references
+messageable:polymorphic (chat, post)
+user:references
+content:text
+status:integer (draft, sent, delivered)
+is_pinned:boolean
+
+===
+
+rails g scaffold Reaction reactable:references{polymorphic} user:references emoji:string
+
+Reaction
+- reactable:polymorphic
+- user:references
+- emoji:strign
+
+===
+
+rails g scaffold Capability name:string slug:string uuid:uuid visibility:integer applies_to:jsonb is_enabled:boolean position:integer parent:references icon:string image:string description:text
+Capabilities
+name
+slug
+uuid:uuid
+visibility:integer (public, private, hidden)
+applies_to:jsonb (workspace, campaign, entity, user)
+is_enabled:boolean
+position:integer
+
+parent
+icon
+image
+description
+
 ===
 
 visitable :ahoy_visit

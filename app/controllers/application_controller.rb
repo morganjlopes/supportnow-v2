@@ -7,4 +7,17 @@ class ApplicationController < ActionController::Base
     # WIP - Decide on event schema
     # ahoy.track "Ran action", request.path_parameters
   end
+
+  def _process_searchable_params(collection)
+    return unless collection.respond_to?(:filter_options)
+
+    @parent    = collection.find(params[:parent])              if params[:parent].present?
+    collection = collection.where(parent: @parent)             if @parent.present?
+
+    collection = collection.send(params[:scope])               if params[:scope].present?
+    collection = collection.contains(params[:q])               if params[:q].present?
+    collection = collection.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
+
+    collection
+  end
 end

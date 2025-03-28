@@ -247,3 +247,13 @@ Capability.create!([
   { name: "Memories",    visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 7 },
   { name: "Marketplace", visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 8 },
 ])
+
+puts "====================="
+puts "Users Count: #{User.count}"
+puts "Chats Count: #{Chat.count}"
+puts "Messages Count: #{Message.count}"
+puts "Topics Count: #{Topic.count}"
+puts "Locations Count: #{Location.count}"
+puts "Entities Count: #{Entity.count}"
+puts "Posts Count: #{Post.count}"
+puts "Task Types Count: #{TaskType.count}"

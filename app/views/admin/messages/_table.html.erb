@@ -1,0 +1,36 @@
+<% if messages.empty? %>
+  <p class='p-3'>No messages found</p>
+<% else %>
+  <table class='table'>
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Messageable</th>
+        <th>Content</th>
+        <th class='text-center'>Reactions</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% messages.each do |message| %>
+        <tr>
+          <td>
+            <%= link_to message.user&.name, admin_user_path(message.user), class: 'btn' %>
+          </td>
+          <td>
+            <%= link_to message.messageable&.name, [:admin, message.messageable], class: 'btn' %>
+          </td>
+          <td>
+            <%= truncate(message.content.to_plain_text, length: 50) %>
+          </td>
+          <td class='text-center'>
+            <%= message.reactions.count %>
+          </td>
+          <td class='text-end'>
+            <%= render 'actions', message: message %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>

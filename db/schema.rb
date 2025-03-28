@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_14_150826) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_28_205303) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -212,6 +212,22 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_14_150826) do
     t.index ["parent_id"], name: "index_locations_on_parent_id"
   end
 
+  create_table "messages", force: :cascade do |t|
+    t.string "messageable_type", null: false
+    t.bigint "messageable_id", null: false
+    t.bigint "user_id", null: false
+    t.integer "status", default: 0
+    t.boolean "is_pinned", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "parent_id"
+    t.uuid "uuid"
+    t.string "slug"
+    t.index ["messageable_type", "messageable_id"], name: "index_messages_on_messageable"
+    t.index ["parent_id"], name: "index_messages_on_parent_id"
+    t.index ["user_id"], name: "index_messages_on_user_id"
+  end
+
   create_table "post_topics", force: :cascade do |t|
     t.bigint "post_id", null: false
     t.bigint "topic_id", null: false
@@ -335,6 +351,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_14_150826) do
   add_foreign_key "entity_topics", "entities"
   add_foreign_key "entity_topics", "topics"
   add_foreign_key "locations", "locations", column: "parent_id"
+  add_foreign_key "messages", "messages", column: "parent_id"
+  add_foreign_key "messages", "users"
   add_foreign_key "post_topics", "posts"
   add_foreign_key "post_topics", "topics"
   add_foreign_key "posts", "posts", column: "parent_id"

@@ -10,6 +10,7 @@ Rails.application.routes.draw do
 
   namespace :users, path: '' do
     resources :chats
+    resources :messages, only: [:create, :destroy]
     
     get 'feed', to: 'pages#feed'
   end
@@ -25,6 +26,7 @@ Rails.application.routes.draw do
     resources :capabilities
     resources :reactions, only: [:index, :show, :destroy]
     resources :chats
+    resources :messages
   end
 
   scope module: 'public' do

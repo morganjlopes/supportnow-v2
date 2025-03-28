@@ -3,14 +3,9 @@ class Admin::LocationsController < Admin::BaseController
   before_action :set_location, only: %i[ show edit update destroy ]
 
   def index
-    @locations        = Location.all
-    @parent           = Location.find(params[:parent])                if params[:parent].present?
-    @locations        = @locations.where(parent: @parent)             if @parent.present?
-    @locations        = @locations.send(params[:scope])               if params[:scope].present?
-    @locations        = @locations.contains(params[:q])               if params[:q].present?
-    @locations        = @locations.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
+    @locations        = _process_searchable_params(Location.all)
     @pagy, @locations = pagy(@locations)
-    
+
     respond_to do |format|
       format.html
       format.csv { send_data @locations.to_csv, filename: "locations-#{Time.now.to_i}.csv" }

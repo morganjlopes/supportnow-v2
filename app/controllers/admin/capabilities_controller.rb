@@ -3,7 +3,8 @@ class Admin::CapabilitiesController < Admin::BaseController
   before_action :set_capability, only: %i[ show edit update destroy ]
 
   def index
-    @capabilities = Capability.all
+    @capabilities        = _process_searchable_params(Capability.all)
+    @pagy, @capabilities = pagy(@capabilities)
   end
 
   def show

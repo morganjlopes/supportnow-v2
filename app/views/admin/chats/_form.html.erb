@@ -1,17 +1,23 @@
 
-<%= simple_form_for(@chat) do |f| %>
+<%= simple_form_for([:admin, @chat]) do |f| %>
   <%= f.error_notification %>
   <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
   <div class="form-inputs">
-    <%= f.association :chattable %>
-    <%= f.input :name %>
-    <%= f.input :slug %>
-    <%= f.input :uuid %>
-    <%= f.input :visibility %>
+    <div class='field'>
+      <%= f.input :name, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :slug, input_html: { class: 'form-control' } %>
+    </div>
+    
+    <div class='field'>
+      <%= f.input :visibility, collection: Chat.visibilities.keys, input_html: { class: 'form-control' }, include_blank: false %>
+    </div>
   </div>
 
   <div class="form-actions">
-    <%= f.button :submit %>
+    <%= f.button :submit, class: 'btn btn-primary' %>
   </div>
 <% end %>

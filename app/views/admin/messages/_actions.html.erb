@@ -1,0 +1,22 @@
+<% standard_actions = [
+  { name: "Edit", path: edit_admin_message_path(message), icon: 'edit' },
+  { name: "View", path: admin_message_path(message), icon: 'show' },
+] %>
+
+<ul class='list-inline mb-0 list-actions'>
+  <li class='list-inline-item'>
+    <div class="dropdown">
+      <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <%= icon('ellipsis') %>
+      </button>
+
+      <ul class="dropdown-menu">
+        <li>
+          <%= link_to admin_message_path(message), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item text-danger' do %>
+            <%= icon('delete', 'me-1') %> Delete
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </li>
+</ul>

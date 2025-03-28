@@ -3,10 +3,7 @@ class Admin::UsersController < Admin::BaseController
   before_action :set_user, only: %i[ show edit update destroy ]
 
   def index
-    @users        = User.all
-    @users        = @users.send(params[:scope])               if params[:scope].present?
-    @users        = @users.contains(params[:q])               if params[:q].present?
-    @users        = @users.where(id: params[:ids].split(',')) if params[:ids]&.empty? || params[:ids]&.present?
+    @users        = _process_searchable_params(User.all)
     @pagy, @users = pagy(@users)
   end
 

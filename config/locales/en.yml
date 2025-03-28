@@ -1,6 +1,8 @@
 en:
   hello: "Hello world"
   icons:
+    send: 'fa-light fa-paper-plane'
+    private: 'fa-light fa-lock'
     sign-out: 'fa-light fa-person-walking-dashed-line-arrow-right'
     dark-mode: 'fa-light fa-moon-stars'
     light-mode: 'fa-light fa-sun-bright'
@@ -34,6 +36,8 @@ en:
     topics: 'fa-light fa-book'
     entities: 'fa-light fa-store'
     users: 'fa-light fa-users'
+    chats: 'fa-light fa-messages'
+    messages: 'fa-light fa-message'
     capabilities: 'fa-light fa-sliders-up'
     meals: 'fa-light fa-utensils'
     transportation: 'fa-light fa-car'

@@ -11,6 +11,7 @@ class User < ApplicationRecord
 
   has_many :social_profiles, as: :profilable, dependent: :destroy
   has_many :reactions, dependent: :destroy
+  has_many :messages,  dependent: :destroy
   has_many :created_chats, class_name: "Chat", foreign_key: :created_by_id, dependent: :nullify
   has_one :admin_chat, class_name: "Chat", as: :chattable, dependent: :destroy
 
@@ -38,6 +39,11 @@ class User < ApplicationRecord
   private
   
   def _ensure_admin_chat
-    admin_chat || build_admin_chat(name: "SupportNow Team")
+    return if admin_chat.present?
+    
+    build_admin_chat(
+      name: "SupportNow Team",
+      first_message: "Welcome to SupportNow! How can we help you today?"
+    )
   end
 end

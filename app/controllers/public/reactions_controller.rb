@@ -3,9 +3,10 @@ class Public::ReactionsController < ApplicationController
   before_action :_set_reactable
 
   def create
-    @reaction      = @reactable.reactions.new(reaction_params)
-    @reaction.user = current_user
+    @reaction          = @reactable.reactions.new(reaction_params)
+    @reaction.user     = current_user
     @reaction.keywords = params[:reaction][:keywords]&.split(',')
+    redirect_url       = params[:redirect_url].present? ? params[:redirect_url] : polymorphic_path(@reactable)
 
     matching_emojis = @reactable.reactions.where(user: current_user, emoji: @reaction.emoji)
     
@@ -15,7 +16,7 @@ class Public::ReactionsController < ApplicationController
       @reaction.save
     end
     
-    redirect_to polymorphic_path(@reactable)
+    redirect_to redirect_url
   end
 
   private
