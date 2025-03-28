@@ -205,6 +205,27 @@ $color-mode-type: data;
   background-color: var(--bs-secondary-bg-subtle);
 }
 
+.bg-primary-light {
+  background-color: #c9e6ff;
+}
+
+.chat-message {
+  max-width: 50%;
+  width: fit-content;
+  &.from-me {
+    margin-left: auto;
+    background-color: var(--color-tertiary);
+    color: white;
+  }
+}
+
+.chat-wrapper {
+  height: inherit; /* Adjust based on layout */
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-y: auto;
+}
+
 [data-bs-theme=dark] { 
   --bs-body-bg: #191919;
   .bg-light,

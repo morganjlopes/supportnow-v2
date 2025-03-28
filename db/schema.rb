@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_14_002916) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_14_150826) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -141,6 +141,20 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_14_002916) do
     t.datetime "updated_at", null: false
     t.bigint "parent_id"
     t.index ["parent_id"], name: "index_capabilities_on_parent_id"
+  end
+
+  create_table "chats", force: :cascade do |t|
+    t.string "chattable_type"
+    t.bigint "chattable_id"
+    t.string "name"
+    t.string "slug"
+    t.uuid "uuid"
+    t.integer "visibility", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "created_by_id"
+    t.index ["chattable_type", "chattable_id"], name: "index_chats_on_chattable"
+    t.index ["created_by_id"], name: "index_chats_on_created_by_id"
   end
 
   create_table "entities", force: :cascade do |t|
@@ -314,6 +328,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_14_002916) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "capabilities", "capabilities", column: "parent_id"
+  add_foreign_key "chats", "users", column: "created_by_id"
   add_foreign_key "entities", "entities", column: "parent_id"
   add_foreign_key "entity_locations", "entities"
   add_foreign_key "entity_locations", "locations"

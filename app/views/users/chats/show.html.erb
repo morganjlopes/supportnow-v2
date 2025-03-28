@@ -1,0 +1,47 @@
+<div class='container w-lg'>
+  <div class='bg-light border-start border-end border-bottom'>
+    <div class='border-bottom p-3 sticky-top bg-white' style='top: 61px;'>
+      <div class='row'>
+        <div class='col-10'>
+          <div class="dropdown">
+            <button class="btn text-strong mb-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class='fa-light fa-lock me-1'></i>
+              <%= @chat.name %>
+            </button>
+            <ul class="dropdown-menu">
+              <li>
+                <%= link_to "New Chat", new_users_chat_path, class: 'dropdown-item' %>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <% Chat.all.each_with_index do |chat, index| %>
+                <li>
+                  <%= link_to chat.name, users_chat_path(chat), class: 'dropdown-item' %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+        <div class='col-2 text-end'>
+          <div class="dropdown">
+            <button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class='fa-light fa-ellipsis'></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li>
+                <%= link_to edit_users_chat_path(@chat), class: 'dropdown-item' do %>
+                  <%= icon('edit') %>
+                  Edit
+                <% end %>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%= render @chat %>
+  </div>
+</div>
+      

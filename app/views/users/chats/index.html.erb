@@ -1,0 +1,11 @@
+<% content_for :title, "Chats" %>
+
+<div class='container w-lg'>
+  <div class='bg-light border-start border-end border-bottom'>
+    <% Chat.all.each_with_index do |chat, index| %>
+      <%= link_to chat.name, users_chat_path(chat), class: 'dropdown-item' %>
+    <% end %>
+    <%= link_to "New chat", new_users_chat_path, class: 'btn btn-primary' %>
+  </div>
+</div>
+

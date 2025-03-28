@@ -11,10 +11,14 @@ class User < ApplicationRecord
 
   has_many :social_profiles, as: :profilable, dependent: :destroy
   has_many :reactions, dependent: :destroy
+  has_many :created_chats, class_name: "Chat", foreign_key: :created_by_id, dependent: :nullify
+  has_one :admin_chat, class_name: "Chat", as: :chattable, dependent: :destroy
 
   accepts_nested_attributes_for :mailing_address
 
   scope :contains, ->(query) { where("first_name ILIKE ? OR last_name ILIKE ? OR email ILIKE ?", "%#{query}%", "%#{query}%", "%#{query}%") }
+
+  before_save :_ensure_admin_chat
 
   def name
     "#{first_name} #{last_name}"
@@ -29,5 +33,11 @@ class User < ApplicationRecord
       "All" => nil,
       "Recent" => "recent",
     }
+  end
+
+  private
+  
+  def _ensure_admin_chat
+    admin_chat || build_admin_chat(name: "SupportNow Team")
   end
 end

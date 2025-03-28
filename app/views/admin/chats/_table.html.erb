@@ -1,0 +1,20 @@
+<% content_for :title, "Chats" %>
+
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Chattable</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% chats.each do |chat| %>
+      <tr>
+        <td>
+          <%= link_to chat.name, admin_chat_path(chat), class: 'text-dark text-decoration-none' %>
+        </td>
+        <td><%= chat.chattable&.name %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

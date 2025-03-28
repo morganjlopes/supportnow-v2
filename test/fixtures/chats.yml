@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  chattable: one
+  chattable_type: Chattable
+  name: MyString
+  slug: MyString
+  uuid: 
+  visibility: 1
+
+two:
+  chattable: two
+  chattable_type: Chattable
+  name: MyString
+  slug: MyString
+  uuid: 
+  visibility: 1

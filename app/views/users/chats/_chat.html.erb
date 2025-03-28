@@ -1,0 +1,42 @@
+<div id="<%= dom_id chat %>" class='p-3 chat-wrapper'>
+  <% 5.times do %>
+    <div class='mb-3 card border-0 bg-primary-light chat-message from-me'>
+      <div class='card-body'>
+        Whatcha think?
+      </div>
+    </div>
+
+    <div class='mb-3 card border-0 bg-primary-light chat-message from-me'>
+      <div class='card-body'>
+        Are you there?
+      </div>
+    </div>
+
+    <div class="d-flex mb-3">
+      <div class="flex-shrink-0">
+        <img src="https://github.com/mdo.png" alt="hugenerd" width="50" height="50" class="rounded-circle m-1">
+      </div>
+      <div class="flex-grow-1 ms-3">
+        <div class='card border-0 bg-light chat-message'>
+          <div class='card-body'>
+            adsf
+          </div>
+        </div>
+        <small class='opacity-25'>
+          <%= distance_of_time_in_words(Time.now, 1.minute.ago) %> ago
+        </small>
+      </div>
+    </div>
+
+    <div class='mb-3 card border-0 bg-primary-light chat-message from-me'>
+      <div class='card-body'>
+        This is a really long message that should eventually wrap, instead of running across the entire screen.
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class='sticky-bottom border-top p-3 bg-white'>
+  <textarea class='form-control' placeholder='Type a message...'>
+  </textarea>
+</div>
