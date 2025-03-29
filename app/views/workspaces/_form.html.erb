@@ -17,7 +17,7 @@
     </div>
 
     <div class='field'>
-      <%= f.association :capabilities, input_html: { class: 'form-control choicesSelect' } %>
+      <%= f.association :capabilities, collection: Capability.primary, input_html: { class: 'form-control choicesSelect' } %>
     </div>
 
     <div class='field'>

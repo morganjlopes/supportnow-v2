@@ -10,12 +10,14 @@ class User < ApplicationRecord
   belongs_to :mailing_address, class_name: "Address", optional: true
 
   has_many :social_profiles, as: :profilable, dependent: :destroy
-  has_many :reactions, dependent: :destroy
-  has_many :messages,  dependent: :destroy
-  has_many :created_chats, class_name: "Chat", foreign_key: :created_by_id, dependent: :nullify
+  has_many :reactions,           dependent: :destroy
+  has_many :messages,            dependent: :destroy
   has_many :user_participations, dependent: :destroy
+  has_many :created_chats,      class_name: "Chat", foreign_key: :created_by_id, dependent: :nullify
+  has_many :created_workspaces, class_name: "Workspace", foreign_key: :created_by_id, dependent: :nullify
+  has_many :created_campaigns,  class_name: "Campaign", foreign_key: :created_by_id, dependent: :nullify
+  has_one  :admin_chat,         class_name: "Chat", as: :chattable, dependent: :destroy
   has_many :chats, through: :user_participations, source: :participatable, source_type: "Chat"
-  has_one  :admin_chat, class_name: "Chat", as: :chattable, dependent: :destroy
 
   accepts_nested_attributes_for :mailing_address
 

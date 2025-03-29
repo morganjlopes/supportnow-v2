@@ -1,0 +1,89 @@
+
+<%= simple_form_for(@campaign) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <div class='field'>
+      <%= f.input :name, input_html: { class: 'form-control' } %>
+    </div>
+
+    <% if false %>
+      <div class='field'>
+        <%= f.input :slug, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :visibility, collection: Campaign.visibilities.keys, input_html: { class: 'form-control' }, include_blank: false %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :is_priority, input_html: { class: '' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :base_processing_fee_percentage, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :base_roundup_percentage, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :base_donation_schedule_fee_percentage, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :base_donation_schedule_fee_in_dollars, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :base_donation_schedule_fee_type, collection: Campaign.base_donation_schedule_fee_types.keys, input_html: { class: 'form-control' }, include_blank: false %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :default_donation_amount_in_dollars, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :default_locale, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :default_timezone, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :currency_code, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :video_url, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :auto_accept_users, input_html: { class: '' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :start_at, as: :string, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :end_at, as: :string, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :financial_goal_in_dollars, input_html: { class: 'form-control' } %>
+      </div>
+
+      <div class='field'>
+        <%= f.input :enable_financial_goal, input_html: { class: '' } %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit, class: 'btn btn-primary' %>
+  </div>
+<% end %>

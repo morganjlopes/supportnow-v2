@@ -1,0 +1,45 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  slug: MyString
+  uuid: 
+  visibility: 1
+  is_priority: false
+  base_processing_fee_percentage: 9.99
+  base_roundup_percentage: 9.99
+  base_donation_schedule_fee_percentage: 9.99
+  base_donation_schedule_fee_in_dollars: 9.99
+  base_donation_schedule_fee_type: 1
+  default_donation_amount_in_dollars: 9.99
+  default_locale: MyString
+  default_timezone: MyString
+  currency_code: MyString
+  video_url: MyString
+  auto_accept_users: false
+  start_at: 2025-03-29 04:50:15
+  end_at: 2025-03-29 04:50:15
+  financial_goal_in_dollars: 9.99
+  status: 1
+
+two:
+  name: MyString
+  slug: MyString
+  uuid: 
+  visibility: 1
+  is_priority: false
+  base_processing_fee_percentage: 9.99
+  base_roundup_percentage: 9.99
+  base_donation_schedule_fee_percentage: 9.99
+  base_donation_schedule_fee_in_dollars: 9.99
+  base_donation_schedule_fee_type: 1
+  default_donation_amount_in_dollars: 9.99
+  default_locale: MyString
+  default_timezone: MyString
+  currency_code: MyString
+  video_url: MyString
+  auto_accept_users: false
+  start_at: 2025-03-29 04:50:15
+  end_at: 2025-03-29 04:50:15
+  financial_goal_in_dollars: 9.99
+  status: 1

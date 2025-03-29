@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_29_073139) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_29_145015) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -127,6 +127,43 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_073139) do
     t.index ["created_at"], name: "index_audits_on_created_at"
     t.index ["request_uuid"], name: "index_audits_on_request_uuid"
     t.index ["user_id", "user_type"], name: "user_index"
+  end
+
+  create_table "campaigns", force: :cascade do |t|
+    t.string "name"
+    t.string "slug"
+    t.uuid "uuid"
+    t.integer "status", default: 0
+    t.integer "visibility", default: 0
+    t.boolean "is_priority", default: false
+    t.string "default_locale", default: "en"
+    t.string "default_timezone", default: "UTC"
+    t.string "currency_code", default: "USD"
+    t.datetime "start_at"
+    t.datetime "end_at"
+    t.decimal "base_processing_fee_percentage"
+    t.decimal "base_roundup_percentage"
+    t.decimal "base_donation_schedule_fee_percentage"
+    t.decimal "base_donation_schedule_fee_in_dollars"
+    t.integer "base_donation_schedule_fee_type"
+    t.decimal "default_donation_amount_in_dollars"
+    t.string "video_url"
+    t.boolean "auto_accept_users", default: false
+    t.boolean "enable_financial_goal"
+    t.decimal "financial_goal_in_dollars"
+    t.datetime "archived_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "workspace_id"
+    t.bigint "archived_by_id"
+    t.bigint "parent_id"
+    t.bigint "duplicate_of_id"
+    t.bigint "created_by_id"
+    t.index ["archived_by_id"], name: "index_campaigns_on_archived_by_id"
+    t.index ["created_by_id"], name: "index_campaigns_on_created_by_id"
+    t.index ["duplicate_of_id"], name: "index_campaigns_on_duplicate_of_id"
+    t.index ["parent_id"], name: "index_campaigns_on_parent_id"
+    t.index ["workspace_id"], name: "index_campaigns_on_workspace_id"
   end
 
   create_table "capabilities", force: :cascade do |t|
@@ -373,10 +410,25 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_073139) do
     t.uuid "uuid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "created_by_id"
+    t.bigint "beneficiary_id"
+    t.bigint "archived_by_id"
+    t.bigint "duplicate_of_id"
+    t.bigint "ahoy_visit_id"
+    t.index ["ahoy_visit_id"], name: "index_workspaces_on_ahoy_visit_id"
+    t.index ["archived_by_id"], name: "index_workspaces_on_archived_by_id"
+    t.index ["beneficiary_id"], name: "index_workspaces_on_beneficiary_id"
+    t.index ["created_by_id"], name: "index_workspaces_on_created_by_id"
+    t.index ["duplicate_of_id"], name: "index_workspaces_on_duplicate_of_id"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "campaigns", "campaigns", column: "duplicate_of_id"
+  add_foreign_key "campaigns", "campaigns", column: "parent_id"
+  add_foreign_key "campaigns", "users", column: "archived_by_id"
+  add_foreign_key "campaigns", "users", column: "created_by_id"
+  add_foreign_key "campaigns", "workspaces"
   add_foreign_key "capabilities", "capabilities", column: "parent_id"
   add_foreign_key "chats", "users", column: "created_by_id"
   add_foreign_key "context_capabilities", "capabilities"
@@ -392,4 +444,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_073139) do
   add_foreign_key "user_participations", "users"
   add_foreign_key "user_participations", "users", column: "created_by_id"
   add_foreign_key "users", "addresses", column: "mailing_address_id"
+  add_foreign_key "workspaces", "ahoy_visits"
+  add_foreign_key "workspaces", "users", column: "archived_by_id"
+  add_foreign_key "workspaces", "users", column: "beneficiary_id"
+  add_foreign_key "workspaces", "users", column: "created_by_id"
+  add_foreign_key "workspaces", "workspaces", column: "duplicate_of_id"
 end
