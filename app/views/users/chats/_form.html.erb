@@ -6,9 +6,18 @@
     <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
     <div class="form-inputs">
-      <div class='field'>
-        <%= f.input :name, input_html: { class: 'form-control' } %>
-      </div>
+      <% if @chat.name.present? %>
+        <div class='field'>
+          <%= f.input :name, input_html: { class: 'form-control' } %>
+        </div>
+      <% end %>
+
+      <% if chat.can_add_users? %>
+        <div class='field'>
+          <%= f.association :users, collection: @chat.potential_users(current_user), input_html: { class: 'choicesSelect' }, label: 'Add Others to Chat' %>
+        </div>
+      <% end %>
+      
       <div class='field'>
         <%= f.input :visibility, collection: Chat.visibilities.keys, input_html: { class: 'form-control' }, include_blank: false %>
       </div>

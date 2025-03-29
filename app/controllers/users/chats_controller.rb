@@ -4,14 +4,14 @@ class Users::ChatsController < ApplicationController
   before_action :set_chat, only: %i[ show edit update destroy ]
 
   def index
-    redirect_to users_chat_path(Chat.first)
+    redirect_to users_chat_path(current_user.chats.first)
   end
 
   def show
   end
 
   def new
-    @chat = Chat.new
+    @chat = Chat.new(visibility: :private)
     add_breadcrumb "New Chat", new_users_chat_path
   end
 
@@ -20,7 +20,7 @@ class Users::ChatsController < ApplicationController
   end
 
   def create
-    @chat = Chat.new(chat_params)
+    @chat = current_user.created_chats.new(chat_params)
 
     respond_to do |format|
       if @chat.save
@@ -58,7 +58,8 @@ class Users::ChatsController < ApplicationController
       params.expect(chat: [
         :name,
         :slug,
-        :visibility
+        :visibility,
+        user_ids: [],
       ])
     end
 end

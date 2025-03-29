@@ -6,6 +6,7 @@
       <tr>
         <th>Name</th>
         <th>Chattable</th>
+        <th class='text-center'>Users</th>
         <th class='text-center'>Messages</th>
         <th class='text-center'>Reactions</th>
         <th></th>
@@ -18,6 +19,7 @@
             <%= link_to chat.name, admin_chat_path(chat), class: 'text-dark text-decoration-none' %>
           </td>
           <td><%= chat.chattable&.name %></td>
+          <td class='text-center'><%= chat.users.count %></td>
           <td class='text-center'><%= chat.messages.count %></td>
           <td class='text-center'><%= chat.reactions.count %></td>
           <td class='text-end'>

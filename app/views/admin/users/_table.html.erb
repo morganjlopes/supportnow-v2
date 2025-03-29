@@ -7,6 +7,9 @@
         <th>Name</th>
         <th>Email</th>
         <th>Username</th>
+        <th class='text-center'>Chats</th>
+        <th class='text-center'>Messages</th>
+        <th class='text-center'>Reactions</th>
         <th></th>
       </tr>
     </thead>
@@ -22,8 +25,17 @@
           <td>
             <%= user.username %>
           </td>
+          <td class='text-center'>
+            <%= link_to user.chats.count, admin_chats_path(ids: user.chats.ids), class: 'btn' %>
+          </td>
+          <td class='text-center'>
+            <%= link_to user.messages.count, admin_messages_path(ids: user.messages.ids), class: 'btn' %>
+          </td>
+          <td class='text-center'>
+            <%= link_to user.reactions.count, admin_reactions_path(ids: user.reactions.ids), class: 'btn' %>
+          </td>
           <td class='text-end'>
-            <%= render 'actions', user: user %>
+            <%= render 'admin/users/actions', user: user %>
           </td>
         </tr>
       <% end %>

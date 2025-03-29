@@ -1,27 +1,29 @@
-<div id="<%= dom_id message %>">
-  <p>
-    <strong>Parent:</strong>
-    <%= message.parent_id %>
-  </p>
+<div class='message-wrapper <%= 'from-me' if message.from_user?(current_user) %>' id="<%= dom_id message %>">
+  <div class="d-flex">
+    <% if message.from_user?(current_user) != true %>
+      <div class="flex-shrink-0">
+        <img src="https://github.com/mdo.png" alt="hugenerd" width="50" height="50" class="rounded-circle m-1">
+      </div>
+    <% end %>
 
-  <p>
-    <strong>Messageable:</strong>
-    <%= message.messageable_id %>
-  </p>
-
-  <p>
-    <strong>User:</strong>
-    <%= message.user_id %>
-  </p>
-
-  <p>
-    <strong>Status:</strong>
-    <%= message.status %>
-  </p>
-
-  <p>
-    <strong>Is pinned:</strong>
-    <%= message.is_pinned %>
-  </p>
-
+    <div class="flex-grow-1 ms-3">
+      <div class='card border-0 message-bubble'>
+        <div class='card-body'>
+          <%= message.content %>
+        </div>
+        
+        <div class='message-actions'>
+          <%= render 'public/reactions/list_hoverable', reactable: message, redirect_url: url_for() %>
+          
+          <% if message.user == current_user %>
+            <%= link_to users_message_path(message), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger display-on-hover' do %>
+              <%= icon('delete') %>
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+      
+    </div>
+    
+  </div>
 </div>

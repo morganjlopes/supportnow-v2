@@ -1,0 +1,35 @@
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-light d-inline me-1" data-bs-toggle="modal" data-bs-target="#chatUsersModal<%= chat.uuid %>">
+  <%= icon('users', 'me-1') %>
+  <%= chat.users.count %>
+</button>
+
+<%= content_for :modals do %>
+  <div class="modal fade" id="chatUsersModal<%= chat.uuid %>" tabindex="-1" aria-labelledby="chatUsersModal<%= chat.uuid %>Label" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="chatUsersModal<%= chat.uuid %>Label">
+            Manage Users
+          </h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <% chat.user_participations.each do |user_participants| %>
+            <div class="d-flex justify-content-between py-3">
+              <div>
+                <%= user_participants.user.name %>
+              </div>
+              <div>
+                <%= user_participants.role %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

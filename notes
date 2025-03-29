@@ -2,6 +2,10 @@
 - javascript (no CDN for bootstrap)
 - track audit on rich_text
 - add workspace to post
+- add modal for new chat 
+- add modal for edit chat
+- error/notification styling
+- choiceSelect on errors/validation issues
 
 # DOCS
 - keyboard shortcuts
@@ -11,7 +15,40 @@
 
 UserTag (@username)
 
-# rails g model PostTopic entity:references topic:references
+
+rails g model UserParticipation user:references participatable:references{polymorphic} role:integer status:integer joined_at:datetime last_read_at:datetime is_muted_user:boolean is_muted_participatable:boolean
+
+UserParticipation
+- user:references
+- participatable:references{polymorphic}
+- role:integer (member, manager, owner)
+- status:integer (requested, invited, accepted, rejected, removed, blocked)
+- joined_at:datetime
+- last_read_at:datetime
+- is_muted_user:boolean (others aren't notified by their activity)
+- is_muted_participatable:boolean (they aren't notified by others activity)
+- created_by:references (empty if system, user if self, other user if manager/owner)
+
+reject!(rejected_by)
+accept!(accepted_by)
+remove!(removed_by)
+block!(blocked_by)
+
+StatusLogEntry
+
+ChatUser
+WorkspaceUser
+CampaignUser
+PostUser
+EventUser
+EntityUser
+
+UserPreference
+user:references
+roleable
+
+
+==== 
 
 rails g scaffold Chat chattable:references{polymorphic} name:string slug:string uuid:uuid visibility:integer
 
@@ -25,11 +62,6 @@ visibility:integer (public, private, hidden)
 description
 
 created_by:references
-
-
-ChatUser
-role:integer (member, manager)
-is_muted:boolean
 
 rails g scaffold Message parent:references messageable:references{polymorphic} user:references status:integer is_pinned:boolean
 

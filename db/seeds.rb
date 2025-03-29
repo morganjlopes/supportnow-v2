@@ -1,5 +1,11 @@
-puts "Creating Topics"
+puts "Create Users"
+User.create!([
+  { email: "jordan@supportnow.org", password: "123123123", first_name: "Jordan", last_name: "Arogeti", is_admin: true },
+  { email: "morgan@supportnow.org", password: "123123123", first_name: "Morgan", last_name: "Lopes", is_admin: true },
+  { email: "scott@supportnow.org", password: "123123123", first_name: "Scott", last_name: "Arogeti", is_admin: true },
+])
 
+puts "Creating Topics"
 topic_education      = Topic.create(name: 'Education')
 topic_animal         = Topic.create(name: 'Animal')
 topic_environmental  = Topic.create(name: 'Environmental')
@@ -229,11 +235,6 @@ TaskType.create([
   { name: 'Child Care',        position: 7 },
   { name: 'Prayer',            position: 8 },
   { name: 'Other',             position: 9 },
-])
-
-puts "Create Users"
-User.create!([
-  { email: "morgan@supportnow.org", password: "123123123", first_name: "Morgan", last_name: "Lopes", is_admin: true },
 ])
 
 puts "Create Capabilities"

@@ -1,32 +1,3 @@
 <% messages.reverse.each do |message| %>
-  <div class='message-wrapper <%= 'from-me' if message.user == current_user %>'>
-    <div class="d-flex">
-      <% if message.user != current_user %>
-        <div class="flex-shrink-0">
-          <img src="https://github.com/mdo.png" alt="hugenerd" width="50" height="50" class="rounded-circle m-1">
-        </div>
-      <% end %>
-      
-      <div class="flex-grow-1 ms-3">
-        <div class='card border-0 message-bubble'>
-          <div class='card-body'>
-            <%= message.content %>
-          </div>
-          
-          <div class='message-actions'>
-            <%= render 'public/reactions/list_hoverable', reactable: message, redirect_url: url_for() %>
-            
-            <% if message.user == current_user %>
-              <%= link_to users_message_path(message), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-danger display-on-hover' do %>
-                <%= icon('delete') %>
-              <% end %>
-            <% end %>
-          </div>
-        </div>
-        
-      </div>
-      
-    </div>
-    
-  </div>
+  <%= render 'users/messages/message', message: message %>
 <% end %>

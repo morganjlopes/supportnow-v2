@@ -13,7 +13,9 @@ class User < ApplicationRecord
   has_many :reactions, dependent: :destroy
   has_many :messages,  dependent: :destroy
   has_many :created_chats, class_name: "Chat", foreign_key: :created_by_id, dependent: :nullify
-  has_one :admin_chat, class_name: "Chat", as: :chattable, dependent: :destroy
+  has_many :user_participations, dependent: :destroy
+  has_many :chats, through: :user_participations, source: :participatable, source_type: "Chat"
+  has_one  :admin_chat, class_name: "Chat", as: :chattable, dependent: :destroy
 
   accepts_nested_attributes_for :mailing_address
 
@@ -23,6 +25,13 @@ class User < ApplicationRecord
 
   def name
     "#{first_name} #{last_name}"
+  end
+
+  def can_edit?(participatable)
+    return false if participatable.blank?
+
+    user_participations.where(role: [:manager, :owner], participatable: participatable).exists? ||
+    is_admin == true
   end
 
   def emojis_by_reactable(reactable)
@@ -42,8 +51,8 @@ class User < ApplicationRecord
     return if admin_chat.present?
     
     build_admin_chat(
-      name: "SupportNow Team",
-      first_message: "Welcome to SupportNow! How can we help you today?"
+      name:          "SupportNow Team",
+      first_message: Setting.default_message_content,
     )
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_28_205303) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_28_214247) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -312,6 +312,25 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_28_205303) do
     t.index ["parent_id"], name: "index_topics_on_parent_id"
   end
 
+  create_table "user_participations", force: :cascade do |t|
+    t.string "participatable_type", null: false
+    t.bigint "participatable_id", null: false
+    t.bigint "user_id"
+    t.jsonb "invitation_details"
+    t.integer "role", default: 0
+    t.integer "status", default: 0
+    t.datetime "joined_at"
+    t.datetime "last_read_at"
+    t.boolean "is_muted_user", default: false
+    t.boolean "is_muted_participatable", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "created_by_id"
+    t.index ["created_by_id"], name: "index_user_participations_on_created_by_id"
+    t.index ["participatable_type", "participatable_id"], name: "index_user_participations_on_participatable"
+    t.index ["user_id"], name: "index_user_participations_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -358,5 +377,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_28_205303) do
   add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "reactions", "users"
   add_foreign_key "topics", "topics", column: "parent_id"
+  add_foreign_key "user_participations", "users"
+  add_foreign_key "user_participations", "users", column: "created_by_id"
   add_foreign_key "users", "addresses", column: "mailing_address_id"
 end

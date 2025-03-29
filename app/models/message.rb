@@ -4,6 +4,8 @@ class Message < ApplicationRecord
   extend FriendlyId
   friendly_id :uuid
 
+  audited
+
   belongs_to :messageable, polymorphic: true
   belongs_to :user
 
@@ -23,6 +25,10 @@ class Message < ApplicationRecord
 
   def name
     content.to_plain_text.truncate(50)
+  end
+
+  def from_user?(specific_user)
+    user == specific_user
   end
 
   def self.filter_options

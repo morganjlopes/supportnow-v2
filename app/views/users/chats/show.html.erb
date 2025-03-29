@@ -2,7 +2,7 @@
   <div class='bg-light border-start border-end border-bottom'>
     <div class='border-bottom p-3 sticky-top bg-white' style='top: 61px;'>
       <div class='row'>
-        <div class='col-10'>
+        <div class='col-9'>
           <div class="dropdown">
             <button class="btn text-strong mb-0 dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
               <%= icon('private', 'me-1') %>
@@ -18,7 +18,7 @@
               <li>
                 <hr class="dropdown-divider">
               </li>
-              <% Chat.all.each_with_index do |chat, index| %>
+              <% current_user.chats.each_with_index do |chat, index| %>
                 <li>
                   <%= link_to users_chat_path(chat), class: 'dropdown-item' do %>
                     <%= icon('private', 'me-1') %>
@@ -29,19 +29,23 @@
             </ul>
           </div>
         </div>
-        <div class='col-2 text-end'>
-          <div class="dropdown">
-            <button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class='fa-light fa-ellipsis'></i>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li>
-                <%= link_to edit_users_chat_path(@chat), class: 'dropdown-item' do %>
-                  <%= icon('edit') %>
-                  Edit
-                <% end %>
-              </li>
-            </ul>
+        <div class='col-3 text-end'>
+          <%= render 'users/chats/modal_users', chat: @chat %>
+          
+          <% if current_user.can_edit?(@chat) %>
+            <div class="d-inline dropdown">
+              <button class="btn btn-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class='fa-light fa-ellipsis'></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                  <%= link_to edit_users_chat_path(@chat), class: 'dropdown-item' do %>
+                    <%= icon('edit') %>
+                    Edit
+                  <% end %>
+                </li>
+              </ul>
+            <% end %>
           </div>
         </div>
       </div>

@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  participatable: one
+  participatable_type: Participatable
+  role: 1
+  status: 1
+  joined_at: 2025-03-28 11:42:48
+  last_read_at: 2025-03-28 11:42:48
+  is_muted_user: false
+  is_muted_participatable: false
+
+two:
+  user: two
+  participatable: two
+  participatable_type: Participatable
+  role: 1
+  status: 1
+  joined_at: 2025-03-28 11:42:48
+  last_read_at: 2025-03-28 11:42:48
+  is_muted_user: false
+  is_muted_participatable: false
