@@ -1,6 +1,7 @@
 class Chat < ApplicationRecord
   include PgSearch::Model
   include EnsureUuid
+  include Visibility
   extend FriendlyId
   friendly_id :sluggable
 
@@ -17,12 +18,6 @@ class Chat < ApplicationRecord
   accepts_nested_attributes_for :messages
   
   attr_accessor :first_message
-
-  enum :visibility, {
-    public:  0,
-    private: 1,
-    hidden:  2,
-  }, prefix: true
 
   pg_search_scope :contains, 
                   against: [

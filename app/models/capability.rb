@@ -2,6 +2,7 @@ class Capability < ApplicationRecord
   include PgSearch::Model
   include Parentable
   include EnsureUuid
+  include Visibility
 
   extend FriendlyId
   friendly_id :name
@@ -9,12 +10,6 @@ class Capability < ApplicationRecord
   audited
 
   has_rich_text :description
-
-  enum :visibility, {
-    public:  0,
-    private: 1,
-    hidden:  2,
-  }, prefix: true
 
   default_scope { order(:position) }
 

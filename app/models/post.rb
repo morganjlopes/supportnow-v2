@@ -2,6 +2,7 @@ class Post < ApplicationRecord
   include PgSearch::Model
   include Parentable
   include EnsureUuid
+  include Visibility
   extend FriendlyId
   friendly_id :name
 
@@ -21,12 +22,6 @@ class Post < ApplicationRecord
     faq:     2,
     product: 3,
   }
-
-  enum :visibility, {
-    public:  0,
-    private: 1,
-    hidden:  2,
-  }, prefix: true
 
   attr_accessor :tags_array
 

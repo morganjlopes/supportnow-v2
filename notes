@@ -16,6 +16,9 @@
 UserTag (@username)
 
 
+Workspace
+
+
 rails g model UserParticipation user:references participatable:references{polymorphic} role:integer status:integer joined_at:datetime last_read_at:datetime is_muted_user:boolean is_muted_participatable:boolean
 
 UserParticipation
