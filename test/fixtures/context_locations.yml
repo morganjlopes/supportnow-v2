@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  context: one
+  context_type: Context
+  location: one
+
+two:
+  context: two
+  context_type: Context
+  location: two

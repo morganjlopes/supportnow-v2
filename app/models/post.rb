@@ -10,9 +10,9 @@ class Post < ApplicationRecord
 
   belongs_to :postable, polymorphic: true, optional: true
 
-  has_many :post_topics, dependent: :destroy
-  has_many :topics, through: :post_topics
-  has_many :reactions, as: :reactable, dependent: :destroy
+  has_many :context_topics, as: :context,   dependent: :destroy
+  has_many :reactions,      as: :reactable, dependent: :destroy
+  has_many :topics,       through: :context_topics
 
   has_rich_text :content
 

@@ -34,4 +34,25 @@
     <%= workspace.archived_at %>
   </p>
 
+  <p>
+    <strong>Locations:</strong>
+    <% workspace.locations.each do |location| %>
+      <p><%= location.name %></p>
+    <% end %>
+  </p>
+
+  <p>
+    <strong>Capabilities:</strong>
+    <% workspace.capabilities.each do |capability| %>
+      <p><%= capability.name %></p>
+    <% end %>
+  </p>
+
+  <p>
+    <strong>Topics:</strong>
+    <% workspace.topics.each do |topics| %>
+      <p><%= topics.name %></p>
+    <% end %>
+  </p>
+
 </div>

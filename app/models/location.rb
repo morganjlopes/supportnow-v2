@@ -7,8 +7,9 @@ class Location < ApplicationRecord
 
   audited
 
-  has_many :entity_locations, dependent: :destroy
-  has_many :entities, through: :entity_locations
+  has_many :context_locations, as: :context, dependent: :destroy
+  has_many :workspaces, through: :context_locations
+  has_many :entities,   through: :context_locations
   
   has_rich_text :description
 

@@ -6,12 +6,14 @@ class Entity < ApplicationRecord
   friendly_id :name
 
   audited
-
-  has_many :social_profiles, as: :profilable, dependent: :destroy
-  has_many :entity_locations, dependent: :destroy
-  has_many :locations, through: :entity_locations
-  has_many :entity_topics, dependent: :destroy
-  has_many :topics, through: :entity_topics
+  
+  has_many :context_locations,    as: :context,    dependent: :destroy
+  has_many :context_capabilities, as: :context,    dependent: :destroy
+  has_many :context_topics,       as: :context,    dependent: :destroy
+  has_many :social_profiles,      as: :profilable, dependent: :destroy
+  has_many :locations,    through: :context_locations
+  has_many :capabilities, through: :context_capabilities
+  has_many :topics,       through: :context_topics
 
   has_rich_text :description
 

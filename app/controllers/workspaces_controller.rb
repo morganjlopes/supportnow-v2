@@ -58,7 +58,10 @@ class WorkspacesController < ApplicationController
         :description,
         :how_did_you_hear_about_us,
         :is_spam,
-        :archived_at
+        :archived_at,
+        location_ids: [],
+        capability_ids: [],
+        topic_ids: [],
       ])
     end
 end

@@ -6,10 +6,10 @@ class Topic < ApplicationRecord
 
   audited
 
-  has_many :entity_topics, dependent: :destroy
-  has_many :entities, through: :entity_topics
-  has_many :post_topics, dependent: :destroy
-  has_many :posts, through: :post_topics
+  has_many :context_topics, as: :context, dependent: :destroy
+  has_many :workspaces, through: :context_topics
+  has_many :entities,   through: :context_topics
+  has_many :posts,      through: :context_topics
 
   has_rich_text :description
 

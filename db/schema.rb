@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_29_065908) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_29_073139) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -157,6 +157,36 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_065908) do
     t.index ["created_by_id"], name: "index_chats_on_created_by_id"
   end
 
+  create_table "context_capabilities", force: :cascade do |t|
+    t.string "context_type", null: false
+    t.bigint "context_id", null: false
+    t.bigint "capability_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["capability_id"], name: "index_context_capabilities_on_capability_id"
+    t.index ["context_type", "context_id"], name: "index_context_capabilities_on_context"
+  end
+
+  create_table "context_locations", force: :cascade do |t|
+    t.string "context_type", null: false
+    t.bigint "context_id", null: false
+    t.bigint "location_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["context_type", "context_id"], name: "index_context_locations_on_context"
+    t.index ["location_id"], name: "index_context_locations_on_location_id"
+  end
+
+  create_table "context_topics", force: :cascade do |t|
+    t.string "context_type", null: false
+    t.bigint "context_id", null: false
+    t.bigint "topic_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["context_type", "context_id"], name: "index_context_topics_on_context"
+    t.index ["topic_id"], name: "index_context_topics_on_topic_id"
+  end
+
   create_table "entities", force: :cascade do |t|
     t.string "name"
     t.string "slug"
@@ -169,24 +199,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_065908) do
     t.datetime "updated_at", null: false
     t.bigint "parent_id"
     t.index ["parent_id"], name: "index_entities_on_parent_id"
-  end
-
-  create_table "entity_locations", force: :cascade do |t|
-    t.bigint "entity_id", null: false
-    t.bigint "location_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["entity_id"], name: "index_entity_locations_on_entity_id"
-    t.index ["location_id"], name: "index_entity_locations_on_location_id"
-  end
-
-  create_table "entity_topics", force: :cascade do |t|
-    t.bigint "entity_id", null: false
-    t.bigint "topic_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["entity_id"], name: "index_entity_topics_on_entity_id"
-    t.index ["topic_id"], name: "index_entity_topics_on_topic_id"
   end
 
   create_table "friendly_id_slugs", force: :cascade do |t|
@@ -226,15 +238,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_065908) do
     t.index ["messageable_type", "messageable_id"], name: "index_messages_on_messageable"
     t.index ["parent_id"], name: "index_messages_on_parent_id"
     t.index ["user_id"], name: "index_messages_on_user_id"
-  end
-
-  create_table "post_topics", force: :cascade do |t|
-    t.bigint "post_id", null: false
-    t.bigint "topic_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["post_id"], name: "index_post_topics_on_post_id"
-    t.index ["topic_id"], name: "index_post_topics_on_topic_id"
   end
 
   create_table "posts", force: :cascade do |t|
@@ -376,16 +379,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_065908) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "capabilities", "capabilities", column: "parent_id"
   add_foreign_key "chats", "users", column: "created_by_id"
+  add_foreign_key "context_capabilities", "capabilities"
+  add_foreign_key "context_locations", "locations"
+  add_foreign_key "context_topics", "topics"
   add_foreign_key "entities", "entities", column: "parent_id"
-  add_foreign_key "entity_locations", "entities"
-  add_foreign_key "entity_locations", "locations"
-  add_foreign_key "entity_topics", "entities"
-  add_foreign_key "entity_topics", "topics"
   add_foreign_key "locations", "locations", column: "parent_id"
   add_foreign_key "messages", "messages", column: "parent_id"
   add_foreign_key "messages", "users"
-  add_foreign_key "post_topics", "posts"
-  add_foreign_key "post_topics", "topics"
   add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "reactions", "users"
   add_foreign_key "topics", "topics", column: "parent_id"
