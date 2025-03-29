@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  slug: MyString
+  uuid: 
+  urgency: 1
+  how_did_you_hear_about_us: MyString
+  is_spam: false
+  archived_at: 2025-03-28 20:59:08
+
+two:
+  name: MyString
+  slug: MyString
+  uuid: 
+  urgency: 1
+  how_did_you_hear_about_us: MyString
+  is_spam: false
+  archived_at: 2025-03-28 20:59:08
