@@ -1,23 +1,25 @@
-class Organizers::CampaignsController < ApplicationController
+class Organizers::CampaignsController < Organizers::BaseController
+  add_breadcrumb "Campaigns", :organizers_workspace_campaigns_path
   before_action :authenticate_user!
   before_action :set_campaign, only: %i[ show edit update destroy ]
 
   def index
-    @campaigns = Campaign.all
+    @campaigns = @workspace.campaigns.all
   end
 
   def show
   end
 
   def new
-    @campaign = Campaign.new
+    @campaign = @workspace.campaigns.new
   end
 
   def edit
   end
 
   def create
-    @campaign = current_user.created_campaigns.new(campaign_params)
+    @campaign           = current_user.created_campaigns.new(campaign_params)
+    @campaign.workspace = @workspace
 
     respond_to do |format|
       if @campaign.save
@@ -49,7 +51,7 @@ class Organizers::CampaignsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_campaign
-      @campaign = Campaign.find(params.expect(:id))
+      @campaign = @workspace.campaigns.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.
@@ -76,6 +78,7 @@ class Organizers::CampaignsController < ApplicationController
         :enable_financial_goal,
         :financial_goal_in_dollars,
         :status,
+        capability_ids: [],
       ])
     end
 end

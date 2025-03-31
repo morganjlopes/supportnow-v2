@@ -1,4 +1,4 @@
-class Organizers::WorkspacesController < ApplicationController
+class Organizers::WorkspacesController < Organizers::BaseController
   before_action :set_workspace, only: %i[ show edit update destroy ]
 
   def index
@@ -48,6 +48,7 @@ class Organizers::WorkspacesController < ApplicationController
   private
     def set_workspace
       @workspace = Workspace.find(params.expect(:id))
+      add_breadcrumb @workspace.name, :organizers_workspace_path
     end
 
     def workspace_params

@@ -33,15 +33,16 @@ Rails.application.routes.draw do
   end
 
   namespace :organizers do
-    resources :workspaces
-    resources :campaigns
+    resources :workspaces do
+      resources :campaigns
+    end
   end
 
   scope module: 'public' do
     resources :reactions, only: [:create]
     resources :posts, only: [:index, :show]
     resources :entities, only: [:index, :show]
-    resources :campaigns, only: [:index, :show]
+    resources :campaigns, only: [:index, :show, :new, :create]
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

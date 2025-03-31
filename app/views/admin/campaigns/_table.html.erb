@@ -2,6 +2,8 @@
   <thead>
     <tr>
       <th>Name</th>
+      <th>Parent</th>
+      <th>Visibility</th>
       <th></th>
     </tr>
   </thead>
@@ -10,6 +12,12 @@
       <tr>
         <td>
           <%= link_to campaign.name, [:admin, campaign], class: 'text-dark text-decoration-none' %>
+        </td>
+        <td>
+          <%= campaign.parent.name if campaign.parent.present? %>
+        </td>
+        <td>
+          <%= campaign.visibility.humanize %>
         </td>
         <td class='text-end'>
           <%= render 'admin/campaigns/actions', campaign: campaign %>

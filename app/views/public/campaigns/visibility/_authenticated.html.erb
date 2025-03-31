@@ -1,0 +1,28 @@
+<div class='card mt-5 mb-4 w-sm mx-auto text-center'>
+  <div class='card-header'>
+    <h1 class='card-title'>
+      <%= icon('identity', 'me-1') %>
+      Provide Identity
+    </h1>
+  </div>
+  <div class='card-body'>
+    <p class='lead'>The organizers for "<%= campaign.name %>" have restricted access to only visitors who provide their identity.</p>
+  </div>
+  <div class='card-footer text-center'>
+    <%= link_to '#', class: 'btn btn-primary btn-min px-3' do %>
+      <%= icon('key', 'me-1') %>
+      Provide Identity
+    <% end %>
+    <%= link_to '#', class: 'btn btn-light btn-min' do %>
+      <%= icon('info', 'me-1') %>
+      Learn More
+    <% end %>
+  </div>
+</div>
+
+<div class='text-center'>
+  <%= link_to new_user_session_path, class: 'btn btn-min' do %>
+    <%= icon('search', 'me-1') %>
+    Browse Public Campaigns
+  <% end %>
+</div>

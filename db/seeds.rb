@@ -249,6 +249,13 @@ Capability.create!([
   { name: "Marketplace", visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 8 },
 ])
 
+puts "Create Campaigns"
+Campaign.create!([
+  { name: 'Authenticated (visibility) Campaign', visibility: 'authenticated', created_by: User.first },
+  { name: 'Public (visibility) Campaign', visibility: 'public', created_by: User.first },
+  { name: 'Private (visibility) Campaign', visibility: 'private', created_by: User.first },
+])
+
 puts "====================="
 puts "Users Count: #{User.count}"
 puts "Chats Count: #{Chat.count}"
@@ -258,3 +265,4 @@ puts "Locations Count: #{Location.count}"
 puts "Entities Count: #{Entity.count}"
 puts "Posts Count: #{Post.count}"
 puts "Task Types Count: #{TaskType.count}"
+puts "Campaigns Count: #{Campaign.count}"

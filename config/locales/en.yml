@@ -1,6 +1,10 @@
 en:
   hello: "Hello world"
   icons:
+    dashboard: 'fa-light fa-dashboard'
+    key: 'fa-light fa-key'
+    info: 'fa-light fa-info-circle'
+    identity: 'fa-light fa-fingerprint'
     send: 'fa-light fa-paper-plane'
     phone: 'fa-light fa-phone'
     visitors: 'fa-light fa-users'
@@ -53,7 +57,7 @@ en:
     comments: 'fa-light fa-comment-heart'
     beneficiary: 'fa-light fa-hand-wave'
     visibility:
-      public: 'fa-light fa-eye'
+      public: 'fa-light fa-eyes'
       authenticated: 'fa-light fa-user-lock'
       private: 'fa-light fa-lock'
       hidden: 'fa-light fa-eye-slash'

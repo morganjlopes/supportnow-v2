@@ -61,6 +61,10 @@ trix-editor,
   background-color: white;
 }
 
+.card-header {
+  border: 0px;
+}
+
 .card-title {
   margin-bottom: 0px;
 }
@@ -340,7 +344,7 @@ $color-mode-type: data;
   .card-title {
     font-size: 24px;
     i {
-      font-size: 18px;
+      font-size: 80%;
       top: -1px;
       position: relative;
     }

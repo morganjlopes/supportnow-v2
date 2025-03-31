@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="">
+  <head>
+    <%= render 'layouts/head' %>
+  </head>
+
+  <body id='organizers'>
+    <%= render 'layouts/flash_alerts' %>
+    <%= render 'layouts/navigation' %>
+
+    <div class="container-fluid">
+      <div class="row flex-nowrap">
+        <div class="bg-dark-secondary col-auto col-md-3 col-xl-2 px-sm-2 px-0 border-end">
+          <div class="d-flex flex-column align-items-center align-items-sm-start pt-3 text-white min-vh-100" style='top: 4rem;'>
+            <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start w-100" id="menu">
+              <li class="nav-item w-100">
+                <%= link_to organizers_workspace_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/workspaces'}" do %>
+                  <%= icon('dashboard', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Dashboard</span>
+                <% end %>
+              </li>
+              <li class="nav-item w-100">
+                <%= link_to organizers_workspace_campaigns_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/campaigns'}" do %>
+                  <%= icon('campaigns', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Campaigns</span>
+                <% end %>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="col py-3">
+          <header class='mb-3'>
+            <div class='row'>
+              <div class='col-sm-8'>
+                <h1><%= yield :title %></h1>
+              </div>
+              <div class='col-sm-4 text-end pt-2'>
+                <%= yield :page_actions %>
+              </div>
+            </div>
+          </header>
+
+          <div id='main'>
+            <%= yield %>
+          </div>
+
+          <% if params[:action] == 'index' %>
+            <%= render 'shared/pagination' %>
+          <% else %>
+            <div class='sticky-bottom py-3'>
+              <nav aria-label="breadcrumb" class='breadcrumb bg-white shadow rounded p-3'>
+                <%= icon('breadcrumb', 'mt-1 me-1 text-muted') %>
+                <%= render_breadcrumbs tag: :li, separator: "/" %>
+              </nav>
+            </div>
+          <% end %>
+
+          <%= render 'layouts/footer' %>
+          <%= yield :modals %>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
