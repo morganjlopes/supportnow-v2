@@ -35,6 +35,7 @@ class Public::CampaignsController < ApplicationController
   private
     def set_campaign
       @campaign = Campaign.find(params.expect(:id))
+      @workspace = @campaign.workspace
     end
 
     def campaign_params

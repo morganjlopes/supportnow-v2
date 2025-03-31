@@ -1,0 +1,19 @@
+<table class='table' id="campaigns">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @campaigns.each do |campaign| %>
+      <tr>
+        <td><%= campaign.name %></td>
+        <td class='text-end'>
+          <%= link_to 'Edit', edit_organizers_workspace_campaign_path(campaign.workspace, campaign), class: 'btn btn-light' %>
+          <%= link_to 'Show', campaign_path(campaign.workspace, campaign), class: 'btn btn-light' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

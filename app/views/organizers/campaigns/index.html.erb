@@ -1,11 +1,5 @@
 <% content_for :title, "Campaigns" %>
 
-<div id="campaigns">
-  <% @campaigns.each do |campaign| %>
-    <%= campaign.name %>
-    <%= link_to 'Show', campaign_path(campaign.workspace, campaign), class: 'btn btn-light' %>
-    <%= link_to 'Edit', edit_organizers_workspace_campaign_path(campaign.workspace, campaign), class: 'btn btn-light' %><br>
-  <% end %>
-</div>
+<%= render 'organizers/campaigns/table', campaigns: @campaigns %>
 
 <%= link_to "New campaign", new_organizers_workspace_campaign_path(@workspace), class: 'btn btn-primary' %>
