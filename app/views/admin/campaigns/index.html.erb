@@ -1,0 +1,4 @@
+<% content_for :title, "Campaigns" %>
+
+<%= render 'admin/shared/index_menu', item_name: 'Campaign', filter_options: Campaign.filter_options %>
+<%= render 'admin/campaigns/table', campaigns: @campaigns %>

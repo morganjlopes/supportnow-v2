@@ -1,0 +1,24 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th class='text-center'>Campaigns</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% workspaces.each do |workspace| %>
+      <tr>
+        <td>
+          <%= link_to workspace.name, [:admin, workspace], class: 'text-dark text-decoration-none' %>
+        </td>
+        <td class='text-center'>
+          <%= link_to workspace.campaigns.count, admin_campaigns_path(ids: workspace.campaigns.ids), class: 'btn' %>
+        </td>
+        <td class='text-end'>
+          <%= render 'admin/workspaces/actions', workspace: workspace %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_29_145015) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_29_154924) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -127,6 +127,23 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_145015) do
     t.index ["created_at"], name: "index_audits_on_created_at"
     t.index ["request_uuid"], name: "index_audits_on_request_uuid"
     t.index ["user_id", "user_type"], name: "user_index"
+  end
+
+  create_table "campaign_sections", force: :cascade do |t|
+    t.bigint "campaign_id", null: false
+    t.integer "visibility", default: 0
+    t.string "name"
+    t.integer "section_type", default: 0
+    t.integer "section_size", default: 0
+    t.boolean "is_pinned", default: false
+    t.string "slug"
+    t.uuid "uuid"
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "created_by_id"
+    t.index ["campaign_id"], name: "index_campaign_sections_on_campaign_id"
+    t.index ["created_by_id"], name: "index_campaign_sections_on_created_by_id"
   end
 
   create_table "campaigns", force: :cascade do |t|
@@ -424,6 +441,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_145015) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "campaign_sections", "campaigns"
+  add_foreign_key "campaign_sections", "users", column: "created_by_id"
   add_foreign_key "campaigns", "campaigns", column: "duplicate_of_id"
   add_foreign_key "campaigns", "campaigns", column: "parent_id"
   add_foreign_key "campaigns", "users", column: "archived_by_id"

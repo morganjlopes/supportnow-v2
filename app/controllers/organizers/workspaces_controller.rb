@@ -1,4 +1,4 @@
-class WorkspacesController < ApplicationController
+class Organizers::WorkspacesController < ApplicationController
   before_action :set_workspace, only: %i[ show edit update destroy ]
 
   def index

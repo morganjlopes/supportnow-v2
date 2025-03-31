@@ -1,0 +1,12 @@
+<% content_for :title, "Workspaces" %>
+
+<div id="workspaces">
+  <% @workspaces.each do |workspace| %>
+    <%= workspace.name %>
+    <p>
+      <%= link_to "Show this workspace", [:organizers, workspace] %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New workspace", new_organizers_workspace_path %>

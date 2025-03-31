@@ -1,0 +1,117 @@
+<% content_for :title, @campaign.name %>
+<% content_for :page_actions do %>
+  <%= render 'admin/campaigns/actions', campaign: @campaign %>
+<% end %>
+
+<div id="<%= dom_id @campaign %>">
+  <p>
+    <strong>Visibility:</strong>
+    <%= @campaign.visibility %>
+  </p>
+
+  <p>
+    <strong>Is priority:</strong>
+    <%= @campaign.is_priority %>
+  </p>
+
+  <p>
+    <strong>Base processing fee percentage:</strong>
+    <%= format_percentage(@campaign.base_processing_fee_percentage) %>
+  </p>
+
+  <p>
+    <strong>Base roundup percentage:</strong>
+    <%= format_percentage(@campaign.base_roundup_percentage) %>
+  </p>
+
+  <p>
+    <strong>Base donation schedule fee percentage:</strong>
+    <%= format_percentage(@campaign.base_donation_schedule_fee_percentage) %>
+  </p>
+
+  <p>
+    <strong>Base donation schedule fee in dollars:</strong>
+    <%= format_currency(@campaign.base_donation_schedule_fee_in_dollars) %>
+  </p>
+
+  <p>
+    <strong>Base donation schedule fee type:</strong>
+    <%= @campaign.base_donation_schedule_fee_type %>
+  </p>
+
+  <p>
+    <strong>Default donation amount in dollars:</strong>
+    <%= format_currency(@campaign.default_donation_amount_in_dollars) %>
+  </p>
+
+  <p>
+    <strong>Default locale:</strong>
+    <%= @campaign.default_locale %>
+  </p>
+
+  <p>
+    <strong>Default timezone:</strong>
+    <%= @campaign.default_timezone %>
+  </p>
+
+  <p>
+    <strong>Currency code:</strong>
+    <%= @campaign.currency_code %>
+  </p>
+
+  <p>
+    <strong>Video url:</strong>
+    <%= @campaign.video_url %>
+  </p>
+
+  <p>
+    <strong>Auto accept users:</strong>
+    <%= @campaign.auto_accept_users %>
+  </p>
+
+  <p>
+    <strong>Start at:</strong>
+    <%= @campaign.start_at %>
+  </p>
+
+  <p>
+    <strong>End at:</strong>
+    <%= @campaign.end_at %>
+  </p>
+
+  <p>
+    <strong>Financial goal in dollars:</strong>
+    <%= @campaign.financial_goal_in_dollars %>
+  </p>
+
+  <p>
+    <strong>Status:</strong>
+    <%= @campaign.status %>
+  </p>
+
+  <p>
+    <strong>workspace</strong>
+    <%= @campaign.workspace&.name %>
+  </p>
+
+  <p>
+    <strong>archived_by</strong>
+    <%= @campaign.archived_by&.name %>
+  </p>
+
+  <p>
+    <strong>parent</strong>
+    <%= @campaign.parent&.name %>
+  </p>
+
+  <p>
+    <strong>duplicate_of</strong>
+    <%= @campaign.duplicate_of&.name %>
+  </p>
+
+  <p>
+    <strong>created_by</strong>
+    <%= @campaign.created_by&.name %>
+  </p>
+
+</div>

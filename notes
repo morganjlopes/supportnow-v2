@@ -6,6 +6,12 @@
 - add modal for edit chat
 - error/notification styling
 - choiceSelect on errors/validation issues
+- doublecheck ahoy_visits
+- doublecheck uuid
+- indexes like this for everything
+  add_index :campaigns, :uuid, unique: true
+  add_index :campaigns, :slug
+  add_index :campaigns, [:workspace_id, :slug], unique: true
 
 # DOCS
 - keyboard shortcuts
@@ -15,8 +21,81 @@
 
 UserTag (@username)
 
+rails g scaffold Campaign name:string slug:string uuid:uuid visibility:integer is_priority:boolean base_processing_fee_percentage:decimal base_roundup_percentage:decimal base_donation_schedule_fee_percentage:decimal base_donation_schedule_fee_in_dollars:decimal base_donation_schedule_fee_type:integer default_donation_amount_in_dollars:decimal default_locale default_timezone currency_code video_url auto_accept_users:boolean start_at:datetime end_at:datetime financial_goal_in_dollars:decimal status:integer
+
+Campaign
+  name:string
+  slug:string
+  uuid:uuid
+  visibility:integer
+  is_priority:boolean
+  base_processing_fee_percentage:decimal
+  base_roundup_percentage:decimal
+  base_donation_schedule_fee_percentage:decimal
+  base_donation_schedule_fee_in_dollars:decimal
+  base_donation_schedule_fee_type:integer
+  default_donation_amount_in_dollars:decimal
+  default_locale
+  default_timezone
+  currency_code
+  video_url
+  auto_accept_users:boolean
+  start_at:datetime
+  end_at:datetime
+  financial_goal_in_dollars:decimal
+  status:integer
+  
+  archived_at:datetime
+  archived_by:references
+  workspace:references
+  parent:references
+  duplicate_of:references
+  created_by:references
+
+rails g model CampaignSection campaign:references visibility:integer name:string section_type:integer section_size:integer slug:string uuid:uuid position:integer created_by:references
+CampaignSection
+  campaign:references
+  visibility:integer
+  name:string
+  section_type:integer
+  section_size:integer
+  slug:string
+  uuid:uuid
+  position:integer
+  created_by:references
+
+===
+
+rails g model ContextCapability context:references{polymorphic} capability:references
+rails g model ContextLocation context:references{polymorphic} location:references
+rails g model ContextTopic context:references{polymorphic} topic:references
+
+===
+
+rails g scaffold Workspace name slug uuid:uuid visibility:integer urgency:integer how_did_you_hear_about_us base_processing_fee_percentage:decimal base_roundup_percentage:decimal base_donation_schedule_fee_percentage:decimal base_donation_schedule_fee_in_dollars:decimal base_donation_schedule_fee_type:integer default_donation_amount_in_dollars:decimal default_locale default_timezone currency_code is_priority:boolean is_spam:boolean archived_at:datetime
 
 Workspace
+name
+description
+slug
+uuid:uuid
+visibility:integer
+urgency:integer
+how_did_you_hear_about_us
+base_processing_fee_percentage:decimal
+base_roundup_percentage:decimal
+base_donation_schedule_fee_percentage:decimal
+base_donation_schedule_fee_in_dollars:decimal
+base_donation_schedule_fee_type:integer
+default_donation_amount_in_dollars:decimal
+default_locale
+default_timezone
+currency_code
+is_priority:boolean
+is_spam:boolean
+archived_at:datetime
+
+===
 
 
 rails g model UserParticipation user:references participatable:references{polymorphic} role:integer status:integer joined_at:datetime last_read_at:datetime is_muted_user:boolean is_muted_participatable:boolean

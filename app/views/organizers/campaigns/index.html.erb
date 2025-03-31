@@ -1,0 +1,13 @@
+<% content_for :title, "Campaigns" %>
+
+<h1>Campaigns</h1>
+
+<div id="campaigns">
+  <% @campaigns.each do |campaign| %>
+    <p>
+      <%= link_to "Show this campaign", [:organizers, campaign] %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New campaign", new_organizer_campaign_path %>

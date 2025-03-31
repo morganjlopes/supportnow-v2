@@ -3,8 +3,10 @@ $primary: #0030b9;
 @import "bootstrap";
 
 :root {
+  --color-primary: #0030b9;
   --color-tertiary: #188aec;
   --bs-link-color: var(--color-tertiary);
+  --bs-border-radius: 0.75rem;
 }
 
 td {
@@ -47,6 +49,20 @@ trix-editor,
 
 .w-lg {
   max-width: 800px;
+}
+
+.w-xl {
+  max-width: 1000px;
+}
+
+.card-header,
+.card-footer {
+  padding: 1rem 1rem;
+  background-color: white;
+}
+
+.card-title {
+  margin-bottom: 0px;
 }
 
 .choices[data-type*=select-one] .choices__inner {
@@ -168,6 +184,20 @@ fieldset .btn {
   --bs-btn-padding-y: 0.7rem;
 }
 
+.btn {
+  border-radius: 500px;
+}
+
+.btn-dynamic-wrapper :nth-child(1) .btn {
+  background-color: var(--color-tertiary);
+  border-color: var(--color-tertiary);
+  color: white;
+}
+
+.btn-min {
+  min-width: 150px;
+}
+
 .btn-link {
   text-decoration: none;
 }
@@ -175,6 +205,15 @@ fieldset .btn {
 .btn-primary-light {
   background-color: #c9e6ff;
   color: var(--color-tertiary);
+}
+
+.btn-tertiary {
+  background-color: var(--color-tertiary);
+  color: white;
+}
+
+.btn-lg {
+  padding: 0.5rem 1.5rem;
 }
 
 .breadcrumb {
@@ -195,6 +234,12 @@ fieldset .btn {
 
 input.form-control::placeholder {
   color: #ccc;
+}
+
+label,
+.label {
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .list-actions li.list-inline-item {
@@ -288,5 +333,28 @@ $color-mode-type: data;
   .choices__inner {
     background-color: #202020;
     color: #d4d4d4;
+  }
+}
+
+.campaign-wrapper {
+  .card-title {
+    font-size: 24px;
+    i {
+      font-size: 18px;
+      top: -1px;
+      position: relative;
+    }
+  }
+}
+
+.btn-dynamic-wrapper .btn {
+  // border-color: var(--color-tertiary);
+  // color: var(--color-tertiary);
+  background-color: #c9e6ff;
+  color: var(--color-tertiary);
+  &:hover {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
   }
 }

@@ -22,6 +22,17 @@ class Setting < RailsSettings::Base
   field :default_processing_fee_percentage,        type: :decimal, default: 2.7
   field :default_roundup_percentage,               type: :decimal, default: 12.0
 
+  field :default_campaign_description,             type: :text, default: [
+    "Welcome to our home for support.",
+    "We set this up to give clear direction to everyone who wants to help the family.",
+    "Whether you're willing to give money, send meals, or lend a hand, your support makes a real difference.",
+    "Those who would like to help the family can:",
+    "1. Choose from support options.",
+    "2. 'Share' to spread the word to family and friends.",
+    "3. 'Follow' to updates to stay informed",
+    "Thank you.",
+  ].map { |x| "<p>#{x}</p>" }.join("\n")
+
   def self.default_message_user
     begin 
       User.find(default_message_user_id)

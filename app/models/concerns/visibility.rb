@@ -3,9 +3,10 @@ module Visibility
  
   included do
     enum :visibility, {
-      public:  0,
-      private: 1,
-      hidden:  2,
+      public:        0,
+      authenticated: 1,
+      private:       2,
+      hidden:        3,
     }, prefix: true
   end
 end

@@ -76,6 +76,18 @@
                 <% end %>
               </li>
 
+              <li class="nav-item w-100">
+                <%= link_to admin_workspaces_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/workspaces'}" do %>
+                  <%= icon('workspaces', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Workspaces</span>
+                <% end %>
+              </li>
+
+              <li class="nav-item w-100">
+                <%= link_to admin_campaigns_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/campaigns'}" do %>
+                  <%= icon('campaigns', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Campaigns</span>
+                <% end %>
+              </li> 
+
             </ul>
           </div>
         </div>

@@ -16,6 +16,7 @@ class Workspace < ApplicationRecord
   has_many :locations,    through: :context_locations
   has_many :capabilities, through: :context_capabilities
   has_many :topics,       through: :context_topics
+  has_many :campaigns
 
   has_rich_text :description
 

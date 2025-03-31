@@ -1,5 +1,6 @@
 class Campaign < ApplicationRecord
   include Visibility
+  include Parentable
   include EnsureUuid
   extend FriendlyId
   friendly_id :name
@@ -12,6 +13,7 @@ class Campaign < ApplicationRecord
   belongs_to :duplicate_of, class_name: 'Campaign', optional: true
   belongs_to :created_by,   class_name: 'User'
 
+  has_many :sections, -> { order(:position) }, class_name: 'CampaignSection', dependent: :destroy
   has_many :context_locations,    as: :context, dependent: :destroy
   has_many :context_capabilities, as: :context, dependent: :destroy
   has_many :context_topics,       as: :context, dependent: :destroy
@@ -44,15 +46,12 @@ class Campaign < ApplicationRecord
 
   after_initialize :_set_defaults
   before_save      :_ensure_workspace
+  before_save      :_ensure_sections
+  before_save      :_ensure_description
 
   def self.filter_options
     {
       'All'            => nil,
-      'Draft'          => 'draft',
-      'Scheduled'      => 'scheduled',
-      'Active'         => 'active',
-      'Completed'      => 'completed',
-      'Archived'       => 'archived',
       'By Status'      => Campaign.statuses
     }
   end
@@ -80,5 +79,98 @@ class Campaign < ApplicationRecord
     self.default_donation_amount_in_dollars    ||= Setting.default_donation_amount_in_dollars
     self.base_processing_fee_percentage        ||= Setting.default_processing_fee_percentage
     self.base_roundup_percentage               ||= Setting.default_roundup_percentage
+  end
+
+  def _ensure_sections
+    return if sections.any?
+    
+    section_array = [
+      {
+        section_type:  :featured_image,
+        section_size:  :large,
+        position:      1,
+        created_by_id: created_by.id
+      },
+      {
+        section_type: :description,
+        section_size: :large,
+        position:     2,
+        created_by_id: created_by.id
+      },
+      {
+        section_type: :beneficiary,
+        section_size: :large,
+        position:     3,
+        created_by_id: created_by.id
+      },
+      {
+        section_type:  :donations,
+        section_size:  :large,
+        is_pinned:     true,
+        position:      4,
+        created_by_id: created_by.id
+      },
+      {
+        section_type: :gift_cards,
+        section_size: :large,
+        position:      5,
+        created_by_id: created_by.id
+      },
+      {
+        section_type: :share,
+        section_size: :large,
+        position:      6,
+        created_by_id: created_by.id
+      },
+      {
+        section_type: :subordinates,
+        section_size: :large,
+        position:      7,
+        created_by_id: created_by.id
+      },
+      {
+        name:         "Bring a Meal",
+        is_pinned:     true,
+        section_type: :volunteer,
+        section_size: :large,
+        position:      8,
+        created_by_id: created_by.id
+      },
+      {
+        name:         "Lend a Hand",
+        section_type: :volunteer,
+        is_pinned:     true,
+        section_size: :large,
+        position:      9,
+        created_by_id: created_by.id
+      },
+      {
+        section_type:  :updates,
+        section_size:  :large,
+        is_pinned:     true,
+        position:      10,
+        created_by_id: created_by.id
+      },
+      {
+        section_type: :in_honor,
+        section_size: :large,
+        position:      11,
+        created_by_id: created_by.id
+      },
+      {
+        section_type: :comments,
+        section_size: :large,
+        position:      12,
+        created_by_id: created_by.id
+      },
+    ]
+
+    sections.new(section_array)
+  end
+
+  def _ensure_description
+    return if description.present?
+
+    self.description = Setting.default_campaign_description
   end
 end

@@ -1,0 +1,45 @@
+
+<%= simple_form_for([:admin, @workspace]) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <div class='field'>
+      <%= f.input :name, input_html: { class: 'form-control' } %>
+    </div>
+    
+    <div class='field'>
+      <%= f.rich_text_area :description, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.association :locations, input_html: { class: 'form-control choicesSelect' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.association :capabilities, collection: Capability.primary, input_html: { class: 'form-control choicesSelect' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.association :topics, input_html: { class: 'form-control choicesSelect' } %>
+    </div>
+
+    <% unless @workspace.new_record? %>
+      <div class='field'>
+        <%= f.input :slug, input_html: { class: 'form-control' } %>
+      </div>
+    <% end %>
+
+    <div class='field'>
+      <%= f.input :urgency, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :how_did_you_hear_about_us, input_html: { class: 'form-control' } %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit, class: 'btn btn-primary' %>
+  </div>
+<% end %>

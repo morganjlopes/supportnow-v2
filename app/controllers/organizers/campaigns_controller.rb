@@ -1,4 +1,4 @@
-class CampaignsController < ApplicationController
+class Organizers::CampaignsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_campaign, only: %i[ show edit update destroy ]
 

@@ -1,0 +1,20 @@
+<table class='table' id="campaigns">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% campaigns.each do |campaign| %>
+      <tr>
+        <td>
+          <%= link_to campaign.name, [:admin, campaign], class: 'text-dark text-decoration-none' %>
+        </td>
+        <td class='text-end'>
+          <%= render 'admin/campaigns/actions', campaign: campaign %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
