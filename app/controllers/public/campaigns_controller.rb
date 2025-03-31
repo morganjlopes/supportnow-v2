@@ -9,15 +9,23 @@ class Public::CampaignsController < ApplicationController
   end
 
   def new
-    @parent   = Campaign.find(params[:parent])
-    @campaign = @parent.subordinates.new
+    if params[:parent].present?
+      @parent   = Campaign.find(params[:parent])
+      @campaign = @parent.subordinates.new
+    elsif params[:template].present?
+      @template                   = Campaign.find(params[:template])
+      @campaign                   = @template.dup
+      @campaign.template_campaign = @template
+    else
+      @campaign = Campaign.new
+    end
   end
 
   def create
     @campaign = current_user.created_campaigns.new(campaign_params)
     @parent   = @campaign.parent
     
-    if @campaign.save
+    if @campaign.save!
       redirect_to @campaign, notice: "Campaign was successfully created."
     else
       render :new
@@ -34,6 +42,7 @@ class Public::CampaignsController < ApplicationController
         :name,
         :description,
         :parent_id,
+        :template_campaign_id,
         :start_at,
         :end_at
       )

@@ -2,6 +2,7 @@
   <thead>
     <tr>
       <th>Name</th>
+      <th>Workspace</th>
       <th>Parent</th>
       <th>Visibility</th>
       <th></th>
@@ -14,7 +15,10 @@
           <%= link_to campaign.name, [:admin, campaign], class: 'text-dark text-decoration-none' %>
         </td>
         <td>
-          <%= campaign.parent.name if campaign.parent.present? %>
+          <%= link_to campaign.workspace.name, admin_workspace_path(campaign.workspace), class: 'btn' if campaign.workspace.present? %>
+        </td>
+        <td>
+          <%= link_to campaign.parent.name, admin_campaign_path(campaign), class: 'btn' if campaign.parent.present? %>
         </td>
         <td>
           <%= campaign.visibility.humanize %>

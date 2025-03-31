@@ -1,4 +1,5 @@
 class Admin::CampaignsController < Admin::BaseController
+  add_breadcrumb "Campaigns", :admin_campaigns_path
   before_action :set_campaign, only: %i[ show edit update destroy ]
 
   def index
@@ -11,13 +12,16 @@ class Admin::CampaignsController < Admin::BaseController
 
   def new
     @campaign = Campaign.new
+    add_breadcrumb "New Campaign Template", new_admin_campaign_path
   end
 
   def edit
+    add_breadcrumb "Edit", edit_admin_campaign_path(@campaign)
   end
 
   def create
     @campaign = current_user.created_campaigns.new(campaign_params)
+    @campaign.skip_workspace = true
 
     respond_to do |format|
       if @campaign.save
@@ -50,6 +54,7 @@ class Admin::CampaignsController < Admin::BaseController
     # Use callbacks to share common setup or constraints between actions.
     def set_campaign
       @campaign = Campaign.find(params.expect(:id))
+      add_breadcrumb @campaign.name, admin_campaign_path(@campaign)
     end
 
     # Only allow a list of trusted parameters through.
@@ -57,7 +62,7 @@ class Admin::CampaignsController < Admin::BaseController
       params.expect(campaign: [
         :name,
         :slug,
-        :uuid,
+        :description,
         :visibility,
         :is_priority,
         :base_processing_fee_percentage,
@@ -76,6 +81,8 @@ class Admin::CampaignsController < Admin::BaseController
         :enable_financial_goal,
         :financial_goal_in_dollars,
         :status,
+        :skip_workspace,
+        :workspace_id,
         location_ids: [],
         topic_ids: [],
         capability_ids: [],

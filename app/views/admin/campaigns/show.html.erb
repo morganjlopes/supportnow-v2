@@ -110,8 +110,59 @@
   </p>
 
   <p>
+    <strong>template_campaign</strong>
+    <%= @campaign.template_campaign&.name %>
+  </p>
+
+  <p>
     <strong>created_by</strong>
     <%= @campaign.created_by&.name %>
   </p>
+
+  <p>
+    <label>subordinates</label>
+    <%= @campaign.subordinates.count %>
+  </p>
+
+  <p>
+    <label>sections</label>
+    <%= @campaign.sections.count %>
+  </p>
+
+  <p>
+    <label>templated_campaigns</label>
+    <%= @campaign.templated_campaigns.count %>
+  </p>
+
+  <p>
+    <label>context_locations</label>
+    <%= @campaign.context_locations.count %>
+  </p>
+
+  <p>
+    <label>context_capabilities</label>
+    <%= @campaign.context_capabilities.count %>
+  </p>
+
+  <p>
+    <label>context_topics</label>
+    <%= @campaign.context_topics.count %>
+  </p>
+
+  <p>
+    <label>locations</label>
+    <%= @campaign.locations.count %>
+  </p>
+
+  <p>
+    <label>capabilities</label>
+    <%= @campaign.capabilities.count %>
+  </p>
+
+  <p>
+    <label>topics</label>
+    <%= @campaign.topics.count %>
+  </p>
+
 
 </div>

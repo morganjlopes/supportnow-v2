@@ -1,4 +1,9 @@
 <% content_for :title, "Campaigns" %>
+<% content_for :page_actions do %>
+  <%= link_to new_admin_campaign_path, class: 'btn btn-primary' do %>
+    <%= icon('add', 'me-1') %> New Template
+  <% end %>
+<% end %>
 
 <%= render 'admin/shared/index_menu', item_name: 'Campaign', filter_options: Campaign.filter_options %>
 <%= render 'admin/campaigns/table', campaigns: @campaigns %>

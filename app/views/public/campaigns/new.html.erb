@@ -1,3 +1,11 @@
-<h1>Help fundraise for "<%= @parent.name %>"</h1>
+<div class='container w-md'>
+  <% if @parent.present? %>
+    <h1>Help fundraise for "<%= @parent.name %>"</h1>
+  <% elsif @template_campaign.present? %>
+    <h1>Start a new campaign based on "<%= @template_campaign.name %>"</h1>
+  <% else %>
+    <h1>Start a new campaign</h1>
+  <% end %>
 
-<%= render 'form', campaign: @campaign %>
+  <%= render 'form', campaign: @campaign %>
+</div>

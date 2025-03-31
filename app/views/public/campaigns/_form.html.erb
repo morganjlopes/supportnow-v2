@@ -1,5 +1,16 @@
-<%= simple_form_for([campaign]) do |f| %>
+<%= simple_form_for(@campaign) do |f| %>
   <%= f.input :parent_id, as: :hidden %>
-  <%= f.input :name, input_html: { class: 'form-control' } %>
+  <%= f.input :template_campaign_id, as: :hidden %>
+  
+  <div class='field'>
+    <%= f.input :name, input_html: { class: 'form-control' } %>
+  </div>
+
+  <% if current_user.created_workspaces.any? %>
+    <div class='field'>
+      <%= f.association :workspace, collection: current_user.created_workspaces, input_html: { class: 'form-control' }, include_blank: 'Setup a New Workspace' %>
+    </div>
+  <% end %>
+  
   <%= f.submit :submit, class: 'btn btn-primary' %>
 <% end %>

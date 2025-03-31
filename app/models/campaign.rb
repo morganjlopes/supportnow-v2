@@ -7,13 +7,15 @@ class Campaign < ApplicationRecord
 
   audited
 
-  belongs_to :workspace,                            optional: true
-  belongs_to :archived_by,  class_name: 'User',     optional: true
-  belongs_to :parent,       class_name: 'Campaign', optional: true
-  belongs_to :duplicate_of, class_name: 'Campaign', optional: true
-  belongs_to :created_by,   class_name: 'User'
+  belongs_to :workspace,                                 optional: true
+  belongs_to :archived_by,       class_name: 'User',     optional: true
+  belongs_to :parent,            class_name: 'Campaign', optional: true
+  belongs_to :duplicate_of,      class_name: 'Campaign', optional: true
+  belongs_to :template_campaign, class_name: 'Campaign', optional: true
+  belongs_to :created_by,        class_name: 'User'
 
   has_many :sections, -> { order(:position) }, class_name: 'CampaignSection', dependent: :destroy
+  has_many :templated_campaigns,  class_name: 'Campaign', foreign_key: :template_campaign_id
   has_many :context_locations,    as: :context, dependent: :destroy
   has_many :context_capabilities, as: :context, dependent: :destroy
   has_many :context_topics,       as: :context, dependent: :destroy
@@ -21,9 +23,12 @@ class Campaign < ApplicationRecord
   has_many :capabilities, through: :context_capabilities
   has_many :topics,       through: :context_topics
 
+  accepts_nested_attributes_for :subordinates, allow_destroy: true
+
   has_rich_text :description
 
-  scope :template, -> { where(workspace: nil) }
+  scope :templates, -> { where(workspace: nil) }
+  scope :templated, -> { where.not(template_campaign_id: nil) }
 
   enum :status, {
     draft:     0,
@@ -44,15 +49,24 @@ class Campaign < ApplicationRecord
   validates :base_donation_schedule_fee_percentage, presence: true, if: -> { base_donation_schedule_fee_type == 'percentage' }
   validates :base_donation_schedule_fee_in_dollars, presence: true, if: -> { base_donation_schedule_fee_type == 'fixed' }
 
-  after_initialize :_set_defaults
-  before_save      :_ensure_workspace
-  before_save      :_ensure_sections
-  before_save      :_ensure_description
+  after_initialize  :_set_defaults
+  before_validation :_ensure_workspace
+  before_save       :_ensure_sections
+  before_save       :_ensure_description
+
+  def is_template?
+    workspace.nil?
+  end
+
+  def from_template?
+    template_campaign_id.present?
+  end
 
   def self.filter_options
     {
       'All'            => nil,
-      'By Status'      => Campaign.statuses
+      'Templates'      => 'templates',
+      'By Status'      => Campaign.statuses,
     }
   end
 

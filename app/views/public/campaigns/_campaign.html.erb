@@ -3,6 +3,24 @@
   <%= campaign.name %>
 </h1>
 
+<% if campaign.is_template? %>
+  <div class='mt-4 mb-2 p-3 border rounded bg-light'>
+    <div class="d-flex">
+      <div class="flex-shrink-0 pt-2 text-center">
+        <%= icon('info', 'm-2 fa-xl') %>
+      </div>
+      <div class="flex-grow-1 ms-3">
+        <%= link_to new_campaign_path(template: campaign), class: 'btn btn-primary float-end px-3 mt-1' do %>
+          <%= icon('plus', 'me-1') %>
+          Use This Template
+        <% end %>
+
+        This is a Template Campaign.<br>Use this template to kickstart and customize your own campaign.
+      </div>
+    </div>
+  </div>
+<% end %>
+
 <div class='row'>
   <div class='col-sm-7'>
     <% campaign.sections.each do |section| %>
@@ -16,20 +34,20 @@
           <div class=''>
             <%= link_to 'Do it', '#', class: 'btn btn-dynamic btn-lg btn-min float-end' %>
             <h3><%= pinned_section.section_type %></h3>
-            <p>Simple sentence
+            <p>Simple sentence</p>
           </div>
         <% end %>
       </div>
       <div class='card-footer p-0'>
         <div class='row'>
           <div class='col-6 pe-0 border-end'>
-            <%= link_to "#", class: 'btn btn-lg btn-block w-100 rounded-0' do %>
+            <%= link_to "#", class: 'btn btn-lg btn-primary-light rounded-0' do %>
               <%= icon('share', 'me-1') %>
               Share
             <% end %>
           </div>
           <div class='col-6  ps-0'>
-            <%= link_to "#", class: 'btn btn-lg btn-block w-100 rounded-0' do %>
+            <%= link_to "#", class: 'btn btn-lg btn-primary-light rounded-0' do %>
               <%= icon('follow', 'me-1') %>
               Follow
             <% end %>
@@ -45,4 +63,11 @@
     <%= icon("visibility.#{visibility}", "me-1") %>
     <%= visibility.titleize %>
   <% end %>
+<% end %>
+
+<% if campaign.template_campaign.present? %>
+  <p>
+    <label>A template of</label><br>
+    <%= link_to campaign.template_campaign.name, campaign.template_campaign %>
+  </p>
 <% end %>

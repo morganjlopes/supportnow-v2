@@ -251,9 +251,18 @@ Capability.create!([
 
 puts "Create Campaigns"
 Campaign.create!([
+  { name: 'Primary Template', visibility: 'public', created_by: User.first, skip_workspace: true },
   { name: 'Authenticated (visibility) Campaign', visibility: 'authenticated', created_by: User.first },
   { name: 'Public (visibility) Campaign', visibility: 'public', created_by: User.first },
-  { name: 'Private (visibility) Campaign', visibility: 'private', created_by: User.first },
+  { 
+    name: 'Private (visibility) Campaign', 
+    visibility: 'private', 
+    created_by: User.first, 
+    subordinates_attributes: [
+      { name: 'First Campaign', visibility: 'private', created_by: User.first },
+      { name: 'Second Campaign', visibility: 'public', created_by: User.first },
+    ]
+  }
 ])
 
 puts "====================="

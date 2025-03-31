@@ -69,6 +69,14 @@ trix-editor,
   margin-bottom: 0px;
 }
 
+.card-footer {
+  .row .btn {
+    padding: 14px 10px;
+    width: 100%;
+  }
+  overflow: hidden;
+}
+
 .choices[data-type*=select-one] .choices__inner {
   padding-bottom: 0.75rem;
   border-radius: var(--bs-border-radius);
@@ -192,12 +200,6 @@ fieldset .btn {
   border-radius: 500px;
 }
 
-.btn-dynamic-wrapper :nth-child(1) .btn {
-  background-color: var(--color-tertiary);
-  border-color: var(--color-tertiary);
-  color: white;
-}
-
 .btn-min {
   min-width: 150px;
 }
@@ -207,13 +209,21 @@ fieldset .btn {
 }
 
 .btn-primary-light {
-  background-color: #c9e6ff;
+  background-color: #edf6fe;
   color: var(--color-tertiary);
+  &:hover {
+    background-color: var(--color-primary);
+    color: white;
+  }
 }
 
 .btn-tertiary {
   background-color: var(--color-tertiary);
   color: white;
+  &:hover {
+    background-color: var(--color-primary);
+    color: white;
+  }
 }
 
 .btn-lg {
@@ -343,6 +353,8 @@ $color-mode-type: data;
 .campaign-wrapper {
   .card-title {
     font-size: 24px;
+  }
+  .card-header {
     i {
       font-size: 80%;
       top: -1px;
@@ -354,11 +366,23 @@ $color-mode-type: data;
 .btn-dynamic-wrapper .btn {
   // border-color: var(--color-tertiary);
   // color: var(--color-tertiary);
-  background-color: #c9e6ff;
+  background-color: var(--color-light);
+  border-color: var(--color-tertiary);
   color: var(--color-tertiary);
   &:hover {
     background-color: var(--color-primary);
     border-color: var(--color-primary);
     color: white;
+  }
+}
+
+.btn-dynamic-wrapper :nth-child(1) .btn {
+  background-color: var(--color-tertiary);
+  border-color: var(--color-tertiary);
+  color: white;
+  &:hover {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
   }
 }

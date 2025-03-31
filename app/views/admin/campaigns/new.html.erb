@@ -1,11 +1,8 @@
-<% content_for :title, "New campaign" %>
+<% content_for :title, "New Campaign Template" %>
 
-<h1>New campaign</h1>
+<p class='alert alert-dark w-md'>
+  <%= icon('info') %>
+  This will create a Campaign Template, used as a starting point for new campaigns, but not for a single Workspace.
+</p>
 
 <%= render "form", campaign: @campaign %>
-
-<br>
-
-<div>
-  <%= link_to "Back to campaigns", campaigns_path %>
-</div>

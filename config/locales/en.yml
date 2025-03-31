@@ -5,6 +5,7 @@ en:
     key: 'fa-light fa-key'
     info: 'fa-light fa-info-circle'
     identity: 'fa-light fa-fingerprint'
+    follow: 'fa-light fa-user-plus'
     send: 'fa-light fa-paper-plane'
     phone: 'fa-light fa-phone'
     visitors: 'fa-light fa-users'

@@ -31,7 +31,7 @@ class CreateCampaigns < ActiveRecord::Migration[8.0]
     end
 
     add_reference :campaigns, :workspace,     index: true, foreign_key: true
-    add_reference :campaigns, :archived_by,   index: true, foreign_key: { to_table: :users }      
+    add_reference :campaigns, :archived_by,   index: true, foreign_key: { to_table: :users }
     add_reference :campaigns, :parent,        index: true, foreign_key: { to_table: :campaigns }
     add_reference :campaigns, :duplicate_of,  index: true, foreign_key: { to_table: :campaigns }
     add_reference :campaigns, :created_by,    index: true, foreign_key: { to_table: :users }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_29_154924) do
+ActiveRecord::Schema[8.0].define(version: 2025_03_31_225739) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -176,10 +176,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_154924) do
     t.bigint "parent_id"
     t.bigint "duplicate_of_id"
     t.bigint "created_by_id"
+    t.bigint "template_campaign_id"
     t.index ["archived_by_id"], name: "index_campaigns_on_archived_by_id"
     t.index ["created_by_id"], name: "index_campaigns_on_created_by_id"
     t.index ["duplicate_of_id"], name: "index_campaigns_on_duplicate_of_id"
     t.index ["parent_id"], name: "index_campaigns_on_parent_id"
+    t.index ["template_campaign_id"], name: "index_campaigns_on_template_campaign_id"
     t.index ["workspace_id"], name: "index_campaigns_on_workspace_id"
   end
 
@@ -445,6 +447,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_29_154924) do
   add_foreign_key "campaign_sections", "users", column: "created_by_id"
   add_foreign_key "campaigns", "campaigns", column: "duplicate_of_id"
   add_foreign_key "campaigns", "campaigns", column: "parent_id"
+  add_foreign_key "campaigns", "campaigns", column: "template_campaign_id"
   add_foreign_key "campaigns", "users", column: "archived_by_id"
   add_foreign_key "campaigns", "users", column: "created_by_id"
   add_foreign_key "campaigns", "workspaces"
