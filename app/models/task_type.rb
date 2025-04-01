@@ -4,11 +4,12 @@ class TaskType < ApplicationRecord
   extend FriendlyId
   friendly_id :name
 
+  default_scope { order(:position) }
+  acts_as_list
   audited
 
   validates :name, presence: true
 
-  default_scope { order(:position) }
   
   pg_search_scope :contains, 
                   against: [

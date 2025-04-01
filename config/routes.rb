@@ -1,6 +1,4 @@
 Rails.application.routes.draw do
-  resources :pathways
-
   devise_for :users, controllers: {
     sessions: 'users/sessions',
     registrations: 'users/registrations',
@@ -32,6 +30,8 @@ Rails.application.routes.draw do
     resources :workspaces
     resources :campaigns
     resources :groups
+    resources :pathways
+    resources :pathway_steps, except: [:index]
   end
 
   namespace :organizers do

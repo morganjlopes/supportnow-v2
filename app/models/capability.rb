@@ -7,6 +7,9 @@ class Capability < ApplicationRecord
   extend FriendlyId
   friendly_id :name
 
+
+  default_scope { order(:position) }
+  acts_as_list scope: :parent
   audited
 
   has_many :context_capacilities, as: :context, dependent: :destroy
@@ -14,8 +17,6 @@ class Capability < ApplicationRecord
   has_many :entities,   through: :context_locations
 
   has_rich_text :description
-
-  default_scope { order(:position) }
 
   pg_search_scope :contains, 
                   against: [

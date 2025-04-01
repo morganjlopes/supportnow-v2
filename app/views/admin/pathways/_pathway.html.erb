@@ -20,8 +20,9 @@
   </p>
 
   <p>
-    <strong>Uuid:</strong>
-    <%= pathway.uuid %>
+    <strong>Steps:</strong>
+    <%= pathway.pathway_steps.count %>
   </p>
 
+  <%= render 'admin/pathway_steps/table', pathway_steps: pathway.pathway_steps %>
 </div>

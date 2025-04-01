@@ -58,6 +58,7 @@ en:
     updates: 'fa-light fa-newspaper'
     volunteer: 'fa-light fa-hand-sparkles'
     comments: 'fa-light fa-comment-heart'
+    pathways: 'fa-light fa-code-pull-request-draft'
     beneficiary: 'fa-light fa-hand-wave'
     visibility:
       public: 'fa-light fa-eyes'

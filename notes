@@ -16,6 +16,46 @@
 # DOCS
 - keyboard shortcuts
 
+
+=====
+
+
+rails g scaffold Pathway name pathable_type description:text slug uuid:uuid
+Pathway
+name
+description
+slug
+uuid:uuid
+pathable_type
+
+rails g scaffold PathwayStep pathway:references name position:integer partial:string is_required:boolean progress_percentage:integer slug uuid:uuid
+
+PathwayStep
+pathway:references
+name
+position:integer
+partial:string
+is_required:boolean
+progress_percentage:integer
+slug
+uuid:uuid
+
+PathwayRun
+pathable:references{polymorphic}
+pathway:references
+user:references
+started_at:datetime
+completed_at:datetime
+
+PathwayStepProgress
+pathway_run:references
+pathway_step:references
+started_at:datetime
+skipped_at:datetime
+completed_at:datetime
+
+
+
 rails g scaffold Group name description:text slug uuid:uuid color_hex group_type:integer
 add_reference :groups, :created_by, index: true, foreign_key: { to_table: :users }
 

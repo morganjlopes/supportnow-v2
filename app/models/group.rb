@@ -4,6 +4,8 @@ class Group < ApplicationRecord
   extend FriendlyId
   friendly_id :name
 
+  default_scope { order(:position) }
+  acts_as_list scope: :workspace
   audited
 
   belongs_to :created_by, optional: true

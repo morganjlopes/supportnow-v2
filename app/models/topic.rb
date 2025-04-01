@@ -4,6 +4,8 @@ class Topic < ApplicationRecord
   extend FriendlyId
   friendly_id :name
 
+  default_scope { order(:position) }
+  acts_as_list scope: :parent
   audited
 
   has_many :context_topics, as: :context, dependent: :destroy

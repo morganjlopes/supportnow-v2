@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_01_164900) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_01_180817) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -312,6 +312,20 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_164900) do
     t.index ["user_id"], name: "index_messages_on_user_id"
   end
 
+  create_table "pathway_steps", force: :cascade do |t|
+    t.bigint "pathway_id", null: false
+    t.string "name"
+    t.integer "position"
+    t.string "partial"
+    t.boolean "is_required", default: false
+    t.integer "progress_percentage"
+    t.string "slug"
+    t.uuid "uuid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["pathway_id"], name: "index_pathway_steps_on_pathway_id"
+  end
+
   create_table "pathways", force: :cascade do |t|
     t.string "name"
     t.string "pathable_type"
@@ -488,6 +502,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_164900) do
   add_foreign_key "locations", "locations", column: "parent_id"
   add_foreign_key "messages", "messages", column: "parent_id"
   add_foreign_key "messages", "users"
+  add_foreign_key "pathway_steps", "pathways"
   add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "reactions", "users"
   add_foreign_key "topics", "topics", column: "parent_id"

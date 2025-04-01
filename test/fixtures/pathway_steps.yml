@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  pathway: one
+  name: MyString
+  position: 1
+  partial: MyString
+  is_required: false
+  progress_percentage: 1
+  slug: MyString
+  uuid: 
+
+two:
+  pathway: two
+  name: MyString
+  position: 1
+  partial: MyString
+  is_required: false
+  progress_percentage: 1
+  slug: MyString
+  uuid: 

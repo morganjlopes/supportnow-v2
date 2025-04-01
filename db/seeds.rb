@@ -8,7 +8,17 @@ User.create!([
 puts "Creating Pathways"
 
 Pathway.create!([
-  { name: 'Default Campaign', description: 'This is the default pathway for campaign setup.' },
+  {
+    name: 'Default Campaign', 
+    description: 'This is the default pathway for campaign setup.',
+    pathable_type: 'Campaign',
+    pathway_steps_attributes: [
+      { name: 'Add Name',        position: 1, partial: 'general/name',        progress_percentage: '10', is_required: true },
+      { name: 'Add Description', position: 2, partial: 'general/description', progress_percentage: '20', is_required: false },
+      { name: 'Add Photo',       position: 3, partial: 'general/photo',       progress_percentage: '80', is_required: false },
+      { name: 'Add Location',    position: 4, partial: 'general/locations',   progress_percentage: '90', is_required: false },
+    ]
+  },
 ])
 
 puts "Creating Topics"

@@ -1,0 +1,28 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Pathable</th>
+      <th class='text-center'>Steps</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% pathways.each do |pathway| %>
+      <tr>
+        <td>
+          <%= link_to pathway.name, [:admin, pathway], class: 'text-dark text-decoration-none' %>
+        </td>
+        <td>
+          <%= pathway.pathable_type %>
+        </td>
+        <td class='text-center'>
+          <%= pathway.pathway_steps.count %>
+        </td>
+        <td class='text-end'>
+          <%= render 'admin/pathways/actions', pathway: pathway %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

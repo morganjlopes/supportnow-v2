@@ -4,6 +4,9 @@ class CampaignSection < ApplicationRecord
   extend FriendlyId
   friendly_id :name
 
+  default_scope { order(:position) }
+  acts_as_list scope: :campaign
+
   belongs_to :campaign
   belongs_to :created_by, optional: true
 

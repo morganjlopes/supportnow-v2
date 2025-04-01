@@ -1,0 +1,32 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th class='text-center' style='width: 50px;'></th>
+      <th>Name</th>
+      <th>Partial</th>
+      <th>Progress %</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% pathway_steps.each do |pathway_step| %>
+      <tr>
+        <td class='text-center'>
+          <%= pathway_step.position %>
+        </td>
+        <td>
+          <%= link_to pathway_step.name, '', class: 'text-dark text-decoration-none' %>
+        </td>
+        <td>
+          <%= pathway_step.partial %>
+        </td>
+        <td>
+          <%= format_percentage(pathway_step.progress_percentage) %>
+        </td>
+        <td class='text-end'>
+          <%= render 'admin/pathway_steps/actions', pathway_step: pathway_step %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
