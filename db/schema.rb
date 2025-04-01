@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_01_013138) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_01_164900) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -310,6 +310,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_013138) do
     t.index ["messageable_type", "messageable_id"], name: "index_messages_on_messageable"
     t.index ["parent_id"], name: "index_messages_on_parent_id"
     t.index ["user_id"], name: "index_messages_on_user_id"
+  end
+
+  create_table "pathways", force: :cascade do |t|
+    t.string "name"
+    t.string "pathable_type"
+    t.text "description"
+    t.string "slug"
+    t.uuid "uuid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "posts", force: :cascade do |t|

@@ -5,6 +5,12 @@ User.create!([
   { email: "scott@supportnow.org", password: "123123123", first_name: "Scott", last_name: "Arogeti", is_admin: true },
 ])
 
+puts "Creating Pathways"
+
+Pathway.create!([
+  { name: 'Default Campaign', description: 'This is the default pathway for campaign setup.' },
+])
+
 puts "Creating Topics"
 topic_education      = Topic.create(name: 'Education')
 topic_animal         = Topic.create(name: 'Animal')
@@ -292,3 +298,5 @@ puts "Task Types Count: #{TaskType.count}"
 puts "Workspace Count: #{Workspace.count}"
 puts "Campaigns Count: #{Campaign.count}"
 puts "Groups Count: #{Group.count}"
+puts "Pathways Count: #{Pathway.count}"
+puts "====================="

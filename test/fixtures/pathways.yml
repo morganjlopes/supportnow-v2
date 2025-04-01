@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  pathable_type: MyString
+  description: MyText
+  slug: MyString
+  uuid: 
+
+two:
+  name: MyString
+  pathable_type: MyString
+  description: MyText
+  slug: MyString
+  uuid: 
