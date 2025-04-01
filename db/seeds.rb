@@ -249,6 +249,12 @@ Capability.create!([
   { name: "Marketplace", visibility: 0, applies_to: ['workspace'], is_enabled: true, position: 8 },
 ])
 
+Group.create([
+  { name: 'Family', position: 1, workspace: nil, group_type: :default },
+  { name: 'Friends', position: 2, workspace: nil, group_type: :default },
+  { name: 'Coworkers', position: 3, workspace: nil, group_type: :default },
+])
+
 puts "Create Campaigns"
 Campaign.create!([
   { name: 'Primary Template', visibility: 'public', created_by: User.first, skip_workspace: true },
@@ -262,6 +268,10 @@ Campaign.create!([
       { name: 'First Campaign', visibility: 'private', created_by: User.first },
       { name: 'Second Campaign', visibility: 'public', created_by: User.first },
     ]
+  },
+  {
+    name: 'Rowan Scans',
+    created_by: User.second,
   }
 ])
 
@@ -274,4 +284,6 @@ puts "Locations Count: #{Location.count}"
 puts "Entities Count: #{Entity.count}"
 puts "Posts Count: #{Post.count}"
 puts "Task Types Count: #{TaskType.count}"
+puts "Workspace Count: #{Workspace.count}"
 puts "Campaigns Count: #{Campaign.count}"
+puts "Groups Count: #{Group.count}"

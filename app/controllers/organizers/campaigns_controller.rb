@@ -1,5 +1,4 @@
 class Organizers::CampaignsController < Organizers::BaseController
-  add_breadcrumb "Campaigns", :organizers_workspace_campaigns_path
   before_action :authenticate_user!
   before_action :set_campaign, only: %i[ show edit update destroy ]
 

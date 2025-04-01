@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  workspace: one
+  name: MyString
+  description: MyText
+  slug: MyString
+  uuid: 
+  color_hex: MyString
+  group_type: 1
+
+two:
+  workspace: two
+  name: MyString
+  description: MyText
+  slug: MyString
+  uuid: 
+  color_hex: MyString
+  group_type: 1

@@ -30,11 +30,13 @@ Rails.application.routes.draw do
     resources :messages
     resources :workspaces
     resources :campaigns
+    resources :groups
   end
 
   namespace :organizers do
     resources :workspaces do
       resources :campaigns
+      resources :groups
     end
   end
 

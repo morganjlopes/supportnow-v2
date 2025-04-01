@@ -39,6 +39,7 @@ en:
     social_profiles: 'fa-light fa-hashtag'
     reactions: 'fa-light fa-icons'
     messages: 'fa-light fa-messages'
+    groups: 'fa-light fa-users'
     notifications: 'fa-light fa-bell'
     task_types: 'fa-light fa-square-sliders'
     locations: 'fa-light fa-map-location'

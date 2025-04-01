@@ -17,8 +17,33 @@ class Workspace < ApplicationRecord
   has_many :capabilities, through: :context_capabilities
   has_many :topics,       through: :context_topics
   has_many :campaigns
+  has_many :groups
 
   has_rich_text :description
 
   validates :name, presence: true, uniqueness: true
+
+  before_save :_ensure_template_groups
+
+  def users
+    UserParticipation.where(participatable: campaigns).map(&:user)
+  end
+
+  def self.filter_options
+    {
+      "All" => nil,
+      "Recent" => "recent",
+    }
+  end
+
+  private
+
+  def _ensure_template_groups
+    if Group.templates.count > 0 && groups.count == 0
+      Group.templates.each do |template|
+        groups.new(name: template.name, description: template.description)
+      end
+    end
+  end
+
 end

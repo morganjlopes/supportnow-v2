@@ -1,8 +1,10 @@
 class Admin::WorkspacesController < Admin::BaseController
+  add_breadcrumb "Workspaces", :admin_workspaces_path
   before_action :set_workspace, only: %i[ show edit update destroy ]
 
   def index
-    @workspaces = Workspace.all
+    @workspaces        = _process_searchable_params(Workspace.all)
+    @pagy, @workspaces = pagy(@workspaces)
   end
 
   def show
@@ -10,9 +12,11 @@ class Admin::WorkspacesController < Admin::BaseController
 
   def new
     @workspace = Workspace.new
+    add_breadcrumb "New", new_admin_workspace_path(@workspace)
   end
 
   def edit
+    add_breadcrumb "Edit", edit_admin_workspace
   end
 
   def create
@@ -48,6 +52,7 @@ class Admin::WorkspacesController < Admin::BaseController
   private
     def set_workspace
       @workspace = Workspace.find(params.expect(:id))
+      add_breadcrumb @workspace.name, admin_workspace_path(@workspace)
     end
 
     def workspace_params

@@ -1,12 +1,13 @@
 <% button_classes = defined?(btn_classes) ? btn_classes : "btn btn-outline-secondary" %>
 
 <form title='Search: ⌘K' class="input-group" id="search_form" action='<%= url %>'>
+  <input id='searchInput' name='q' value='<%= params[:q] %>' class="form-control submit-admin-search" type="search" placeholder="⌘K" aria-label="Search">
   <%= hidden_field_tag :scope, params[:scope] if params[:scope].present? %>
   <%= hidden_field_tag :parent, params[:parent] if params[:parent].present? %>
   
-  <input id='searchInput' name='q' value='<%= params[:q] %>' class="form-control submit-admin-search" type="search" placeholder="⌘K" aria-label="Search">
   <button class="<%= button_classes %>" type="submit">
     <%= icon('search', 'me-1') %>
     Search
   </button>
+  
 </form>

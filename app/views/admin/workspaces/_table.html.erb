@@ -3,6 +3,7 @@
     <tr>
       <th>Name</th>
       <th class='text-center'>Campaigns</th>
+      <th class='text-center'>Groups</th>
       <th></th>
     </tr>
   </thead>
@@ -14,6 +15,9 @@
         </td>
         <td class='text-center'>
           <%= link_to workspace.campaigns.count, admin_campaigns_path(ids: workspace.campaigns.ids), class: 'btn' %>
+        </td>
+        <td class='text-center'>
+          <%= link_to workspace.groups.count, admin_groups_path(ids: workspace.groups.ids), class: 'btn' %>
         </td>
         <td class='text-end'>
           <%= render 'admin/workspaces/actions', workspace: workspace %>

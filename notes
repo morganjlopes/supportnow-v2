@@ -16,6 +16,36 @@
 # DOCS
 - keyboard shortcuts
 
+rails g scaffold Group name description:text slug uuid:uuid color_hex group_type:integer
+add_reference :groups, :created_by, index: true, foreign_key: { to_table: :users }
+
+Group
+workspace:references
+name
+description:text
+slug
+uuid:uuid
+color_hex
+group_type:integer
+
+created_by:references
+
+custom
+- family
+- friends
+- coworkers
+
+behavior / dynamic
+- by campaign
+- with donations
+- with comments
+- with volunteered
+- with shared
+
+
+
+===
+
 # extend FriendlyId
 # friendly_id :name, use: :slugged
 

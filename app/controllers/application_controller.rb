@@ -9,7 +9,7 @@ class ApplicationController < ActionController::Base
   end
 
   def _process_searchable_params(collection)
-    return unless collection.respond_to?(:filter_options)
+    return collection unless collection.respond_to?(:filter_options)
 
     @parent    = collection.find(params[:parent])              if params[:parent].present?
     collection = collection.where(parent: @parent)             if @parent.present?

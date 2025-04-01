@@ -22,6 +22,11 @@
             <%= link_with "#{icon(action[:icon], 'me-1')} #{action[:name]}", action[:path], 'dropdown-item' %>
           </li>
         <% end %>
+        <li>
+          <%= link_to organizers_workspace_path(workspace), class: 'dropdown-item', target: :_blank do %>
+            <%= icon('visibility.public', 'me-1') %> Organizer View
+          <% end %>
+        </li>
         <li><hr class="dropdown-divider"></li>
         <li>
           <%= link_to admin_workspace_path(workspace), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item text-danger' do %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_03_31_225739) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_01_013138) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -268,6 +268,22 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_31_225739) do
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
   end
 
+  create_table "groups", force: :cascade do |t|
+    t.bigint "workspace_id"
+    t.string "name"
+    t.text "description"
+    t.string "slug"
+    t.uuid "uuid"
+    t.string "color_hex"
+    t.integer "position"
+    t.integer "group_type", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "created_by_id"
+    t.index ["created_by_id"], name: "index_groups_on_created_by_id"
+    t.index ["workspace_id"], name: "index_groups_on_workspace_id"
+  end
+
   create_table "locations", force: :cascade do |t|
     t.string "name"
     t.string "abbreviation"
@@ -457,6 +473,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_03_31_225739) do
   add_foreign_key "context_locations", "locations"
   add_foreign_key "context_topics", "topics"
   add_foreign_key "entities", "entities", column: "parent_id"
+  add_foreign_key "groups", "users", column: "created_by_id"
+  add_foreign_key "groups", "workspaces"
   add_foreign_key "locations", "locations", column: "parent_id"
   add_foreign_key "messages", "messages", column: "parent_id"
   add_foreign_key "messages", "users"

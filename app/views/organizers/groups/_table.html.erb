@@ -1,0 +1,43 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Type</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% groups.each do |group| %>
+      <tr>
+        <td>
+          <%= link_to group.name, [:organizers, @workspace, group], class: 'text-dark text-decoration-none' %>
+        </td>
+        <td>
+          <%= group.group_type&.titleize %>
+        </td>
+        <td class='text-end'>
+          <%= link_to 'Edit', edit_organizers_workspace_group_path(group.workspace, group), class: 'btn btn-light' %>
+          <%= link_to 'Show', organizers_workspace_group_path(group.workspace, group), class: 'btn btn-light' %>
+        </td>
+      </tr>
+    <% end %>
+    <% {
+      "Organizers" => 'organizers',
+      "Donors" => 'donors',
+      "Volunteers" => 'volunteers',
+    }.each do |name, scope| %>
+      <tr>
+        <td>
+          <%= link_to name, scope, class: 'text-dark text-decoration-none' %>
+        </td>
+        <td>
+          Dynamic
+        </td>
+        <td class='text-end'>
+          <%= link_to 'Edit', edit_organizers_workspace_group_path(@workspace, scope), class: 'btn btn-light' %>
+          <%= link_to 'Show', organizers_workspace_group_path(@workspace, scope), class: 'btn btn-light' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

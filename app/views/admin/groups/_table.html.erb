@@ -1,0 +1,20 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Workspace</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% groups.each do |group| %>
+      <tr>
+        <td>
+          <%= link_to group.name, [:admin, group], class: 'text-dark text-decoration-none' %>
+        </td>
+        <td>
+          <%= link_to group.workspace&.name, admin_workspace_path(group.workspace), class: 'btn' if group.workspace.present? %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

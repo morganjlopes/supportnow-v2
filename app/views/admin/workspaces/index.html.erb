@@ -1,3 +1,4 @@
 <% content_for :title, "Workspaces" %>
 
+<%= render 'admin/shared/index_menu', item_name: 'Workspace', filter_options: Workspace.filter_options %>
 <%= render 'admin/workspaces/table', workspaces: @workspaces %>
