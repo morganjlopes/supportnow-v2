@@ -3,6 +3,7 @@
     <tr>
       <th>Name</th>
       <th>Type</th>
+      <th class='text-center'>Members</th>
       <th></th>
     </tr>
   </thead>
@@ -14,6 +15,9 @@
         </td>
         <td>
           <%= group.group_type&.titleize %>
+        </td>
+        <td class='text-center'>
+          <%= group.users.count %>
         </td>
         <td class='text-end'>
           <%= link_to 'Edit', edit_organizers_workspace_group_path(group.workspace, group), class: 'btn btn-light' %>
@@ -32,6 +36,9 @@
         </td>
         <td>
           Dynamic
+        </td>
+        <td class='text-center'>
+          TBD
         </td>
         <td class='text-end'>
           <%= link_to 'Edit', edit_organizers_workspace_group_path(@workspace, scope), class: 'btn btn-light' %>

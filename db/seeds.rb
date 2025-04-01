@@ -275,6 +275,11 @@ Campaign.create!([
   }
 ])
 
+Campaign.create([
+  { name: 'SupportNow Organizers', visibility: 'public', created_by: User.second },
+  { name: 'SupportNow Beneficiaries', visibility: 'public', created_by: User.second },
+])
+
 puts "====================="
 puts "Users Count: #{User.count}"
 puts "Chats Count: #{Chat.count}"

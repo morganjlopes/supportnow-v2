@@ -1,4 +1,5 @@
 class Organizers::WorkspacesController < Organizers::BaseController
+  skip_before_action :_set_workspace
   before_action :set_workspace, only: %i[ show edit update destroy ]
 
   def index
