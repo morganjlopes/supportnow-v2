@@ -36,6 +36,10 @@ class User < ApplicationRecord
     is_admin == true
   end
 
+  def is_member?(participatable)
+    user_participations.where(participatable: participatable).exists?
+  end
+
   def emojis_by_reactable(reactable)
     reactions.where(reactable: reactable).pluck(:emoji)
   end

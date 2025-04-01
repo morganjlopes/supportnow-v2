@@ -22,6 +22,8 @@ class Campaign < ApplicationRecord
   has_many :locations,    through: :context_locations
   has_many :capabilities, through: :context_capabilities
   has_many :topics,       through: :context_topics
+  has_many :user_participations, as: :participatable, dependent: :destroy
+  has_many :users,              through: :user_participations
 
   accepts_nested_attributes_for :subordinates, allow_destroy: true
 

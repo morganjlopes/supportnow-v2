@@ -5,6 +5,7 @@
       <th>Workspace</th>
       <th>Parent</th>
       <th>Visibility</th>
+      <th>Users</th>
       <th></th>
     </tr>
   </thead>
@@ -22,6 +23,9 @@
         </td>
         <td>
           <%= campaign.visibility.humanize %>
+        </td>
+        <td>
+          <%= campaign.users.count %>
         </td>
         <td class='text-end'>
           <%= render 'admin/campaigns/actions', campaign: campaign %>

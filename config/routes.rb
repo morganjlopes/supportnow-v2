@@ -43,6 +43,7 @@ Rails.application.routes.draw do
     resources :posts, only: [:index, :show]
     resources :entities, only: [:index, :show]
     resources :campaigns, only: [:index, :show, :new, :create]
+    resources :user_participations, path: 'subscribe', only: [:new, :destroy]
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

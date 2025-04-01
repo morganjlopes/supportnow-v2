@@ -22,6 +22,9 @@ class UserParticipation < ApplicationRecord
   scope :allowed,        -> { where(status: :accepted) }
   scope :pending,        -> { where(status: [:requested, :invited]) }
   scope :prohibited,     -> { where(status: [:blocked, :removed, :rejected]) }
+  scope :members,        -> { where(role: :member) }
+  scope :managers,       -> { where(role: :manager) }
+  scope :owners,         -> { where(role: :owner) }
 
   def reject!(rejected_by)
     Audited.audit_class.as_user(rejected_by) { update(status: :rejected) }

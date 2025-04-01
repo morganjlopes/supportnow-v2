@@ -47,9 +47,16 @@
             <% end %>
           </div>
           <div class='col-6  ps-0'>
-            <%= link_to "#", class: 'btn btn-lg btn-primary-light rounded-0' do %>
-              <%= icon('follow', 'me-1') %>
-              Follow
+            <% if current_user.present? && current_user.is_member?(campaign) %>
+              <%= link_to user_participation_path(participatable_type: campaign.class, participatable_id: campaign), class: 'btn btn-lg btn-light text-dark rounded-0', data: { method: :delete, confirm: "Are you sure you want to unfollow?" } do %>
+                <%= icon('following', 'me-1') %>
+                Following
+              <% end %>
+            <% else %>
+              <%= link_to new_user_participation_path(participatable_type: campaign.class, participatable_id: campaign), class: 'btn btn-lg btn-primary-light rounded-0' do %>
+                <%= icon('follow', 'me-1') %>
+                Follow
+              <% end %>
             <% end %>
           </div>
         </div>
