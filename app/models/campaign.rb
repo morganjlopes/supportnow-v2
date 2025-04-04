@@ -16,15 +16,16 @@ class Campaign < ApplicationRecord
 
   has_many :sections, -> { order(:position) }, class_name: 'CampaignSection', dependent: :destroy
   has_many :templated_campaigns,  class_name: 'Campaign', foreign_key: :template_campaign_id
-  has_many :context_locations,    as: :context, dependent: :destroy
-  has_many :context_capabilities, as: :context, dependent: :destroy
-  has_many :context_topics,       as: :context, dependent: :destroy
-  has_many :locations,    through: :context_locations
-  has_many :capabilities, through: :context_capabilities
-  has_many :topics,       through: :context_topics
-  has_many :user_participations, as: :participatable, dependent: :destroy
-  has_many :users,              through: :user_participations
-  has_many :pathway_runs,       as: :pathable, dependent: :destroy
+  has_many :context_locations,    as: :context,        dependent: :destroy
+  has_many :context_capabilities, as: :context,        dependent: :destroy
+  has_many :context_topics,       as: :context,        dependent: :destroy
+  has_many :user_participations,  as: :participatable, dependent: :destroy
+  has_many :pathway_runs,         as: :pathable,       dependent: :destroy
+  has_many :reactions,            as: :reactable,      dependent: :destroy
+  has_many :locations,            through: :context_locations
+  has_many :capabilities,         through: :context_capabilities
+  has_many :topics,               through: :context_topics
+  has_many :users,                through: :user_participations
 
   accepts_nested_attributes_for :subordinates, allow_destroy: true
 
