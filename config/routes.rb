@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+
   devise_for :users, controllers: {
     sessions: 'users/sessions',
     registrations: 'users/registrations',
@@ -32,6 +33,7 @@ Rails.application.routes.draw do
     resources :groups
     resources :pathways
     resources :pathway_steps, except: [:index]
+    resources :pathway_runs
   end
 
   namespace :organizers do
@@ -47,6 +49,7 @@ Rails.application.routes.draw do
     resources :entities, only: [:index, :show]
     resources :campaigns, only: [:index, :show, :new, :create]
     resources :user_participations, path: 'subscribe', only: [:new, :destroy]
+    resources :pathway_runs, path: 'runs'
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

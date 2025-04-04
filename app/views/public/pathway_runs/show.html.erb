@@ -1,0 +1,22 @@
+
+<%= simple_form_for(@pathway_run) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+  <%= f.input :active_pathway_step_progress_id, as: :hidden %>
+  <%= f.input :pathable_type, as: :hidden %>
+
+  <div class="form-inputs">
+    <%= f.fields_for :pathable do |p| %>
+      <%= render "public/pathway_runs/partials/#{@pathway_run.current_pathway_step_progress.pathway_step.partial}", f: p %>
+    <% end %>
+  </div>
+<% end %>
+
+<% @pathway_run.pathway_step_progresses.each do |progress| %>
+  <%= progress.position %> (<%= progress.completed_at %>)
+  <%= progress.pathway_step.partial %>
+  <%= progress.id %>
+  <br>
+<% end %>
+
+<%= @pathway_run.pathable.inspect %>

@@ -4,6 +4,7 @@ class Workspace < ApplicationRecord
   friendly_id :name
 
   audited
+  visitable :ahoy_visit
 
   belongs_to :created_by, class_name: 'User', optional: true
   belongs_to :beneficiary, class_name: 'User', optional: true

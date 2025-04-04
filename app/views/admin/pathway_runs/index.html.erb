@@ -1,0 +1,5 @@
+<% content_for :title, "Pathway runs" %>
+<%= link_to "New pathway run", new_admin_pathway_run_path, class: 'btn btn-primary' %>
+
+<%= render 'admin/pathway_runs/table', pathway_runs: @pathway_runs %>
+

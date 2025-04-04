@@ -1,0 +1,12 @@
+<% content_for :title, "Editing pathway run" %>
+
+<h1>Editing pathway run</h1>
+
+<%= render "form", pathway_run: @pathway_run %>
+
+<br>
+
+<div>
+  <%= link_to "Show this pathway run", @pathway_run %> |
+  <%= link_to "Back to pathway runs", pathway_runs_path %>
+</div>

@@ -1,0 +1,16 @@
+
+<%= simple_form_for(@pathway_run) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class='d-none'>
+    <%= f.input :pathable_type, as: :hidden %>
+    <%= f.input :pathway_id, as: :hidden %>
+  </div>
+
+  <div class="form-inputs">
+    <%= f.fields_for :pathable do |p| %>
+      <%= render "public/pathway_runs/partials/#{@active_pathway_step_progress.pathway_step.partial}", f: p %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,25 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Pathable</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% pathway_runs.each do |run| %>
+      <tr>
+        <td>
+          <%= link_to run.pathable.name, [:admin, run], class: 'text-dark text-decoration-none' %>
+        </td>
+        <td>
+          <%= run.pathable_type.titleize %>
+        </td>
+        <td class='text-end'>
+          <%= link_to 'Edit', edit_admin_pathway_run_path(run), class: 'btn btn-light' %>
+          <%= link_to 'Show', admin_pathway_run_path(run), class: 'btn btn-light' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

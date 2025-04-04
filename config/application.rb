@@ -14,9 +14,9 @@ module SupportnowV2
 
     config.generators do |generator|
       generator.stylesheets     false
+      generator.javascripts     false
       generator.helper          false
       generator.jbuilder        false
-      generator.javascripts     false
     end
 
     config.action_mailer.default_url_options = { host: ENV['HOST_URL'] }

@@ -1,0 +1,63 @@
+<div id="<%= dom_id pathway_run %>">
+  <p>
+    <strong>Pathable Type:</strong>
+    <%= pathway_run.pathable_type %>
+  </p>
+
+  <p>
+    <strong><%= pathway_run.pathable_type %> Name:</strong>
+    <%= pathway_run.pathable&.name %>
+  </p>
+
+  <p>
+    <strong>Pathway:</strong>
+    <%= pathway_run.pathway&.name %>
+  </p>
+
+  <p>
+    <strong>User:</strong>
+    <%= pathway_run.user_id %>
+  </p>
+
+  <p>
+    <strong>Started at:</strong>
+    <%= pathway_run.started_at %>
+  </p>
+
+  <p>
+    <strong>Completed at:</strong>
+    <%= pathway_run.completed_at %>
+  </p>
+
+  <p>
+    <strong>Ahoy visit:</strong>
+    <%= pathway_run.ahoy_visit_id %>
+  </p>
+
+  <p>
+    <strong>Duration:</strong>
+    <%= pluralize(pathway_run.duration_in_seconds, 'second') %>
+  </p>
+
+  <% pathway_run.pathway_step_progresses.each do |progress| %>
+    <div class="pathway-step-progress">
+      <p>
+        <strong>Pathway Step:</strong>
+        <%= progress.pathway_step.name %>
+      </p>
+
+      <p>
+        <strong>Started at:</strong>
+        <%= progress.started_at %>
+      </p>
+
+      <p>
+        <strong>Completed at:</strong>
+        <%= progress.completed_at %>
+      </p>
+
+    </div>
+    <hr>
+  <% end %>
+
+</div>

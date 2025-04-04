@@ -9,14 +9,18 @@ class PathwayStep < ApplicationRecord
 
   belongs_to :pathway, optional: true
 
+  has_many :pathway_step_progresses, dependent: :destroy
+
   validates :name, presence: true
 
   def self.partial_options
     [
       "general/name",
       "general/description",
-      "general/photo",
+      "general/featured_image",
       "general/locations",
+      "workspace/locations",
+      "workspace/topics",
     ]
   end
 end

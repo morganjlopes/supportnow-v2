@@ -1,0 +1,18 @@
+<div class='w-md mx-auto mt-5'>
+  <div class='card mb-4'>
+    <div class='card-header'>
+      <h1>Add a Featured Image</h1>
+    </div>
+    <div class='card-body'>
+      <%= f.input :featured_image, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='card-footer'>
+      <%= submit_tag 'Save', class: 'btn btn-primary btn-lg btn-min' %>
+    </div>
+  </div>
+
+  <% unless @pathway_run.current_pathway_step_progress.pathway_step.is_required %>
+    <%= link_to 'Skip', '', class: 'btn btn-outline-primary btn-lg' %>
+  <% end %>
+</div>

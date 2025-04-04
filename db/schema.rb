@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_01_180817) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_01_203310) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -312,6 +312,39 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_180817) do
     t.index ["user_id"], name: "index_messages_on_user_id"
   end
 
+  create_table "pathway_runs", force: :cascade do |t|
+    t.string "pathable_type", null: false
+    t.bigint "pathable_id", null: false
+    t.bigint "pathway_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "ahoy_visit_id"
+    t.datetime "started_at"
+    t.datetime "completed_at"
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }
+    t.string "slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ahoy_visit_id"], name: "index_pathway_runs_on_ahoy_visit_id"
+    t.index ["pathable_type", "pathable_id"], name: "index_pathway_runs_on_pathable"
+    t.index ["pathway_id"], name: "index_pathway_runs_on_pathway_id"
+    t.index ["user_id"], name: "index_pathway_runs_on_user_id"
+  end
+
+  create_table "pathway_step_progresses", force: :cascade do |t|
+    t.bigint "pathway_run_id", null: false
+    t.bigint "pathway_step_id", null: false
+    t.bigint "ahoy_visit_id"
+    t.integer "position"
+    t.datetime "started_at"
+    t.datetime "skipped_at"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["ahoy_visit_id"], name: "index_pathway_step_progresses_on_ahoy_visit_id"
+    t.index ["pathway_run_id"], name: "index_pathway_step_progresses_on_pathway_run_id"
+    t.index ["pathway_step_id"], name: "index_pathway_step_progresses_on_pathway_step_id"
+  end
+
   create_table "pathway_steps", force: :cascade do |t|
     t.bigint "pathway_id", null: false
     t.string "name"
@@ -502,6 +535,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_180817) do
   add_foreign_key "locations", "locations", column: "parent_id"
   add_foreign_key "messages", "messages", column: "parent_id"
   add_foreign_key "messages", "users"
+  add_foreign_key "pathway_runs", "ahoy_visits"
+  add_foreign_key "pathway_runs", "pathways"
+  add_foreign_key "pathway_runs", "users"
+  add_foreign_key "pathway_step_progresses", "ahoy_visits"
+  add_foreign_key "pathway_step_progresses", "pathway_runs"
+  add_foreign_key "pathway_step_progresses", "pathway_steps"
   add_foreign_key "pathway_steps", "pathways"
   add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "reactions", "users"

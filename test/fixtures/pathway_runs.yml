@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  pathable: one
+  pathable_type: Pathable
+  pathway: one
+  user: one
+  started_at: 2025-04-01 10:13:01
+  completed_at: 2025-04-01 10:13:01
+  ahoy_visit: one
+
+two:
+  pathable: two
+  pathable_type: Pathable
+  pathway: two
+  user: two
+  started_at: 2025-04-01 10:13:01
+  completed_at: 2025-04-01 10:13:01
+  ahoy_visit: two

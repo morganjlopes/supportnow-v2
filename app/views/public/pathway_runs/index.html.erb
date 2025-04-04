@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Pathway runs" %>
+
+<h1>Pathway runs</h1>
+
+<div id="pathway_runs">
+  <% @pathway_runs.each do |pathway_run| %>
+    <%= render pathway_run %>
+    <p>
+      <%= link_to "Show this pathway run", pathway_run %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New pathway run", new_pathway_run_path %>

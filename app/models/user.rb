@@ -13,6 +13,7 @@ class User < ApplicationRecord
   has_many :reactions,           dependent: :destroy
   has_many :messages,            dependent: :destroy
   has_many :user_participations, dependent: :destroy
+  has_many :pathway_runs,        dependent: :destroy
   has_many :created_chats,      class_name: "Chat", foreign_key: :created_by_id, dependent: :nullify
   has_many :created_workspaces, class_name: "Workspace", foreign_key: :created_by_id, dependent: :nullify
   has_many :created_campaigns,  class_name: "Campaign", foreign_key: :created_by_id, dependent: :nullify

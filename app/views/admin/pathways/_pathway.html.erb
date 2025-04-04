@@ -24,5 +24,11 @@
     <%= pathway.pathway_steps.count %>
   </p>
 
+  <p>
+    <strong>Runs:</strong>
+    <%= link_to pathway.pathway_runs.count, admin_pathway_runs_path(ids: pathway.pathway_runs.ids), class: 'btn' %>
+  </p>
+
+
   <%= render 'admin/pathway_steps/table', pathway_steps: pathway.pathway_steps %>
 </div>

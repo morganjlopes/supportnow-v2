@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  pathway_run: one
+  pathway_step: one
+  position: 1
+  started_at: 2025-04-01 10:33:10
+  skipped_at: 2025-04-01 10:33:10
+  completed_at: 2025-04-01 10:33:10
+
+two:
+  pathway_run: two
+  pathway_step: two
+  position: 1
+  started_at: 2025-04-01 10:33:10
+  skipped_at: 2025-04-01 10:33:10
+  completed_at: 2025-04-01 10:33:10

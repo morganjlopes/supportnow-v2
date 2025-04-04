@@ -24,10 +24,12 @@ class Campaign < ApplicationRecord
   has_many :topics,       through: :context_topics
   has_many :user_participations, as: :participatable, dependent: :destroy
   has_many :users,              through: :user_participations
+  has_many :pathway_runs,       as: :pathable, dependent: :destroy
 
   accepts_nested_attributes_for :subordinates, allow_destroy: true
 
-  has_rich_text :description
+  has_rich_text    :description
+  has_one_attached :featured_image
 
   scope :templates, -> { where(workspace: nil) }
   scope :templated, -> { where.not(template_campaign_id: nil) }

@@ -4,6 +4,7 @@
       <th>Name</th>
       <th>Pathable</th>
       <th class='text-center'>Steps</th>
+      <th>URL</th>
       <th></th>
     </tr>
   </thead>
@@ -18,6 +19,9 @@
         </td>
         <td class='text-center'>
           <%= pathway.pathway_steps.count %>
+        </td>
+        <td class=''>
+          <%= new_pathway_run_url(pathway_id: pathway) %>
         </td>
         <td class='text-end'>
           <%= render 'admin/pathways/actions', pathway: pathway %>
