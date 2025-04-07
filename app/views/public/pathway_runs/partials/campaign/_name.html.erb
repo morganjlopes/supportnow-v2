@@ -1,0 +1,43 @@
+<div class='w-md mx-auto mt-5'>
+  <h1 class='mb-0 py-4 text-center'>Add a Name</h1>
+
+  <div class='card'>
+    <%= render 'public/pathway_runs/partials/progress_bar', completion_percentage: @active_pathway_step_progress.pathway_step.progress_percentage %>
+    
+    <div class='card-header bg-light'>
+      <div class="d-flex align-items-center mx-auto w-sm my-2">
+        <div class="flex-shrink-0">
+          <i class="fa-light fa-id-card-clip fa-2x"></i>
+        </div>
+        <div class="flex-grow-1 ms-3">
+          <p class='lead mb-0'>Use a name your commmunity will recognize and remember.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class='card-body'>
+      <div class='field field-float'>
+        <%= f.input :name, input_html: { class: 'form-control', autofocus: 'true' }, hint: 'Keep it simple. You can always change later.', label: 'In Support of' %>
+
+        <div class='suggestions-wrapper'>
+          <div class="dropdown">
+            <a class="btn-sm btn btn-light dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class='fa fa-magic me-1'></i>
+              Suggestions
+            </a>
+
+            <ul class="dropdown-menu" style='max-height: 300px; overflow-y: auto;'>
+              <% f.object.static_suggestions('name').each do |suggestion| %>
+                <%= link_to suggestion, '#', class: 'dropdown-item data-insert', data: { target: '#pathway_run_pathable_attributes_name', content: suggestion } %>
+              <% end %>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class='card-footer text-end'>
+      <%= submit_tag 'Save', class: 'btn btn-primary btn-lg w-100 btn-min' %>
+    </div>
+  </div>
+</div>

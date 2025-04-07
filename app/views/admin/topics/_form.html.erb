@@ -4,16 +4,15 @@
   <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
 
   <div class="form-inputs">
-    <div class='field'>
+    <div class='field field-float'>
       <%= f.input :name, input_html: { class: 'form-control' } %>
     </div>
 
     <div class='field trix-inset-editor'>
-      <%= f.label :description %>
       <%= f.rich_text_area :description, input_html: { class: 'form-control' } %>
     </div>
 
-    <div class='field'>
+    <div class='field field-float'>
       <%= f.input :position, input_html: { class: 'form-control' }, hint: 'Using a position will override the default, alphabetical order.' %>
     </div>
 
@@ -22,7 +21,7 @@
     </div>
 
     <% unless @topic.new_record? %>
-      <div class='field'>
+      <div class='field field-float'>
         <%= f.input :slug, input_html: { class: 'form-control' } %>
       </div>
     <% end %>

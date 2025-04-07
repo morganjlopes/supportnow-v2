@@ -60,6 +60,23 @@ document.addEventListener('turbo:load', () => {
     });
   }
 
+  // when a link with class 'data-insert' is clicked, insert data-content from the link into data-target
+  document.querySelectorAll('.data-insert').forEach(link => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault()
+      const target = document.querySelector(link.getAttribute('data-target'));
+      const content = link.getAttribute('data-content');
+      
+      if (target && content) {
+        if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
+          target.value = content;
+        } else {
+          target.innerHTML += content;
+        }
+      }
+    })
+  })
+
   document.querySelectorAll('.targetValueChange').forEach(link => {
     link.addEventListener('click', (event) => {
       event.preventDefault()

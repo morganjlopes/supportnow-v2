@@ -1,0 +1,30 @@
+<% html_id = "suggestionsModal-#{SecureRandom.hex(4)}" %>
+
+<div class='suggestions-wrapper'>
+  <button type="button" class="<%= defined?(btn_classes) ? btn_classes : 'btn btn-sm btn-outline-dark' %> dropdown-toggle" data-bs-toggle="modal" data-bs-target="#<%= html_id %>">
+    <i class='fa fa-magic me-1'></i> Suggestions
+  </button>
+</div>
+
+<% content_for :modals do %>
+  <div class="modal fade" id="<%= html_id %>" tabindex="-1" aria-labelledby="<%= html_id %>Label" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="<%= html_id %>Label">Suggestions</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <% if suggestions_json.present? %>
+            <% suggestions_json.each do |item| %>
+              <%= item %><br><br>
+            <% end %>
+          <% end %>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

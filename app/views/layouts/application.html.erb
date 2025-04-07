@@ -6,7 +6,7 @@
 
   <body>
     <%= render 'layouts/flash_alerts' %>
-    <%= render 'layouts/navigation' %>
+    <%= render 'layouts/navigation' unless @hide_navigation %>
 
     <main id='main'>
       <%= yield %>

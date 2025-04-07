@@ -11,12 +11,3 @@
     <% end %>
   </div>
 <% end %>
-
-<% @pathway_run.pathway_step_progresses.each do |progress| %>
-  <%= progress.position %> (<%= progress.completed_at %>)
-  <%= progress.pathway_step.partial %>
-  <%= progress.id %>
-  <br>
-<% end %>
-
-<%= @pathway_run.pathable.inspect %>

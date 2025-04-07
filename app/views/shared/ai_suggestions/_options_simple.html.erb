@@ -1,0 +1,16 @@
+<div class="dropdown suggestions-wrapper">
+  <button class="<%= defined?(btn_classes) ? btn_classes : 'btn btn-sm btn-outline-dark' %> dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <i class='fa fa-magic me-1'></i> Suggestions
+  </button>
+  <ul class="dropdown-menu">
+    <% if suggestions_json.present? %>
+      <li><h6 class="dropdown-header">Click to Use</h6></li>
+      <% suggestions_json.each do |item| %>
+        <li>
+          <%= link_to item, '#', class: 'dropdown-item data-insert', data: { target: input_selector, content: item } %>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+</div>
+  

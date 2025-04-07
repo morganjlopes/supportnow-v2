@@ -13,6 +13,7 @@ class Post < ApplicationRecord
   has_many :context_topics, as: :context,   dependent: :destroy
   has_many :reactions,      as: :reactable, dependent: :destroy
   has_many :topics,       through: :context_topics
+  has_many :ai_suggestions, -> { order(created_at: :desc) }, as: :suggestable, dependent: :destroy
 
   has_rich_text :content
 
@@ -46,6 +47,7 @@ class Post < ApplicationRecord
   validates :post_type, presence: true
 
   before_save :_parse_tags_array
+  before_save :_ensure_ai_suggestions
 
   def self.filter_options
     {
@@ -60,12 +62,24 @@ class Post < ApplicationRecord
     }
   end
 
+  def attribute_suggestions(attr)
+    ai_suggestions.processed.where(suggestable_attribute: attr).pluck(:response_content_json).flatten
+  end
+
   private
 
   def _parse_tags_array
     tags_touched = self.tags_array.present? || self.tags_array != nil
 
     self.tags = self.tags_array.split(',') if tags_touched
+  end
+
+  def _ensure_ai_suggestions
+    if self.ai_suggestions.nil? || self.name_changed?
+
+      ai_suggestions.new.initialize_alternatives('gemini', 'name', 3)
+      ai_suggestions.new.initialize_alternatives('gemini', 'content', 3)
+    end
   end
 
 end

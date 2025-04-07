@@ -21,6 +21,7 @@ class PathwayStep < ApplicationRecord
       "general/locations",
       "workspace/locations",
       "workspace/topics",
+      "campaign/name",
     ]
   end
 end

@@ -7,6 +7,7 @@ $primary: #0030b9;
   --color-tertiary: #188aec;
   --bs-link-color: var(--color-tertiary);
   --bs-border-radius: 0.75rem;
+  --input-border-radius: 6px;
 }
 
 td {
@@ -28,7 +29,7 @@ trix-editor,
 .input-group-text,
 .accordion-item {
   border-color: var(--bs-secondary);
-  border-radius: var(--bs-border-radius);
+  border-radius: var(--input-border-radius);
   background-color: white;
   font-size: 14px;
   margin-bottom: 0px;
@@ -44,7 +45,7 @@ trix-editor,
 }
 
 .w-md {
-  max-width: 600px;
+  max-width: 500px;
 }
 
 .w-lg {
@@ -115,8 +116,16 @@ trix-editor,
 }
 
 .trix-inset-editor {
+  position: relative;
   .trix-button {
     border-bottom: 0;
+  }
+
+  .suggestions-wrapper {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    margin: 10px;
   }
 
   trix-editor {
@@ -384,5 +393,46 @@ $color-mode-type: data;
     background-color: var(--color-primary);
     color: white;
     border-color: var(--color-primary);
+  }
+}
+
+.field-float {
+  position: relative;
+  margin-bottom: 1rem;
+  .form-control {
+    padding: 0.6rem;
+    padding-top: 2rem;
+    padding-bottom: 0.5rem;
+    background-color: white;
+    border-color: var(--bs-secondary);
+    font-size: 18px;
+    border-radius: var(--input-border-radius);
+    &:focus {
+      box-shadow: none;
+      border-color: var(--color-tertiary);
+    }
+  }
+  .suggestions-wrapper {
+    display: none;
+    position: absolute;
+    top: 1.25rem;
+    right: 0.75rem;
+  }
+
+  &:hover .suggestions-wrapper,
+  &:focus-within .suggestions-wrapper {
+    display: block;
+  }
+  abbr {
+    float: right;
+    margin-left: 2px;
+    text-decoration: none;
+  }
+  label {
+    position: absolute;
+    top: 7px;
+    left: 10px;
+    font-size: 14px;
+    color: var(--bs-secondary);
   }
 }

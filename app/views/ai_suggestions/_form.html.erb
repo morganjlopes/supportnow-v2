@@ -1,0 +1,31 @@
+
+<%= simple_form_for(@ai_suggestion) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <%= f.association :suggestable %>
+    <%= f.association :parent %>
+    <%= f.association :created_by %>
+    <%= f.input :suggestable_attribute %>
+    <%= f.input :suggestion_type %>
+    <%= f.input :items_count %>
+    <%= f.input :writing_style %>
+    <%= f.input :ai_model %>
+    <%= f.input :request_prompt %>
+    <%= f.input :requested_at %>
+    <%= f.input :response_content %>
+    <%= f.input :response_content_json %>
+    <%= f.input :response_time_seconds %>
+    <%= f.input :responded_at %>
+    <%= f.input :input_token_count %>
+    <%= f.input :output_token_count %>
+    <%= f.input :total_token_count %>
+    <%= f.input :uuid %>
+    <%= f.input :slug %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+<% end %>

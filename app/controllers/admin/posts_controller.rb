@@ -16,6 +16,8 @@ class Admin::PostsController < Admin::BaseController
   end
 
   def edit
+    @post.name = params[:name] if params[:name].present?
+    
     add_breadcrumb "Edit", edit_admin_post_path(@post)
   end
 

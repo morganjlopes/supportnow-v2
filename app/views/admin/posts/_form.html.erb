@@ -5,8 +5,10 @@
 
   <div class="row">
     <div class="col-sm-8">
-      <div class='field'>
+      <div class='field field-float'>
         <%= f.input :name, input_html: { class: 'form-control' } %>
+        
+        <%= render 'shared/ai_suggestions/options_simple', suggestions_json: @post.attribute_suggestions('name'), input_selector: '#post_name' %>
       </div>
 
       <%= render 'admin/shared/fields/slug', f: f %>
@@ -42,7 +44,7 @@
     </div>
 
     <div class="col-sm-4">
-      <div class='field'>
+      <div class='field field-float'>
         <%= f.input :published_at, as: :string, input_html: { class: 'form-control datetimePicker' }, label: 'Publish Date' %>
       </div>
 

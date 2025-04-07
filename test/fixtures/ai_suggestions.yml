@@ -1,0 +1,45 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  suggestable: one
+  suggestable_type: Suggestable
+  parent: one
+  created_by: one
+  suggestable_attribute: MyString
+  suggestion_type: 1
+  items_count: 1
+  writing_style: MyString
+  ai_model: MyString
+  request_prompt: MyText
+  requested_at: 2025-04-04 14:12:41
+  response_content: MyText
+  response_content_json: 
+  response_time_seconds: 9.99
+  responded_at: 2025-04-04 14:12:41
+  input_token_count: 1
+  output_token_count: 1
+  total_token_count: 1
+  uuid: 
+  slug: MyString
+
+two:
+  suggestable: two
+  suggestable_type: Suggestable
+  parent: two
+  created_by: two
+  suggestable_attribute: MyString
+  suggestion_type: 1
+  items_count: 1
+  writing_style: MyString
+  ai_model: MyString
+  request_prompt: MyText
+  requested_at: 2025-04-04 14:12:41
+  response_content: MyText
+  response_content_json: 
+  response_time_seconds: 9.99
+  responded_at: 2025-04-04 14:12:41
+  input_token_count: 1
+  output_token_count: 1
+  total_token_count: 1
+  uuid: 
+  slug: MyString

@@ -1,0 +1,12 @@
+<% content_for :title, "Editing ai suggestion" %>
+
+<h1>Editing ai suggestion</h1>
+
+<%= render "form", ai_suggestion: @ai_suggestion %>
+
+<br>
+
+<div>
+  <%= link_to "Show this ai suggestion", @ai_suggestion %> |
+  <%= link_to "Back to ai suggestions", ai_suggestions_path %>
+</div>

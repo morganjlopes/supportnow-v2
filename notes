@@ -17,7 +17,30 @@
 - keyboard shortcuts
 
 
+
 =====
+
+rails g scaffold AiSuggestion suggestable:references{polymorphic} parent:references created_by:references suggestable_attribute:string suggestion_type:integer items_count:integer writing_style:string ai_model:string request_prompt:text requested_at:datetime response_content:text response_content_json:jsonb response_time_seconds:decimal responded_at:datetime input_token_count:integer output_token_count:integer total_token_count:integer uuid:uuid slug
+t.references :suggestable, polymorphic: true, null: false — e.g., Campaign, Post, Topic
+t.references :parent, foreign_key: { to_table: :ai_suggestions } — Optional: previous suggestion for versioning
+t.references :created_by, foreign_key: { to_table: :users } — Who triggered the suggestion
+t.string :suggestable_attribute — e.g., name, description
+t.integer :suggestion_type
+t.integer :items_count — Number of requested ideas/options (e.g., 5 names)
+t.string :writing_style — e.g., professional, playful, scholarly
+t.string :ai_model — e.g., “gpt-4”, “gpt-3.5-turbo”
+t.text :request_prompt — The full prompt sent to the AI model
+t.datetime :requested_at — Timestamp when the request started
+t.text :response_content — Raw AI-generated text
+t.jsonb :response_content_json — Optional structured output (e.g., list of tasks, names, etc.)
+t.decimal :response_time_seconds — Time taken to generate response (in seconds)
+t.datetime :responded_at — Timestamp when the response was received
+t.integer :input_token_count — Number of prompt tokens
+t.integer :output_token_count — Number of completion tokens
+t.integer :total_token_count — Combined total tokens
+# t.jsonb :attributes_json — Structured suggestion per attribute (e.g., { name: ..., description: ... })
+# t.string :user_role — Role context: admin, organizer, user, public
+
 
 
 rails g scaffold Pathway name pathable_type description:text slug uuid:uuid

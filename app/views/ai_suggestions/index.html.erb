@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Ai suggestions" %>
+
+<h1>Ai suggestions</h1>
+
+<div id="ai_suggestions">
+  <% @ai_suggestions.each do |ai_suggestion| %>
+    <%= render ai_suggestion %>
+    <p>
+      <%= link_to "Show this ai suggestion", ai_suggestion %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New ai suggestion", new_ai_suggestion_path %>

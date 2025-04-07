@@ -1,18 +1,40 @@
 <div class='w-md mx-auto mt-5'>
+  <h1 class='mb-0 py-4 text-center'>Add a Photo</h1>
+
   <div class='card mb-4'>
-    <div class='card-header'>
-      <h1>Add a Featured Image</h1>
-    </div>
-    <div class='card-body'>
-      <%= f.input :featured_image, input_html: { class: 'form-control' } %>
+    <%= render 'public/pathway_runs/partials/progress_bar', completion_percentage: @active_pathway_step_progress.pathway_step.progress_percentage %>
+    
+    <div class='card-header bg-light'>
+      <div class="d-flex align-items-center mx-auto w-sm my-2">
+        <div class="flex-shrink-0">
+          <i class="fa-light fa-face-viewfinder fa-2x"></i>
+        </div>
+        <div class="flex-grow-1 ms-3">
+          <p class='lead mb-0'>A quality photo gives supporters confidence in who they're helping.</p>
+        </div>
+      </div>
     </div>
 
-    <div class='card-footer'>
+    <div class='card-body'>
+      <div class='field'>
+        <%= f.input :featured_image, input_html: { class: 'form-control border' }, hint: 'Use the best photo you can easily access.' %>
+      </div>
+    </div>
+
+    <div class='card-footer text-end'>
+      <%= link_to '', class: 'btn btn-light btn-lg px-4 float-start' do %>
+        <i class='fa fa-arrow-left me-1'></i>
+        Back
+      <% end %>
       <%= submit_tag 'Save', class: 'btn btn-primary btn-lg btn-min' %>
     </div>
   </div>
 
   <% unless @pathway_run.current_pathway_step_progress.pathway_step.is_required %>
-    <%= link_to 'Skip', '', class: 'btn btn-outline-primary btn-lg' %>
+    <div class='text-center'>
+      <%= link_to 'Skip It', '', class: 'btn px-4' %>
+    </div>
   <% end %>
 </div>
+
+

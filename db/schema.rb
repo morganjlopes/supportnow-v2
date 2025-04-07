@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_01_203310) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_05_001241) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -105,6 +105,34 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_203310) do
     t.index ["user_id"], name: "index_ahoy_visits_on_user_id"
     t.index ["visit_token"], name: "index_ahoy_visits_on_visit_token", unique: true
     t.index ["visitor_token", "started_at"], name: "index_ahoy_visits_on_visitor_token_and_started_at"
+  end
+
+  create_table "ai_suggestions", force: :cascade do |t|
+    t.string "suggestable_type", null: false
+    t.bigint "suggestable_id", null: false
+    t.bigint "created_by_id"
+    t.bigint "parent_id"
+    t.string "suggestable_attribute"
+    t.integer "suggestion_type"
+    t.integer "items_count"
+    t.string "writing_style"
+    t.string "ai_model"
+    t.text "request_prompt"
+    t.datetime "requested_at"
+    t.text "response_content"
+    t.jsonb "response_content_json"
+    t.decimal "response_time_seconds"
+    t.datetime "responded_at"
+    t.integer "input_token_count"
+    t.integer "output_token_count"
+    t.integer "total_token_count"
+    t.uuid "uuid"
+    t.string "slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_ai_suggestions_on_created_by_id"
+    t.index ["parent_id"], name: "index_ai_suggestions_on_parent_id"
+    t.index ["suggestable_type", "suggestable_id"], name: "index_ai_suggestions_on_suggestable"
   end
 
   create_table "audits", force: :cascade do |t|
@@ -516,6 +544,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_01_203310) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "ai_suggestions", "ai_suggestions", column: "parent_id"
+  add_foreign_key "ai_suggestions", "users", column: "created_by_id"
   add_foreign_key "campaign_sections", "campaigns"
   add_foreign_key "campaign_sections", "users", column: "created_by_id"
   add_foreign_key "campaigns", "campaigns", column: "duplicate_of_id"

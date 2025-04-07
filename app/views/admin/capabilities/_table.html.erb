@@ -13,7 +13,7 @@
       <% capabilities.each do |capability| %>
         <tr>
           <td>
-            <%= link_to capability.name, [:admin, capability] %>
+            <%= link_to capability.name, [:admin, capability], class: 'btn' %>
           </td>
           <td>
             <%= capability.applies_to.join(', ') %>

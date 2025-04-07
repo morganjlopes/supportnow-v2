@@ -41,10 +41,10 @@ class Topic < ApplicationRecord
 
   def self.filter_options
     {
-      'All'        => nil,
-      'Primary'    => 'primary',
+      'All'           => nil,
+      'Primary'       => 'primary',
       'Subordinates'  => 'subordinates',
-      'By Primary' => Topic.primary.with_subordinates
+      # 'By Primary'    => Topic.primary.with_subordinates
     }
   end
 end

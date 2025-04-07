@@ -22,6 +22,7 @@ class Campaign < ApplicationRecord
   has_many :user_participations,  as: :participatable, dependent: :destroy
   has_many :pathway_runs,         as: :pathable,       dependent: :destroy
   has_many :reactions,            as: :reactable,      dependent: :destroy
+  has_many :ai_suggestions,       as: :suggestable,    dependent: :destroy
   has_many :locations,            through: :context_locations
   has_many :capabilities,         through: :context_capabilities
   has_many :topics,               through: :context_topics
@@ -65,6 +66,35 @@ class Campaign < ApplicationRecord
 
   def from_template?
     template_campaign_id.present?
+  end
+
+  def static_suggestions(attr)
+    return [] if attr.blank?
+
+    if attr == 'name'
+      [
+        "A New Wheelchair",
+        "An Accessible Van",
+        "Relief from Medical Bills",
+        "Funeral Expenses",
+        "Rent After the Fire",
+        "A Wheelchair Ramp",
+        "NICU Costs",
+        "Post-Surgery Recovery",
+        "Dental Care",
+        "Medical Travel Costs",
+        "A Hospital Bed",
+        "Groceries During Treatment",
+        "Adoption Legal Fees",
+        "Childcare During Recovery",
+        "Home Repairs After the Storm",
+        "Emergency Room Bills",
+        "A Mobility Scooter",
+        "School Continuation During Treatment",
+        "Lost Wages After an Accident",
+        "Emergency Pet Surgery"
+      ]
+    end
   end
 
   def self.filter_options

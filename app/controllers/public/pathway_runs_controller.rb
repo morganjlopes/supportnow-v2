@@ -6,6 +6,7 @@ class Public::PathwayRunsController < ApplicationController
   end
 
   def show
+    # @hide_navigation                             = true
     @active_pathway_step_progress                = @pathway_run.current_pathway_step_progress
     @active_pathway_step_progress.update(started_at: Time.current) if @active_pathway_step_progress.present? && @active_pathway_step_progress.started_at.nil?
     @pathway_run.active_pathway_step_progress_id = @active_pathway_step_progress&.id

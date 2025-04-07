@@ -8,8 +8,8 @@ class Location < ApplicationRecord
   audited
 
   has_many :context_locations, as: :context, dependent: :destroy
-  has_many :workspaces, through: :context_locations
-  has_many :entities,   through: :context_locations
+  has_many :workspaces, through: :context_locations, source: :context, source_type: 'Workspace'
+  has_many :entities,   through: :context_locations, source: :context, source_type: 'Entity'
   
   has_rich_text :description
 
@@ -64,7 +64,7 @@ class Location < ApplicationRecord
       'Countries'     => 'country',
       'States'        => 'state',
       'Cities'        => 'city',
-      'By Country'    => self.country
+      # 'By Country'    => self.country
     }
   end
 end
