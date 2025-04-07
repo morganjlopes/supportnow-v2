@@ -16,8 +16,49 @@
     </div>
 
     <div class='card-body'>
-      <div class='field'>
-        <%= f.input :featured_image, input_html: { class: 'form-control border' }, hint: 'Use the best photo you can easily access.' %>
+      <div class="accordion accordion-flush" id="accordionExample">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+              Upload A Personal Photo
+            </button>
+          </h2>
+          <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+              <%= f.input :featured_image, input_html: { class: 'form-control border' }, hint: 'Use the best photo you can easily access.', label: false %>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+              Choose from Our Library
+            </button>
+          </h2>
+          <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+              <div class='row'>
+                <% [
+                  "flower-yellow.jpg",
+                  "baby-hands.jpg",
+                  "baby-ultrasound.jpg",
+                  "cake.jpg",
+                  "candle.jpg",
+                  "couple-sunset.jpg",
+                  "disability-crutches.jpg",
+                  "disability-wheelchair.jpg",
+                  "flag-usa.jpg",
+                  "flower-red.jpg",
+                  "flower-yellow-field.jpg",
+                ].each do |image_src| %>
+                  <div class='col-6 col-sm-3'>
+                    <%= image_tag "templates/featured_image/#{image_src}", class: 'img-fluid rounded rounded-1 mb-3', data: { target: '#pathway_run_pathable_attributes_featured_image', content: image_src } %>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
