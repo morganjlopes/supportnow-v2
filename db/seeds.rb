@@ -5,6 +5,13 @@ User.create!([
   { email: "scott@supportnow.org", password: "123123123", first_name: "Scott", last_name: "Arogeti", is_admin: true },
 ])
 
+TaskList.create!([
+  { name: 'What to Do When A Loved One Passes', listable_type: 'Workspace', created_by: User.first },
+  { name: 'Preparing for a Major Surgery of an Adult', listable_type: 'Workspace', created_by: User.first },
+  { name: 'Preparing for a Major Surgery of a Child', listable_type: 'Workspace', created_by: User.first },
+  { name: 'How to Babyproof Your House', listable_type: 'Workspace', created_by: User.first },
+])
+
 puts "Creating Pathways"
 
 Pathway.create!([

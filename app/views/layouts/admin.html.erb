@@ -47,6 +47,12 @@
               </li>
 
               <li class="nav-item w-100">
+                <%= link_to admin_task_lists_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/task_lists'}" do %>
+                  <%= icon('task_lists', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Task Lists</span>
+                <% end %>
+              </li>
+
+              <li class="nav-item w-100">
                 <%= link_to admin_capabilities_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/capabilities'}" do %>
                   <%= icon('capabilities', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Capabilities</span>
                 <% end %>
@@ -99,7 +105,6 @@
                   <%= icon('pathways', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Pathways</span>
                 <% end %>
               </li> 
-
             </ul>
           </div>
         </div>

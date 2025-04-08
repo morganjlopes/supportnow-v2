@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_05_001241) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_08_004308) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -451,6 +451,21 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_05_001241) do
     t.index ["profilable_type", "profilable_id"], name: "index_social_profiles_on_profilable"
   end
 
+  create_table "task_lists", force: :cascade do |t|
+    t.bigint "created_by_id"
+    t.bigint "parent_id"
+    t.string "listable_type"
+    t.bigint "listable_id"
+    t.string "name"
+    t.string "slug"
+    t.uuid "uuid"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_task_lists_on_created_by_id"
+    t.index ["listable_type", "listable_id"], name: "index_task_lists_on_listable"
+    t.index ["parent_id"], name: "index_task_lists_on_parent_id"
+  end
+
   create_table "task_types", force: :cascade do |t|
     t.string "name"
     t.integer "position"
@@ -574,6 +589,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_05_001241) do
   add_foreign_key "pathway_steps", "pathways"
   add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "reactions", "users"
+  add_foreign_key "task_lists", "task_lists", column: "parent_id"
+  add_foreign_key "task_lists", "users", column: "created_by_id"
   add_foreign_key "topics", "topics", column: "parent_id"
   add_foreign_key "user_participations", "users"
   add_foreign_key "user_participations", "users", column: "created_by_id"

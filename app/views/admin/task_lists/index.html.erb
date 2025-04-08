@@ -1,0 +1,12 @@
+<% content_for :title, "Task Lists" %>
+<% content_for :page_actions do %>
+  <%= render 'shared/button_shortcuts' %>
+  <%= link_to new_admin_task_list_path, class: 'btn btn-primary' do %>
+    <%= icon('add', 'me-1') %> New Template
+  <% end %>
+<% end %>
+
+<%= render 'admin/shared/index_menu', item_name: 'TaskList', filter_options: TaskList.filter_options %>
+
+<%= render 'admin/task_lists/table', task_lists: @task_lists %>
+

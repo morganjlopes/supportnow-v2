@@ -1,0 +1,21 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Listable</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% task_lists.each do |task_list| %>
+      <tr>
+        <td><%= task_list.name %></td>
+        <td><%= task_list.listable&.name %></td>
+        <td class='text-end'>
+          <%= link_to 'Edit', edit_organizers_workspace_task_list_path(@workspace, task_list), class: 'btn btn-light' %>
+          <%= link_to 'Show', organizers_workspace_task_list_path(@workspace, task_list), class: 'btn btn-light' %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

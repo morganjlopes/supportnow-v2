@@ -1,4 +1,4 @@
-Rails.application.routes.draw do
+Rails.application.routes.draw do  
   resources :ai_suggestions
 
   devise_for :users, controllers: {
@@ -24,6 +24,7 @@ Rails.application.routes.draw do
     resources :entities
     resources :social_profiles
     resources :task_types
+    resources :task_lists
     resources :users
     resources :capabilities
     resources :reactions, only: [:index, :show, :destroy]
@@ -41,6 +42,7 @@ Rails.application.routes.draw do
     resources :workspaces do
       resources :campaigns
       resources :groups
+      resources :task_lists
     end
   end
 

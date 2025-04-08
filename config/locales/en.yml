@@ -42,6 +42,7 @@ en:
     groups: 'fa-light fa-users'
     notifications: 'fa-light fa-bell'
     task_types: 'fa-light fa-square-sliders'
+    task_lists: 'fa-light fa-list-check'
     locations: 'fa-light fa-map-location'
     topics: 'fa-light fa-book'
     workspaces: 'fa-light fa-lightbulb-gear'

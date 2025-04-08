@@ -1,0 +1,8 @@
+<% content_for :title, "Task lists" %>
+<% content_for :page_actions do %>
+  <%= link_to new_organizers_workspace_task_list_path(@workspace), class: 'btn btn-primary' do %>
+    <%= icon('add', 'me-1') %> New Task List
+  <% end %>
+<% end %>
+
+<%= render 'organizers/task_lists/table', task_lists: @task_lists %>
