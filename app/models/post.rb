@@ -75,11 +75,8 @@ class Post < ApplicationRecord
   end
 
   def _ensure_ai_suggestions
-    if self.ai_suggestions.nil? || self.name_changed?
-
-      ai_suggestions.new.initialize_alternatives('gemini', 'name', 3)
-      ai_suggestions.new.initialize_alternatives('gemini', 'content', 3)
-    end
+    ai_suggestions.new.initialize_alternatives('gemini', 'name', 3)    if self.name_changed? || self.ai_suggestions.nil?
+    ai_suggestions.new.initialize_alternatives('gemini', 'content', 3) if self.content_changed? || self.ai_suggestions.nil?
   end
 
 end
