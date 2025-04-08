@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_08_013238) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_08_024804) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -466,6 +466,32 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_08_013238) do
     t.index ["parent_id"], name: "index_task_lists_on_parent_id"
   end
 
+  create_table "task_offers", force: :cascade do |t|
+    t.string "offerable_type"
+    t.bigint "offerable_id"
+    t.bigint "user_id", null: false
+    t.bigint "task_id"
+    t.bigint "task_type_id"
+    t.bigint "accepted_by_id"
+    t.string "name"
+    t.text "description"
+    t.integer "status", default: 0
+    t.text "available_days", default: [], array: true
+    t.text "available_times", default: [], array: true
+    t.text "available_dates", default: [], array: true
+    t.datetime "accepted_at"
+    t.datetime "rejected_at"
+    t.string "slug"
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["accepted_by_id"], name: "index_task_offers_on_accepted_by_id"
+    t.index ["offerable_type", "offerable_id"], name: "index_task_offers_on_offerable"
+    t.index ["task_id"], name: "index_task_offers_on_task_id"
+    t.index ["task_type_id"], name: "index_task_offers_on_task_type_id"
+    t.index ["user_id"], name: "index_task_offers_on_user_id"
+  end
+
   create_table "task_types", force: :cascade do |t|
     t.string "name"
     t.integer "position"
@@ -621,6 +647,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_08_013238) do
   add_foreign_key "reactions", "users"
   add_foreign_key "task_lists", "task_lists", column: "parent_id"
   add_foreign_key "task_lists", "users", column: "created_by_id"
+  add_foreign_key "task_offers", "task_types"
+  add_foreign_key "task_offers", "tasks"
+  add_foreign_key "task_offers", "users"
+  add_foreign_key "task_offers", "users", column: "accepted_by_id"
   add_foreign_key "tasks", "task_lists"
   add_foreign_key "tasks", "task_types"
   add_foreign_key "tasks", "users", column: "completed_by_id"

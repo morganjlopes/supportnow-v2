@@ -1,0 +1,36 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Offerable</th>
+      <th>User</th>
+      <th>Task Type</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% task_offers.each do |task_offer| %>
+      <tr>
+        <td>
+          <%= link_to task_offer.name, admin_task_offer_path(task_offer), class: 'btn' %>
+        </td>
+        <td>
+          <%= task_offer.offerable_type %>
+        </td>
+        <td>
+          <%= link_to task_offer.user&.name, admin_user_path(task_offer.user), class: 'btn' %>
+        </td>
+        <td>
+          <%= link_to task_offer.task_type&.name, admin_task_type_path(task_offer.task_type), class: 'btn' if task_offer.task_type.present? %>
+        </td>
+        <td>
+          <%= task_offer.status %>
+        </td>
+        <td class='text-end'>
+          <%= render 'admin/task_offers/actions', task_offer: task_offer %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

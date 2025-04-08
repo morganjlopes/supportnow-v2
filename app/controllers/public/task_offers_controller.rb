@@ -1,0 +1,69 @@
+class Public::TaskOffersController < ApplicationController
+  before_action :set_task_offer, only: %i[ show edit update destroy ]
+  
+  def show
+  end
+
+  def new
+    @task_offer = TaskOffer.new
+  end
+
+  def edit
+  end
+
+  def create
+    @task_offer      = TaskOffer.new(task_offer_params)
+    @task_offer.user = current_user
+
+    respond_to do |format|
+      if @task_offer.save
+        format.html { redirect_to @task_offer, notice: "Task offer was successfully created." }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def update
+    respond_to do |format|
+      if @task_offer.update(task_offer_params)
+        format.html { redirect_to @task_offer, notice: "Task offer was successfully updated." }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def destroy
+    @task_offer.destroy!
+
+    respond_to do |format|
+      format.html { redirect_to task_offers_path, status: :see_other, notice: "Task offer was successfully destroyed." }
+    end
+  end
+
+  private
+    def set_task_offer
+      @task_offer = TaskOffer.find(params.expect(:id))
+    end
+
+    def task_offer_params
+      params.expect(task_offer: [
+        :offerable_id,
+        :offerable_type,
+        :user_id,
+        :task_id,
+        :task_type_id,
+        :accepted_by_id,
+        :name,
+        :description,
+        :status,
+        :accepted_at,
+        :rejected_at,
+        :slug,
+        available_days:  [],
+        available_times: [],
+        available_dates: [],
+      ])
+    end
+end

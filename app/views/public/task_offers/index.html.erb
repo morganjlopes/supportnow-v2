@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Task offers" %>
+
+<h1>Task offers</h1>
+
+<div id="task_offers">
+  <% @task_offers.each do |task_offer| %>
+    <%= render task_offer %>
+    <p>
+      <%= link_to "Show this task offer", task_offer %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New task offer", new_task_offer_path %>

@@ -1,0 +1,5 @@
+<% content_for :title, "Task offers" %>
+
+<%= render 'admin/shared/index_menu', item_name: 'Task Offer', filter_options: TaskOffer.filter_options %>
+
+<%= render 'admin/task_offers/table', task_offers: @task_offers %>

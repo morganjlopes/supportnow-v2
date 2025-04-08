@@ -14,11 +14,13 @@ class User < ApplicationRecord
   has_many :messages,            dependent: :destroy
   has_many :user_participations, dependent: :destroy
   has_many :pathway_runs,        dependent: :destroy
-  has_many :created_chats,      class_name: "Chat", foreign_key: :created_by_id, dependent: :nullify
-  has_many :created_workspaces, class_name: "Workspace", foreign_key: :created_by_id, dependent: :nullify
-  has_many :created_campaigns,  class_name: "Campaign", foreign_key: :created_by_id, dependent: :nullify
-  has_one  :admin_chat,         class_name: "Chat", as: :chattable, dependent: :destroy
+  has_many :created_chats,        class_name: "Chat",      foreign_key: :created_by_id, dependent: :nullify
+  has_many :created_workspaces,   class_name: "Workspace", foreign_key: :created_by_id, dependent: :nullify
+  has_many :created_campaigns,    class_name: "Campaign",  foreign_key: :created_by_id, dependent: :nullify
+  has_many :accepted_task_offers, class_name: "TaskOffer", foreign_key: :accepted_by_id
+  has_one  :admin_chat,           class_name: "Chat", as: :chattable, dependent: :destroy
   has_many :chats, through: :user_participations, source: :participatable, source_type: "Chat"
+  has_many :task_offers
 
   accepts_nested_attributes_for :mailing_address
 

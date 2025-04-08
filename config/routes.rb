@@ -25,6 +25,7 @@ Rails.application.routes.draw do
     resources :social_profiles
     resources :task_types
     resources :task_lists
+    resources :task_offers
     resources :tasks
     resources :users
     resources :capabilities
@@ -44,17 +45,19 @@ Rails.application.routes.draw do
       resources :campaigns
       resources :groups
       resources :task_lists
+      resources :task_offers
       resources :tasks
     end
   end
 
   scope module: 'public' do
-    resources :reactions, only: [:create]
-    resources :posts, only: [:index, :show]
-    resources :entities, only: [:index, :show]
-    resources :campaigns, only: [:index, :show, :new, :create]
-    resources :user_participations, path: 'subscribe', only: [:new, :destroy]
-    resources :pathway_runs, path: 'runs'
+    resources :reactions,           only: [:create]
+    resources :posts,               only: [:index, :show]
+    resources :entities,            only: [:index, :show]
+    resources :campaigns,           only: [:index, :show, :new, :create]
+    resources :user_participations, only: [:new, :destroy], path: 'subscribe'
+    resources :pathway_runs,        path: 'runs'
+    resources :task_offers
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

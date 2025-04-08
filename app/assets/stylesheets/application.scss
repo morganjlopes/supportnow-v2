@@ -60,6 +60,15 @@ trix-editor,
   max-width: 1000px;
 }
 
+.check_boxes {
+  .checkbox {
+    display: flex;
+    input {
+      margin-right: 0.5rem;
+    }
+  }
+}
+
 .card-header,
 .card-footer {
   padding: 1rem 1rem;

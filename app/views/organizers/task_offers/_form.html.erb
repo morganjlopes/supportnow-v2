@@ -1,0 +1,27 @@
+
+<%= simple_form_for(@task_offer) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <%= f.association :offerable %>
+    <%= f.association :user %>
+    <%= f.association :task %>
+    <%= f.association :task_type %>
+    <%= f.association :accepted_by %>
+    <%= f.input :name %>
+    <%= f.input :description %>
+    <%= f.input :status %>
+    <%= f.input :available_days %>
+    <%= f.input :available_times %>
+    <%= f.input :available_dates %>
+    <%= f.input :accepted_at %>
+    <%= f.input :rejected_at %>
+    <%= f.input :slug %>
+    <%= f.input :uuid %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+<% end %>

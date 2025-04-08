@@ -1,0 +1,37 @@
+
+<%= simple_form_for(offerable.task_offers.new) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+  <%= f.hidden_field :offerable_id, value: offerable.id %>
+  <%= f.hidden_field :offerable_type, value: offerable.class.name %>
+
+  <div class="form-inputs">
+    <div class='field'>
+      <%= f.association :task_type, input_html: { class: 'form-control' } %>
+    </div>
+    
+    <div class='field'>
+      <%= f.input :name, input_html: { class: 'form-control' } %>
+    </div>
+    
+    <div class='field'>
+      <%= f.input :description, input_html: { class: 'form-control' } %>
+    </div>
+    
+    <div class='field'>
+      <%= f.input :available_days, as: :check_boxes, collection: TaskOffer::AVAILABLE_DAY_OPTIONS, input_html: { class: '' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :available_times, as: :check_boxes, collection: TaskOffer::AVAILABLE_TIME_OPTIONS, input_html: { class: '' } %>
+    </div>
+    
+    <div class='field'>
+      <%= f.input :available_dates, as: :check_boxes, collection: (0..12).to_a.map { |i| format_date(i.days.from_now) }, label_method: :to_s, value_method: :to_s, input_html: { class: '' } %>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit, class: 'btn btn-primary' %>
+  </div>
+<% end %>
