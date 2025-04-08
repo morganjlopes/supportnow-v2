@@ -1,0 +1,78 @@
+
+<%= simple_form_for([:admin, @task]) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <div class='field'>
+      <%= f.input :name, input_html: { class: 'form-control' }, hint: "Task List: #{link_to @task.task_list.name, admin_task_list_path(@task.task_list)}".html_safe %>
+    </div>
+
+    <div class='field'>
+      <%= f.label :description %>
+      <%= f.rich_text_area :description, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.label :instructions %>
+      <%= f.rich_text_area :instructions, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.association :task_type, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :visibility, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :start_at, as: :string, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :end_at, as: :string, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :completed_at, as: :string, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :position, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :priority, collection: Task.priorities.keys, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :enable_autoaccept, input_html: { class: '' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :enable_multiple_users, input_html: { class: '' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :autoaccept_users_limit, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :financial_goal_in_dollars, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.association :completed_by, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :timezone, input_html: { class: 'form-control' } %>
+    </div>
+
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+<% end %>

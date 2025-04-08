@@ -5,13 +5,6 @@ User.create!([
   { email: "scott@supportnow.org", password: "123123123", first_name: "Scott", last_name: "Arogeti", is_admin: true },
 ])
 
-TaskList.create!([
-  { name: 'What to Do When A Loved One Passes', listable_type: 'Workspace', created_by: User.first },
-  { name: 'Preparing for a Major Surgery of an Adult', listable_type: 'Workspace', created_by: User.first },
-  { name: 'Preparing for a Major Surgery of a Child', listable_type: 'Workspace', created_by: User.first },
-  { name: 'How to Babyproof Your House', listable_type: 'Workspace', created_by: User.first },
-])
-
 puts "Creating Pathways"
 
 Pathway.create!([
@@ -268,6 +261,55 @@ TaskType.create([
   { name: 'Child Care',        position: 7 },
   { name: 'Prayer',            position: 8 },
   { name: 'Other',             position: 9 },
+])
+
+puts "Create Task Lists"
+TaskList.create!([
+  {
+    name: 'What to Do When A Loved One Passes',
+    listable_type: 'Workspace',
+    created_by: User.first,
+    tasks_attributes: [
+      { name: 'Notify Family and Friends',  task_type_id: 1, position: 1 },
+      { name: 'Contact Funeral Home',       task_type_id: 2, position: 2 },
+      { name: 'Arrange for Transportation', task_type_id: 3, position: 3 },
+    ]
+  },
+  {
+    name: 'Preparing for a Major Surgery of an Adult',
+    listable_type: 'Workspace',
+    created_by: User.first,
+    tasks_attributes: [
+      { name: 'Notify Family and Friends',  task_type_id: 1, position: 1 },
+      { name: 'Contact Hospital',           task_type_id: 2, position: 2 },
+      { name: 'Arrange for Transportation', task_type_id: 3, position: 3 },
+    ]
+  },
+  {
+    name: 'Preparing for a Major Surgery of a Child',
+    listable_type: 'Workspace',
+    created_by: User.first,
+    tasks_attributes: [
+      { name: 'Notify Family and Friends',  task_type_id: 1, position: 1 },
+      { name: 'Contact Hospital',           task_type_id: 2, position: 2 },
+      { name: 'Arrange for Transportation', task_type_id: 3, position: 3 },
+      { name: 'Arrange for Child Care',    task_type_id: 4, position: 4 },
+      { name: 'Arrange for Pet Care',      task_type_id: 5, position: 5 },
+      { name: 'Arrange for Meals',         task_type_id: 6, position: 6 },
+    ]
+  },
+  {
+    name: 'How to Babyproof Your House',
+    listable_type: 'Workspace',
+    created_by: User.first,
+    tasks_attributes: [
+      { name: 'Put away sharp objects', task_type_id: 1, position: 1 },
+      { name: 'Put away cleaning supplies', task_type_id: 2, position: 2 },
+      { name: 'Put away medications', task_type_id: 3, position: 3 },
+      { name: 'Put away small objects', task_type_id: 4, position: 4 },
+      { name: 'Put away cords', task_type_id: 5, position: 5 },
+    ]
+  },
 ])
 
 puts "Create Capabilities"

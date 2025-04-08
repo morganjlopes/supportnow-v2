@@ -1,0 +1,49 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  taskable: one
+  taskable_type: Taskable
+  task_type: one
+  task_list: one
+  visibility: 1
+  name: MyString
+  description: MyText
+  instructions: MyText
+  slug: MyString
+  start_at: 2025-04-07 15:32:38
+  end_at: 2025-04-07 15:32:38
+  completed_at: 2025-04-07 15:32:38
+  position: 1
+  priority: 1
+  enable_autoaccept: false
+  enable_multiple_users: false
+  autoaccept_users_limit: 1
+  financial_goal_in_dollars: 9.99
+  uuid: 
+  created_by: one
+  completed_by: one
+  timezone: MyString
+
+two:
+  taskable: two
+  taskable_type: Taskable
+  task_type: two
+  task_list: two
+  visibility: 1
+  name: MyString
+  description: MyText
+  instructions: MyText
+  slug: MyString
+  start_at: 2025-04-07 15:32:38
+  end_at: 2025-04-07 15:32:38
+  completed_at: 2025-04-07 15:32:38
+  position: 1
+  priority: 1
+  enable_autoaccept: false
+  enable_multiple_users: false
+  autoaccept_users_limit: 1
+  financial_goal_in_dollars: 9.99
+  uuid: 
+  created_by: two
+  completed_by: two
+  timezone: MyString

@@ -1,0 +1,33 @@
+class Task < ApplicationRecord
+  include PgSearch::Model
+  include EnsureUuid
+  extend FriendlyId
+  friendly_id :uuid
+
+  audited
+
+  belongs_to :taskable,     optional: true, polymorphic: true
+  belongs_to :task_type,    optional: true
+  belongs_to :task_list,    optional: true
+  belongs_to :created_by,   optional: true, class_name: 'User'
+  belongs_to :completed_by, optional: true, class_name: 'User'
+
+  enum :priority, {
+    low: 0,
+    medium: 1,
+    high: 2,
+    urgent: 3
+  }
+
+  has_rich_text :description
+  has_rich_text :instructions
+
+  validates :name, presence: true
+
+  def self.filter_options
+    {
+      "All" => nil,
+      "Recent" => "recent",
+    }
+  end
+end

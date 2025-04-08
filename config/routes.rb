@@ -25,6 +25,7 @@ Rails.application.routes.draw do
     resources :social_profiles
     resources :task_types
     resources :task_lists
+    resources :tasks
     resources :users
     resources :capabilities
     resources :reactions, only: [:index, :show, :destroy]
@@ -43,6 +44,7 @@ Rails.application.routes.draw do
       resources :campaigns
       resources :groups
       resources :task_lists
+      resources :tasks
     end
   end
 

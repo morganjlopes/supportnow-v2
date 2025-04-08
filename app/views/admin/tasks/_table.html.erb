@@ -1,0 +1,22 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Task List</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% tasks.each do |task| %>
+      <tr>
+        <td><%= task.name %></td>
+        <td>
+          <%= task.task_list.name %>
+        </td>
+        <td class='text-end'>
+          <%= render 'admin/tasks/actions', task: task %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

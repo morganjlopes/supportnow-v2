@@ -3,6 +3,7 @@
     <tr>
       <th>Name</th>
       <th>Listable</th>
+      <th class='text-center'>Tasks</th>
       <th></th>
     </tr>
   </thead>
@@ -11,6 +12,7 @@
       <tr>
         <td><%= task_list.name %></td>
         <td><%= task_list.listable_type %></td>
+        <td class='text-center'><%= task_list.tasks.count %></td>
         <td class='text-end'>
           <%= render 'admin/task_lists/actions', task_list: task_list %>
         </td>

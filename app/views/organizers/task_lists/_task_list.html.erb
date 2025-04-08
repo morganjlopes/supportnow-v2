@@ -24,4 +24,16 @@
     <%= task_list.created_by_id %>
   </p>
 
+  <p>
+    <strong>Tasks:</strong>
+    <%= task_list.tasks.count %><br>
+    <ul>
+      <% task_list.tasks.each do |task| %>
+        <li>
+          <%= link_to task.name, '#' %>
+        </li>
+      <% end %>
+    </ul>
+  </p>
+
 </div>

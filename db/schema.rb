@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_08_004308) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_08_013238) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -476,6 +476,36 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_08_004308) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "tasks", force: :cascade do |t|
+    t.string "taskable_type"
+    t.bigint "taskable_id"
+    t.bigint "task_type_id"
+    t.bigint "task_list_id", null: false
+    t.bigint "created_by_id"
+    t.bigint "completed_by_id"
+    t.integer "visibility", default: 0
+    t.string "name"
+    t.string "slug"
+    t.datetime "start_at"
+    t.datetime "end_at"
+    t.datetime "completed_at"
+    t.integer "position"
+    t.integer "priority", default: 0
+    t.boolean "enable_autoaccept", default: true
+    t.boolean "enable_multiple_users"
+    t.integer "autoaccept_users_limit", default: 1
+    t.decimal "financial_goal_in_dollars"
+    t.uuid "uuid"
+    t.string "timezone"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["completed_by_id"], name: "index_tasks_on_completed_by_id"
+    t.index ["created_by_id"], name: "index_tasks_on_created_by_id"
+    t.index ["task_list_id"], name: "index_tasks_on_task_list_id"
+    t.index ["task_type_id"], name: "index_tasks_on_task_type_id"
+    t.index ["taskable_type", "taskable_id"], name: "index_tasks_on_taskable"
+  end
+
   create_table "topics", force: :cascade do |t|
     t.string "name"
     t.string "slug"
@@ -591,6 +621,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_08_004308) do
   add_foreign_key "reactions", "users"
   add_foreign_key "task_lists", "task_lists", column: "parent_id"
   add_foreign_key "task_lists", "users", column: "created_by_id"
+  add_foreign_key "tasks", "task_lists"
+  add_foreign_key "tasks", "task_types"
+  add_foreign_key "tasks", "users", column: "completed_by_id"
+  add_foreign_key "tasks", "users", column: "created_by_id"
   add_foreign_key "topics", "topics", column: "parent_id"
   add_foreign_key "user_participations", "users"
   add_foreign_key "user_participations", "users", column: "created_by_id"
