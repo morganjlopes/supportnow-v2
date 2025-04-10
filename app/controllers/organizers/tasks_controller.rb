@@ -13,14 +13,16 @@ class Organizers::TasksController < Organizers::BaseController
 
   def new
     @task_type = TaskType.find(params[:task_type]) if params[:task_type].present?
-    @task = Task.new(task_type: @task_type)
+    @task      = Task.new(task_type: @task_type)
+    @task.build_recurring_schedule(scheduleable: @workspace.task_lists.first)
   end
 
   def edit
   end
 
   def create
-    @task = Task.new(task_params)
+    @task           = Task.new(task_params)
+    @task.task_list = @workspace.task_lists.first
 
     respond_to do |format|
       if @task.save
@@ -77,7 +79,24 @@ class Organizers::TasksController < Organizers::BaseController
         :financial_goal_in_dollars,
         :created_by_id,
         :completed_by_id,
-        :timezone
+        :timezone,
+        recurring_schedule_attributes: [[
+          :id,
+          :scheduleable_id,
+          :scheduleable_type,
+          :scheduled_from_id,
+          :scheduled_from_type,
+          :created_by_id,
+          :user_id,
+          :kind,
+          :start_at,
+          :end_at,
+          :frequency,
+          :date_of_year,
+          :_destroy,
+          days_of_week: [],
+          days_of_month: [],
+        ]]
       ])
     end
 end

@@ -41,6 +41,11 @@
     <div class='field'>
       <%= f.input :enable_multiple_users, input_html: { class: '' } %>
     </div>
+
+
+    <%= f.fields_for :recurring_schedule do |r| %>
+      <%= render 'shared/recurring_schedules/fields', f: r %>
+    <% end %>
   </div>
 
   <div class="form-actions">

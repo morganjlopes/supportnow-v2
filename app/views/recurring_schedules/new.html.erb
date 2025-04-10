@@ -1,0 +1,11 @@
+<% content_for :title, "New recurring schedule" %>
+
+<h1>New recurring schedule</h1>
+
+<%= render "form", recurring_schedule: @recurring_schedule %>
+
+<br>
+
+<div>
+  <%= link_to "Back to recurring schedules", recurring_schedules_path %>
+</div>

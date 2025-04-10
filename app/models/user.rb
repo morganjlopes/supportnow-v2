@@ -22,6 +22,7 @@ class User < ApplicationRecord
   has_many :chats,                through: :user_participations, source: :participatable, source_type: "Chat"
   has_many :task_offers
   has_many :reminders
+  has_many :recurring_schedules, dependent: :destroy
 
   accepts_nested_attributes_for :mailing_address
 

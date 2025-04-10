@@ -1,4 +1,5 @@
 class Reminder < ApplicationRecord
+  include ScheduledFrom
   include EnsureUuid
   extend FriendlyId
   friendly_id :uuid

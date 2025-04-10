@@ -1,4 +1,5 @@
 class Task < ApplicationRecord
+  include ScheduledFrom
   include PgSearch::Model
   include EnsureUuid
   extend FriendlyId
@@ -12,8 +13,8 @@ class Task < ApplicationRecord
   belongs_to :created_by,   optional: true, class_name: 'User'
   belongs_to :completed_by, optional: true, class_name: 'User'
 
-  has_many :reactions, as: :reactable, dependent: :destroy
-  has_many :reminders, as: :remindable, dependent: :destroy
+  has_many :reactions,           as: :reactable,      dependent: :destroy
+  has_many :reminders,           as: :remindable,     dependent: :destroy
 
   scope :by_task_types, ->(slugs) {
     joins(:task_type).where(task_types: { slug: slugs })
@@ -31,6 +32,10 @@ class Task < ApplicationRecord
   has_rich_text :instructions
 
   validates :name, presence: true
+
+  def user
+    created_by || taskable&.user
+  end
 
   def start_on
     start_at&.to_date

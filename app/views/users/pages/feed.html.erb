@@ -33,3 +33,20 @@
     <%= render 'public/reminders/modal_form', reminder: current_user.reminders.new(name: ""), btn_classes: 'btn btn-outline-primary' %>
   </div>
 </div>
+
+
+<div class='row'>
+  <div class='col-sm-8'>
+  </div>
+  <div class='col-sm-4'>
+    <h3>
+      Scheduled
+    </h3>
+
+    <% current_user.recurring_schedules.each do |schedule| %>
+      <%= schedule.name %>
+      <%= schedule.next_run_at %>
+      <br>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @recurring_schedule %>
+
+<div>
+  <%= link_to "Edit this recurring schedule", edit_recurring_schedule_path(@recurring_schedule) %> |
+  <%= link_to "Back to recurring schedules", recurring_schedules_path %>
+
+  <%= button_to "Destroy this recurring schedule", @recurring_schedule, method: :delete %>
+</div>

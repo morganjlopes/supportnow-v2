@@ -1,0 +1,49 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  scheduleable: one
+  scheduleable_type: Scheduleable
+  scheduled_from: one
+  scheduled_from_type: Scheduled from
+  kind: MyString
+  user: one
+  created_by: one
+  meta_data: 
+  frequency: 1
+  days_of_week: 1
+  days_of_month: 1
+  date_of_year: 2025-04-09
+  start_at: 2025-04-09 19:07:10
+  end_at: 2025-04-09 19:07:10
+  runs_count: 1
+  runs_limit: 1
+  last_run_at: 2025-04-09 19:07:10
+  next_run_at: 2025-04-09 19:07:10
+  timezone: MyString
+  is_active: false
+  uuid: 
+  slug: MyString
+
+two:
+  scheduleable: two
+  scheduleable_type: Scheduleable
+  scheduled_from: two
+  scheduled_from_type: Scheduled from
+  kind: MyString
+  user: two
+  created_by: two
+  meta_data: 
+  frequency: 1
+  days_of_week: 1
+  days_of_month: 1
+  date_of_year: 2025-04-09
+  start_at: 2025-04-09 19:07:10
+  end_at: 2025-04-09 19:07:10
+  runs_count: 1
+  runs_limit: 1
+  last_run_at: 2025-04-09 19:07:10
+  next_run_at: 2025-04-09 19:07:10
+  timezone: MyString
+  is_active: false
+  uuid: 
+  slug: MyString

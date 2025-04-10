@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_10_022109) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_10_050710) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -431,6 +431,37 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_10_022109) do
     t.index ["user_id"], name: "index_reactions_on_user_id"
   end
 
+  create_table "recurring_schedules", force: :cascade do |t|
+    t.string "scheduleable_type", null: false
+    t.bigint "scheduleable_id", null: false
+    t.string "scheduled_from_type"
+    t.bigint "scheduled_from_id"
+    t.bigint "user_id", null: false
+    t.bigint "created_by_id", null: false
+    t.integer "kind", null: false
+    t.jsonb "meta_data"
+    t.integer "frequency", null: false
+    t.integer "days_of_week", default: [], array: true
+    t.integer "days_of_month", default: [], array: true
+    t.date "date_of_year"
+    t.datetime "start_at"
+    t.datetime "end_at"
+    t.datetime "last_run_at"
+    t.datetime "next_run_at"
+    t.integer "runs_count"
+    t.integer "runs_limit"
+    t.string "timezone", default: "UTC"
+    t.boolean "is_active", default: true
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }
+    t.string "slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_recurring_schedules_on_created_by_id"
+    t.index ["scheduleable_type", "scheduleable_id"], name: "index_recurring_schedules_on_scheduleable"
+    t.index ["scheduled_from_type", "scheduled_from_id"], name: "index_recurring_schedules_on_scheduled_from"
+    t.index ["user_id"], name: "index_recurring_schedules_on_user_id"
+  end
+
   create_table "reminders", force: :cascade do |t|
     t.string "remindable_type", null: false
     t.bigint "remindable_id", null: false
@@ -664,6 +695,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_10_022109) do
   add_foreign_key "pathway_steps", "pathways"
   add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "reactions", "users"
+  add_foreign_key "recurring_schedules", "users"
+  add_foreign_key "recurring_schedules", "users", column: "created_by_id"
   add_foreign_key "reminders", "users"
   add_foreign_key "task_lists", "task_lists", column: "parent_id"
   add_foreign_key "task_lists", "users", column: "created_by_id"
