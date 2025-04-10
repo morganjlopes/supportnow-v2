@@ -5,11 +5,41 @@
   <%= f.hidden_field :task_list_id %>
   
   <div class="form-inputs">
+
+    <div class='field'>
+      <%= f.association :task_type, input_html: { class: 'form-control' } %>
+    </div>
+    
     <div class='field'>
       <%= f.input :name, input_html: { class: 'form-control' } %>
     </div>
+
     <div class='field'>
-      <%= f.association :task_type, input_html: { class: 'form-control' } %>
+      <%= f.input :start_at, as: :string, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :end_at, as: :string, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :autoaccept_users_limit, as: :string, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :financial_goal_in_dollars, as: :string, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :timezone, as: :string, input_html: { class: 'form-control' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :enable_autoaccept, input_html: { class: '' } %>
+    </div>
+
+    <div class='field'>
+      <%= f.input :enable_multiple_users, input_html: { class: '' } %>
     </div>
   </div>
 

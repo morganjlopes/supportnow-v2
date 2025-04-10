@@ -1,3 +1,10 @@
-<%= render @task_list %>
+<% content_for :title, @task_list.name %>
 
-<%= render 'organizers/tasks/form', task: @task_list.tasks.new %>
+<div class='row'>
+  <div class='col-sm-6'>
+    <%= render @task_list %>
+  </div>
+  <div class='col-sm-6'>
+    <%= render 'organizers/tasks/form', task: @task_list.tasks.new %>
+  </div>
+</div>

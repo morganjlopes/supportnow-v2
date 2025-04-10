@@ -1,0 +1,20 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Start At</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% tasks.each do |task| %>
+      <tr>
+        <td>
+          <%= link_to task.name, organizers_workspace_task_path(@workspace, task) %>
+        </td>
+        <td>
+          <%= task.start_at %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

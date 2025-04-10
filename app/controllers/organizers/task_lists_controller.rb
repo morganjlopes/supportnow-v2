@@ -2,10 +2,11 @@ class Organizers::TaskListsController < Organizers::BaseController
   before_action :set_task_list, only: %i[ show edit update destroy ]
 
   def index
-    @task_lists = @workspace.task_lists
+    @task_lists = @workspace.all_task_lists
   end
 
   def show
+    @page_title = @task_list.name
   end
 
   def new
@@ -47,7 +48,7 @@ class Organizers::TaskListsController < Organizers::BaseController
 
   private
     def set_task_list
-      @task_list = @workspace.task_lists.find(params.expect(:id))
+      @task_list = @workspace.all_task_lists.find(params.expect(:id))
     end
 
     def task_list_params

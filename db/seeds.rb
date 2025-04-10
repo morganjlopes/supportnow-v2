@@ -355,13 +355,14 @@ Campaign.create([
   { name: 'SupportNow Beneficiaries', visibility: 'public', created_by: User.second },
 ])
 
+puts "Create Tasks for Campaigns"
 Campaign.all.each do |campaign|
   task_list = campaign.task_lists.create(
     name: "Specific Tasks for #{campaign.name}",
   )
 
   TaskType.all.each do |task_type|
-    (1..3).to_a.sample.times do 
+    (2..6).to_a.sample.times do 
       task_list.tasks.create(
         taskable:    campaign,
         task_list:   task_list,
@@ -369,6 +370,7 @@ Campaign.all.each do |campaign|
         name:        "#{task_type.name}",
         description: "This is a description for #{task_type.name}",
         created_by:  User.first,
+        start_at:    1.week.from_now,
       )
     end
   end

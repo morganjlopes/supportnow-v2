@@ -1,0 +1,36 @@
+<div class='row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4'>
+  <% task_lists.each do |task_list| %>
+    <div class='col'>
+      <div class='card h-100'>
+        <div class='card-header'>
+          <h3><%= truncate(task_list.name, length: 25) %></h3>
+        </div>
+
+        <div class='card-body'>
+          <% task_list.tasks.first(5).each do |task| %>
+            <div class='mb-2'>
+              <%= link_to task.name, organizers_workspace_task_path(@workspace, task), class: 'btn' %>
+            </div>
+          <% end %>
+          <%= link_to 'View All', organizers_workspace_task_list_path(@workspace, task_list), class: 'btn btn-light' %>
+        </div>
+        
+        <div class='card-footer'>
+          <%= link_to 'Add New Task', '#', class: 'btn btn-light' %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <div class='col'>
+    <div class='card h-100'>
+      <div class='card-header'>
+        New Task List
+      </div>
+      
+      <div class='card-footer'>
+        <%= link_to 'Add New Task', '#', class: 'btn btn-light' %>
+      </div>
+    </div>
+  </div>
+</div>

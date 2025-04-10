@@ -34,6 +34,16 @@ class Workspace < ApplicationRecord
     UserParticipation.where(participatable: campaigns).map(&:user)
   end
 
+  def all_task_lists
+    all_ids = TaskList.where(listable: self).or(TaskList.where(listable: campaigns)).ids
+    TaskList.where(id: all_ids)
+  end
+
+  def all_tasks
+    all_ids = Task.where(taskable: self).or(Task.where(taskable: campaigns)).ids
+    Task.where(id: all_ids)
+  end
+
   def self.filter_options
     {
       "All" => nil,

@@ -18,6 +18,7 @@ class Task < ApplicationRecord
   scope :by_task_types, ->(slugs) {
     joins(:task_type).where(task_types: { slug: slugs })
   }
+  scope :meals, -> { by_task_types(['meals']) }
 
   enum :priority, {
     low: 0,
@@ -30,6 +31,10 @@ class Task < ApplicationRecord
   has_rich_text :instructions
 
   validates :name, presence: true
+
+  def start_on
+    start_at&.to_date
+  end
 
   def self.filter_options
     {

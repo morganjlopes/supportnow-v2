@@ -2,14 +2,18 @@ class Organizers::TasksController < Organizers::BaseController
   before_action :set_task, only: %i[ show edit update destroy ]
 
   def index
-    @tasks = Task.all
+    @date          = params[:date] ? Date.parse(params[:date]) : Date.today
+    @tasks         = _process_searchable_params(@workspace.all_tasks)
+    @tasks_by_date = @tasks.group_by(&:start_on)
+    @pagy, @tasks  = pagy(@tasks)
   end
 
   def show
   end
 
   def new
-    @task = Task.new
+    @task_type = TaskType.find(params[:task_type]) if params[:task_type].present?
+    @task = Task.new(task_type: @task_type)
   end
 
   def edit

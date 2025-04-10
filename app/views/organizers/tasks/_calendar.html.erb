@@ -1,0 +1,24 @@
+
+<div id="calendar">
+  <h2 id="month">
+    <%= link_to "<", date: @date.prev_month %>
+    <%= @date.strftime("%B %Y") %>
+    <%= link_to ">", date: @date.next_month %>
+  </h2>
+  <%= calendar @date do |date| %>
+    <%= link_to new_organizers_workspace_task_path(@workspace, date: date, task_type: params[:scope]), class: 'btn btn-sm btn-light float-end display-on-hover' do %> 
+      <%= icon('add', '') %>
+    <% end %>
+
+    <%= date.day %>
+    
+    <% if @tasks_by_date[date] %>
+      <ul>
+        <% @tasks_by_date[date].each do |task| %>
+          <li><%= link_to task.name, organizers_workspace_task_path(@workspace, task) %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+  <% end %>
+</div>
