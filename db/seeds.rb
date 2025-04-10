@@ -355,6 +355,15 @@ Campaign.create([
   { name: 'SupportNow Beneficiaries', visibility: 'public', created_by: User.second },
 ])
 
+User.all.each do |user|
+  user.reminders.create([
+    { name: 'Check on Progress',  remindable: Campaign.first, remind_at: 1.week.from_now },
+    { name: "Mom's Birthday",     remindable: user,           remind_at: 1.week.from_now },
+    { name: "Dad's Birthday",     remindable: user,           remind_at: 12.weeks.from_now },
+    { name: "Grandma's Passing",  remindable: user,           remind_at: 30.weeks.from_now, description: 'Check on dad.' },
+  ])
+end
+
 puts "====================="
 puts "Users Count: #{User.count}"
 puts "Chats Count: #{Chat.count}"

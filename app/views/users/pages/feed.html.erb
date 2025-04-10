@@ -25,9 +25,11 @@
       <%= icon('reminders', 'me-1') %>
       Reminders
     </h3>
-    
+
     <% current_user.reminders.each do |reminder| %>
       <%= reminder.name %> <%= humanize_date(reminder.remind_at) %><br>
     <% end %>
+
+    <%= render 'public/reminders/modal_form', reminder: current_user.reminders.new(name: ""), btn_classes: 'btn btn-outline-primary' %>
   </div>
 </div>

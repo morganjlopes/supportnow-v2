@@ -12,6 +12,9 @@ class Task < ApplicationRecord
   belongs_to :created_by,   optional: true, class_name: 'User'
   belongs_to :completed_by, optional: true, class_name: 'User'
 
+  has_many :reactions, as: :reactable, dependent: :destroy
+  has_many :reminders, as: :remindable, dependent: :destroy
+
   enum :priority, {
     low: 0,
     medium: 1,

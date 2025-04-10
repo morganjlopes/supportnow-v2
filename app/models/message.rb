@@ -11,7 +11,8 @@ class Message < ApplicationRecord
 
   has_rich_text :content
   
-  has_many :reactions, as: :reactable, dependent: :destroy
+  has_many :reactions, as: :reactable,  dependent: :destroy
+  has_many :reminders, as: :remindable, dependent: :destroy
 
   enum :status, {
     draft:      0,
