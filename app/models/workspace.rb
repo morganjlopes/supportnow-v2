@@ -28,6 +28,7 @@ class Workspace < ApplicationRecord
   validates :name, presence: true, uniqueness: true
 
   before_save :_ensure_template_groups
+  before_save :_ensure_task_lists
 
   def users
     UserParticipation.where(participatable: campaigns).map(&:user)
@@ -48,6 +49,13 @@ class Workspace < ApplicationRecord
         groups.new(name: template.name, description: template.description)
       end
     end
+  end
+
+  def _ensure_task_lists
+    return unless task_lists.count == 0
+
+    task_lists.new(name: 'Public Tasks', description: 'A default place to add tasks for public support.')
+    task_lists.new(name: 'Private Tasks', description: 'A place to add internal tasks, to keep them seperate from public tasks.')
   end
 
 end

@@ -1,3 +1,6 @@
+<% tasks = @campaign.public_tasks %>
+<% tasks = @campaign.public_tasks.by_task_types(section.scopes) if section.scopes.present? %>
+
 <section class='my-4'>
   <div class='card'>
     <div class='card-header'>
@@ -9,12 +12,16 @@
       <%= link_to '#', class: 'btn btn-light' do %>
         <%= icon('layout-list') %>
       <% end %>
+
+      <%= link_to '#', class: 'btn btn-light' do %>
+        <%= icon('layout-calendar') %>
+      <% end %>
     </div>
 
     <div class='card-body'>
-      <%= @campaign.public_tasks.count %> tasks available<br>
+      <%= tasks.count %> tasks available<br>
       
-      <% @campaign.public_tasks.each do |task| %>
+      <% tasks.each do |task| %>
         <%= task.name %><br>
       <% end %>
     </div>

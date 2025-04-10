@@ -15,6 +15,10 @@ class Task < ApplicationRecord
   has_many :reactions, as: :reactable, dependent: :destroy
   has_many :reminders, as: :remindable, dependent: :destroy
 
+  scope :by_task_types, ->(slugs) {
+    joins(:task_type).where(task_types: { slug: slugs })
+  }
+
   enum :priority, {
     low: 0,
     medium: 1,

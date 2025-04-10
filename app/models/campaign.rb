@@ -30,7 +30,7 @@ class Campaign < ApplicationRecord
   has_many :capabilities,         through: :context_capabilities
   has_many :topics,               through: :context_topics
   has_many :users,                through: :user_participations
-  has_many :tasks,                through: :task_lists
+  has_many :tasks, -> { joins(:task_type).order('task_types.position ASC') }, through: :task_lists
 
   accepts_nested_attributes_for :subordinates, allow_destroy: true
 
@@ -65,8 +65,9 @@ class Campaign < ApplicationRecord
   before_save       :_ensure_description
 
   def public_tasks
-    tasks +
-    workspace.tasks
+    public_ids = tasks.ids + workspace.tasks.ids
+
+    Task.where(id: public_ids)
   end
 
   def is_template?
@@ -192,7 +193,8 @@ class Campaign < ApplicationRecord
         section_type: :volunteer,
         section_size: :large,
         position:      8,
-        created_by_id: created_by.id
+        created_by_id: created_by.id,
+        scopes:       ['meals']
       },
       {
         name:         "Lend a Hand",

@@ -355,6 +355,25 @@ Campaign.create([
   { name: 'SupportNow Beneficiaries', visibility: 'public', created_by: User.second },
 ])
 
+Campaign.all.each do |campaign|
+  task_list = campaign.task_lists.create(
+    name: "Specific Tasks for #{campaign.name}",
+  )
+
+  TaskType.all.each do |task_type|
+    (1..3).to_a.sample.times do 
+      task_list.tasks.create(
+        taskable:    campaign,
+        task_list:   task_list,
+        task_type:   task_type,
+        name:        "#{task_type.name}",
+        description: "This is a description for #{task_type.name}",
+        created_by:  User.first,
+      )
+    end
+  end
+end
+
 User.all.each do |user|
   user.reminders.create([
     { name: 'Check on Progress',  remindable: Campaign.first, remind_at: 1.week.from_now },
@@ -377,4 +396,6 @@ puts "Workspace Count: #{Workspace.count}"
 puts "Campaigns Count: #{Campaign.count}"
 puts "Groups Count: #{Group.count}"
 puts "Pathways Count: #{Pathway.count}"
+puts "Tasks Count: #{Task.count}"
+puts "Task Lists Count: #{TaskList.count}"
 puts "====================="
