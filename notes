@@ -14,6 +14,7 @@
   add_index :campaigns, [:workspace_id, :slug], unique: true
 - for templates like 'tasklists' (what to do when someone dies)... we may want to allow sponsors to create them
 - allow browsing and 'new' from templates (tasklists, campaigns, taskoffers etc)
+- task action on reminders (complete, snoose, dismiss)
 - task schedules
 
 # DOCS

@@ -49,6 +49,8 @@ Rails.application.routes.draw do
       resources :task_lists
       resources :task_offers
       resources :tasks
+      resources :posts
+      resources :users
     end
   end
 

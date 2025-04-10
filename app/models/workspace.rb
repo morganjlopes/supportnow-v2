@@ -21,6 +21,7 @@ class Workspace < ApplicationRecord
   has_many :topics,               through: :context_topics
   has_many :tasks,                through: :task_lists
   has_many :campaigns
+  has_many :posts
   has_many :groups
 
   has_rich_text :description

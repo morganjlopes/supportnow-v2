@@ -21,6 +21,8 @@ en:
     sign-out: 'fa-light fa-person-walking-dashed-line-arrow-right'
     dark-mode: 'fa-light fa-moon-stars'
     light-mode: 'fa-light fa-sun-bright'
+    supporters: 'fa-light fa-hand-holding-heart'
+    organizers: 'fa-light fa-screwdriver-wrench'
     feed: 'fa-light fa-rss'
     search: 'fa-light fa-search'
     filter: 'fa-light fa-filter'

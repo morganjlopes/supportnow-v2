@@ -26,8 +26,20 @@
               </li>
 
               <li class="nav-item w-100">
+                <%= link_to organizers_workspace_posts_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/posts'}" do %>
+                  <%= icon('posts', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Posts</span>
+                <% end %>
+              </li>
+
+              <li class="nav-item w-100">
                 <%= link_to organizers_workspace_groups_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/groups'}" do %>
                   <%= icon('groups', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Groups</span>
+                <% end %>
+              </li>
+
+              <li class="nav-item w-100">
+                <%= link_to "#", class: "nav-link d-block #{'active' if params[:controller] == 'organizers/donations'}" do %>
+                  <%= icon('donations', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Donations</span>
                 <% end %>
               </li>
 
@@ -42,7 +54,33 @@
                   <%= icon('meals', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Meals</span>
                 <% end %>
               </li>
+
+              <li class="nav-item w-100">
+                <%= link_to organizers_workspace_users_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/users' && params[:scope] != 'organizers'}" do %>
+                  <%= icon('supporters', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Supporters</span>
+                <% end %>
+              </li>
+
+              <li class="nav-item w-100">
+                <%= link_to organizers_workspace_users_path(@workspace, scope: :organizers), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/users' && params[:scope] == 'organizers'}" do %>
+                  <%= icon('organizers', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Organizers</span>
+                <% end %>
+              </li>
+
+              <li class="nav-item w-100">
+                <%= link_to "#", class: "nav-link d-block #{'active' if params[:controller] == 'organizers'}" do %>
+                  <%= icon('faqs', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Faqs</span>
+                <% end %>
+              </li>
+
+              <li class="nav-item w-100 mt-3">
+                <%= link_to 'Public View', "#", class: 'btn btn-outline-primary w-100' %>
+              </li>
+              <li class="nav-item w-100 mt-2">
+                <%= link_to 'Edit', "#", class: 'btn btn-outline-secondary w-100' %>
+              </li>
             </ul>
+
           </div>
         </div>
         <div class="col py-3">
