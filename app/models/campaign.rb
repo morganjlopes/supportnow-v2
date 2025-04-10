@@ -14,7 +14,6 @@ class Campaign < ApplicationRecord
   belongs_to :template_campaign, class_name: 'Campaign', optional: true
   belongs_to :created_by,        class_name: 'User'
 
-  has_many :sections, -> { order(:position) }, class_name: 'CampaignSection', dependent: :destroy
   has_many :templated_campaigns,  class_name: 'Campaign', foreign_key: :template_campaign_id
   has_many :context_locations,    as: :context,        dependent: :destroy
   has_many :context_capabilities, as: :context,        dependent: :destroy
@@ -30,7 +29,8 @@ class Campaign < ApplicationRecord
   has_many :capabilities,         through: :context_capabilities
   has_many :topics,               through: :context_topics
   has_many :users,                through: :user_participations
-  has_many :tasks, -> { joins(:task_type).order('task_types.position ASC') }, through: :task_lists
+  has_many :sections, -> { order(:position) }, class_name: 'CampaignSection', dependent: :destroy
+  has_many :tasks,    -> { joins(:task_type).order('task_types.position ASC') }, through: :task_lists
 
   accepts_nested_attributes_for :subordinates, allow_destroy: true
 

@@ -6,7 +6,7 @@ class Pathway < ApplicationRecord
   audited
 
   has_many :pathway_steps, dependent: :destroy
-  has_many :pathway_runs, dependent: :destroy
+  has_many :pathway_runs,  dependent: :destroy
 
   accepts_nested_attributes_for :pathway_steps, allow_destroy: true
 

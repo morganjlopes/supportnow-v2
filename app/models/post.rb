@@ -12,7 +12,7 @@ class Post < ApplicationRecord
 
   has_many :context_topics, as: :context,   dependent: :destroy
   has_many :reactions,      as: :reactable, dependent: :destroy
-  has_many :topics,       through: :context_topics
+  has_many :topics,         through: :context_topics
   has_many :ai_suggestions, -> { order(created_at: :desc) }, as: :suggestable, dependent: :destroy
 
   has_rich_text :content

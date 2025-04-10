@@ -12,7 +12,7 @@ class Group < ApplicationRecord
   belongs_to :workspace, optional: true
 
   has_many :user_participations, as: :participatable, dependent: :destroy
-  has_many :users, through: :user_participations
+  has_many :users,               through: :user_participations
 
   enum :group_type, {
     default: 0,

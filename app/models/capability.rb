@@ -13,8 +13,8 @@ class Capability < ApplicationRecord
   audited
 
   has_many :context_capacilities, as: :context, dependent: :destroy
-  has_many :workspaces, through: :context_capacilities
-  has_many :entities,   through: :context_locations
+  has_many :workspaces,           through: :context_capacilities
+  has_many :entities,             through: :context_locations
 
   has_rich_text :description
 

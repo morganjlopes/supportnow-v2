@@ -10,10 +10,10 @@ class Chat < ApplicationRecord
   belongs_to :chattable, polymorphic: true, optional: true
   belongs_to :created_by, class_name: 'User', optional: true
 
-  has_many :messages, as: :messageable, dependent: :destroy
-  has_many :reactions, through: :messages
+  has_many :messages,            as: :messageable, dependent: :destroy
   has_many :user_participations, as: :participatable, dependent: :destroy
-  has_many :users, through: :user_participations
+  has_many :reactions,           through: :messages
+  has_many :users,               through: :user_participations
 
   accepts_nested_attributes_for :messages
   

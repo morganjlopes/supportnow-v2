@@ -8,8 +8,8 @@ class Location < ApplicationRecord
   audited
 
   has_many :context_locations, as: :context, dependent: :destroy
-  has_many :workspaces, through: :context_locations, source: :context, source_type: 'Workspace'
-  has_many :entities,   through: :context_locations, source: :context, source_type: 'Entity'
+  has_many :workspaces,        through: :context_locations, source: :context, source_type: 'Workspace'
+  has_many :entities,          through: :context_locations, source: :context, source_type: 'Entity'
   
   has_rich_text :description
 

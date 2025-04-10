@@ -6,22 +6,22 @@ class Workspace < ApplicationRecord
   audited
   visitable :ahoy_visit
 
-  belongs_to :created_by, class_name: 'User', optional: true
-  belongs_to :beneficiary, class_name: 'User', optional: true
-  belongs_to :archived_by, class_name: 'User', optional: true
+  belongs_to :created_by,   class_name: 'User',      optional: true
+  belongs_to :beneficiary,  class_name: 'User',      optional: true
+  belongs_to :archived_by,  class_name: 'User',      optional: true
   belongs_to :duplicate_of, class_name: 'Workspace', optional: true
 
-  has_many :context_locations,    as: :context, dependent: :destroy
-  has_many :context_capabilities, as: :context, dependent: :destroy
-  has_many :context_topics,       as: :context, dependent: :destroy
-  has_many :locations,    through: :context_locations
-  has_many :capabilities, through: :context_capabilities
-  has_many :topics,       through: :context_topics
+  has_many :context_locations,    as: :context,    dependent: :destroy
+  has_many :context_capabilities, as: :context,    dependent: :destroy
+  has_many :context_topics,       as: :context,    dependent: :destroy
+  has_many :task_lists,           as: :listable,   dependent: :destroy
+  has_many :reminders,            as: :remindable, dependent: :destroy
+  has_many :locations,            through: :context_locations
+  has_many :capabilities,         through: :context_capabilities
+  has_many :topics,               through: :context_topics
+  has_many :tasks,                through: :task_lists
   has_many :campaigns
   has_many :groups
-  has_many :task_lists, as: :listable, dependent: :destroy
-  has_many :tasks, through: :task_lists
-  has_many :reminders, as: :remindable, dependent: :destroy
 
   has_rich_text :description
 

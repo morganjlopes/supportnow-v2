@@ -7,7 +7,7 @@ class TaskList < ApplicationRecord
 
   audited
 
-  belongs_to :listable, polymorphic: true,    optional: true
+  belongs_to :listable,   polymorphic: true,    optional: true
   belongs_to :created_by, class_name: 'User', optional: true
 
   has_many :tasks, dependent: :destroy

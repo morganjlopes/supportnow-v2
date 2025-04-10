@@ -11,9 +11,9 @@ class Entity < ApplicationRecord
   has_many :context_capabilities, as: :context,    dependent: :destroy
   has_many :context_topics,       as: :context,    dependent: :destroy
   has_many :social_profiles,      as: :profilable, dependent: :destroy
-  has_many :locations,    through: :context_locations
-  has_many :capabilities, through: :context_capabilities
-  has_many :topics,       through: :context_topics
+  has_many :locations,            through: :context_locations
+  has_many :capabilities,         through: :context_capabilities
+  has_many :topics,               through: :context_topics
 
   has_rich_text :description
 
