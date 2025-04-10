@@ -21,6 +21,7 @@ class User < ApplicationRecord
   has_one  :admin_chat,           class_name: "Chat", as: :chattable, dependent: :destroy
   has_many :chats, through: :user_participations, source: :participatable, source_type: "Chat"
   has_many :task_offers
+  has_many :reminders
 
   accepts_nested_attributes_for :mailing_address
 

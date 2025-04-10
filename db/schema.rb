@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_08_024804) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_10_011058) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -430,6 +430,24 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_08_024804) do
     t.index ["user_id"], name: "index_reactions_on_user_id"
   end
 
+  create_table "reminders", force: :cascade do |t|
+    t.string "remindable_type", null: false
+    t.bigint "remindable_id", null: false
+    t.bigint "user_id", null: false
+    t.string "name"
+    t.datetime "remind_at"
+    t.datetime "sent_at"
+    t.datetime "completed_at"
+    t.datetime "dismissed_at"
+    t.datetime "snoozed_at"
+    t.string "slug"
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["remindable_type", "remindable_id"], name: "index_reminders_on_remindable"
+    t.index ["user_id"], name: "index_reminders_on_user_id"
+  end
+
   create_table "settings", force: :cascade do |t|
     t.string "var", null: false
     t.text "value"
@@ -645,6 +663,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_08_024804) do
   add_foreign_key "pathway_steps", "pathways"
   add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "reactions", "users"
+  add_foreign_key "reminders", "users"
   add_foreign_key "task_lists", "task_lists", column: "parent_id"
   add_foreign_key "task_lists", "users", column: "created_by_id"
   add_foreign_key "task_offers", "task_types"

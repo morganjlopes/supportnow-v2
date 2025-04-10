@@ -5,4 +5,11 @@ class ApplicationRecord < ActiveRecord::Base
 
   scope :contains, -> (q) { where("name iLIKE ?", "%#{q}%") }
   scope :recent, -> { where('created_at > ?', 1.month.ago) }
+
+  def self.filter_options
+    {
+      'All' => 'all',
+      'Recent' => 'recent',
+    }
+  end
 end

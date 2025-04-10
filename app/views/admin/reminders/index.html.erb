@@ -1,0 +1,4 @@
+<% content_for :title, "Reminders" %>
+
+<%= render 'admin/shared/index_menu', item_name: 'Reminder', filter_options: Reminder.filter_options %>
+<%= render 'admin/reminders/table', reminders: @reminders %>

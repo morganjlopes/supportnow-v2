@@ -21,6 +21,7 @@ class Workspace < ApplicationRecord
   has_many :groups
   has_many :task_lists, as: :listable, dependent: :destroy
   has_many :tasks, through: :task_lists
+  has_many :reminders, as: :remindable, dependent: :destroy
 
   has_rich_text :description
 

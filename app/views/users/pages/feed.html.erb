@@ -16,3 +16,18 @@
     </li>
   </ul>
 </div>
+
+<div class='row'>
+  <div class='col-sm-8'>
+  </div>
+  <div class='col-sm-4'>
+    <h3>
+      <%= icon('reminders', 'me-1') %>
+      Reminders
+    </h3>
+    
+    <% current_user.reminders.each do |reminder| %>
+      <%= reminder.name %> <%= humanize_date(reminder.remind_at) %><br>
+    <% end %>
+  </div>
+</div>

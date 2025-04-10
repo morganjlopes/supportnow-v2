@@ -12,11 +12,118 @@
   add_index :campaigns, :uuid, unique: true
   add_index :campaigns, :slug
   add_index :campaigns, [:workspace_id, :slug], unique: true
+- for templates like 'tasklists' (what to do when someone dies)... we may want to allow sponsors to create them
+- allow browsing and 'new' from templates (tasklists, campaigns, taskoffers etc)
+- task schedules
 
 # DOCS
 - keyboard shortcuts
 
+rails g scaffold Reminder remindable:references{polymorphic} user:references name:string remind_at:datetime sent_at:datetime completed_at:datetime dismissed_at:datetime snoozed_at:datetime slug uuid:uuid
+Reminder
+remindable:references{polymorphic}
+user:references
+name
+remind_at:datetime
+sent_at:datetime
+completed_at:datetime
+dismissed_at:datetime
+snoozed_at:datetime
 
+create_table "reminders", force: :cascade do |t|
+  t.string "name"
+  t.datetime "scheduled_at"
+  t.datetime "sent_at"
+  t.string "remindable_type", null: false
+  t.bigint "remindable_id", null: false
+  t.bigint "user_id", null: false
+  t.datetime "created_at", null: false
+  t.datetime "updated_at", null: false
+  t.index ["remindable_type", "remindable_id"], name: "index_reminders_on_remindable"
+  t.index ["user_id"], name: "index_reminders_on_user_id"
+
+RecurringSchedule
+attached_to:references{polymorphic} (workspace, campaign, user)
+recurrable_type:string (task, reminder, donation)
+user:references
+name
+description
+frequency:integer (daily, weekly, monthly, yearly)
+days_of_week:integer (1-7)
+days_of_month:integer (1-31)
+date_of_year:date (11/11)
+start_at:datetime
+end_at:datetime
+timezone:string
+last_generated_at:datetime
+
+======
+
+
+rails g scaffold TaskList listable:references{polymorphic} name:string slug:string uuid:uuid created_by:references
+x - TaskList
+# is template if listable_id is empty
+listable:references{polymorphic} (workspace, campaign, entity, user)
+name
+slug
+uuid:uuid
+created_by
+
+rails g scaffold Task taskable:references{polymorphic} task_type:references task_list:references visibility:integer name:string description:text instructions:text slug:string start_at:datetime end_at:datetime completed_at:datetime position:integer priority:integer enable_autoaccept:boolean enable_multiple_users:boolean autoaccept_users_limit:integer financial_goal_in_dollars:decimal uuid:uuid created_by:references completed_by:references timezone:string
+x - Task
+# is template if taskable_id is empty
+task_type:references
+task_list:references
+visibility:integer
+name
+description
+instructions
+slug
+start_at:datetime
+end_at:datetime
+completed_at:datetime
+position:integer
+priority:integer
+enable_autoaccept:boolean
+enable_multiple_users:boolean
+autoaccept_users_limit:integer
+financial_goal_in_dollars:decimal
+uuid:uuid
+created_by:references
+completed_by:references
+timezone:string
+
+rails g scaffold TaskOffer offerable:references{polymorphic} user:references task:references task_type:references accepted_by:references name:string description:text status:integer available_days:integer available_times:integer available_dates:text accepted_at:datetime rejected_at:datetime slug:string uuid:uuid
+x- TaskOffer
+offerable:references{polymorphic} (workspace, campaign)
+user:references
+task:references
+task_type:references
+accepted_by:references
+name
+description
+status:integer (new, accepted, rejected)
+available_days:integer
+available_times:integer
+available_dates:text
+accepted_at:datetime
+rejected_at:datetime
+slug
+uuid:uuid
+
+rails 
+TaskSchedule
+task_list:references
+task_type:references 
+name
+frequency:integer (daily, weekly, monthly, yearly)
+days_of_week:integer (1-7)
+days_of_month:integer (1-31)
+date_of_year:date (11/11)
+start_at:datetime
+end_at:datetime
+timezone:string
+last_generated_at:datetime
 
 =====
 

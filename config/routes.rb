@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   namespace :users, path: '' do
     resources :chats
     resources :messages, only: [:create, :destroy]
+    resources :reminders
     
     get 'feed', to: 'pages#feed'
   end
@@ -38,6 +39,7 @@ Rails.application.routes.draw do
     resources :pathways
     resources :pathway_steps, except: [:index]
     resources :pathway_runs
+    resources :reminders
   end
 
   namespace :organizers do
@@ -58,6 +60,7 @@ Rails.application.routes.draw do
     resources :user_participations, only: [:new, :destroy], path: 'subscribe'
     resources :pathway_runs,        path: 'runs'
     resources :task_offers
+    resources :reminders, except: [:index]
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

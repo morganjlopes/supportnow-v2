@@ -15,6 +15,7 @@ en:
     send: 'fa-light fa-paper-plane'
     phone: 'fa-light fa-phone'
     visitors: 'fa-light fa-users'
+    reminders: 'fa-light fa-alarm-clock'
     flowers: 'fa-light fa-flower-tulip'
     private: 'fa-light fa-lock'
     sign-out: 'fa-light fa-person-walking-dashed-line-arrow-right'

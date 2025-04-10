@@ -25,6 +25,7 @@ class Campaign < ApplicationRecord
   has_many :ai_suggestions,       as: :suggestable,    dependent: :destroy
   has_many :task_offers,          as: :offerable,      dependent: :destroy
   has_many :task_lists,           as: :listable,       dependent: :destroy
+  has_many :reminders,            as: :remindable, dependent: :destroy
   has_many :locations,            through: :context_locations
   has_many :capabilities,         through: :context_capabilities
   has_many :topics,               through: :context_topics

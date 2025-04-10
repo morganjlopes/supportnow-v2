@@ -1,0 +1,38 @@
+
+<%= simple_form_for(reminder) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <%= f.input :remindable_type %>
+    <%= f.input :remindable_id %>
+    
+    <div class='field field-float'>
+      <%= f.input :name, input_html: { class: 'form-control' }, label: 'What should you be reminded about?' %>
+    </div>
+
+    <div class='field trix-inset-editor'>
+      <%= f.rich_text_area :description, input_html: { class: 'form-control' } %>
+    </div>
+    
+    <div class='field'>
+      <%= f.label :remind_at, 'When should we remind you?', class: 'd-block mb-2' %>
+      <div class="btn-group" role="group" aria-label="Remind At">
+        <% options = {
+          "Tomorrow" => 1.day.from_now.beginning_of_day,
+          "Next Week" => 1.week.from_now.beginning_of_day,
+          "Two Weeks" => 2.weeks.from_now.beginning_of_day,
+        } %>
+
+        <% options.each_with_index do |(label, value), i| %>
+          <%= radio_button_tag 'reminder[remind_at]', value, i.zero?, id: "remind_at_#{i}", class: 'btn-check' %>
+          <%= label_tag "remind_at_#{i}", label, class: 'btn btn-outline-primary px-4' %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit, class: 'btn btn-primary' %>
+  </div>
+<% end %>

@@ -1,3 +1,5 @@
+<%= render 'public/reminders/modal_form', reminder: @campaign.reminders.new(name: "Check in on '#{@campaign.name}'"), btn_classes: 'btn btn-outline-primary btn-sm' %>
+
 <section class='my-4'>
   <%= section.campaign.description %>
   <div class='mt-3'>

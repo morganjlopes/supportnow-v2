@@ -1,0 +1,24 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>User</th>
+      <th>Remindable</th>
+      <th>Remind At</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% reminders.each do |reminder| %>
+      <tr>
+        <td><%= reminder.name %></td>
+        <td><%= reminder.user.name %></td>
+        <td><%= reminder.remindable_type %></td>
+        <td><%= reminder.remind_at %></td>
+        <td class='text-end'>
+          <%= render 'admin/reminders/actions', reminder: reminder %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
