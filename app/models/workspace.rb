@@ -20,6 +20,7 @@ class Workspace < ApplicationRecord
   has_many :campaigns
   has_many :groups
   has_many :task_lists, as: :listable, dependent: :destroy
+  has_many :tasks, through: :task_lists
 
   has_rich_text :description
 

@@ -5,11 +5,18 @@
         <%= icon('volunteer', 'me-1') %>
         <%= section.name.present? ? section.name : "Volunteer" %>
       </h3>
+
+      <%= link_to '#', class: 'btn btn-light' do %>
+        <%= icon('layout-list') %>
+      <% end %>
     </div>
 
     <div class='card-body'>
-      - recent update
-      - update photos
+      <%= @campaign.public_tasks.count %> tasks available<br>
+      
+      <% @campaign.public_tasks.each do |task| %>
+        <%= task.name %><br>
+      <% end %>
     </div>
 
     <div class='card-footer'>

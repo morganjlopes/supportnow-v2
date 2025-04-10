@@ -23,11 +23,13 @@ class Campaign < ApplicationRecord
   has_many :pathway_runs,         as: :pathable,       dependent: :destroy
   has_many :reactions,            as: :reactable,      dependent: :destroy
   has_many :ai_suggestions,       as: :suggestable,    dependent: :destroy
+  has_many :task_offers,          as: :offerable,      dependent: :destroy
+  has_many :task_lists,           as: :listable,       dependent: :destroy
   has_many :locations,            through: :context_locations
   has_many :capabilities,         through: :context_capabilities
   has_many :topics,               through: :context_topics
   has_many :users,                through: :user_participations
-  has_many :task_offers,          as: :offerable,       dependent: :destroy
+  has_many :tasks,                through: :task_lists
 
   accepts_nested_attributes_for :subordinates, allow_destroy: true
 
@@ -60,6 +62,11 @@ class Campaign < ApplicationRecord
   before_validation :_ensure_workspace
   before_save       :_ensure_sections
   before_save       :_ensure_description
+
+  def public_tasks
+    tasks +
+    workspace.tasks
+  end
 
   def is_template?
     workspace.nil?
