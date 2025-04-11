@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_10_050710) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_11_022323) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -270,6 +270,39 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_10_050710) do
     t.datetime "updated_at", null: false
     t.index ["context_type", "context_id"], name: "index_context_topics_on_context"
     t.index ["topic_id"], name: "index_context_topics_on_topic_id"
+  end
+
+  create_table "distributions", force: :cascade do |t|
+    t.bigint "created_by_id"
+    t.bigint "transfer_requested_by_id"
+    t.datetime "transfer_requested_at"
+    t.bigint "transferred_by_id"
+    t.bigint "transferred_to_id"
+    t.datetime "transferred_at"
+    t.integer "transferred_in_cents"
+    t.string "transferred_processor_id"
+    t.jsonb "transferred_response_json"
+    t.datetime "paid_out_at"
+    t.bigint "paid_out_by_id"
+    t.integer "paid_out_in_cents"
+    t.string "paid_out_processor_id"
+    t.jsonb "paid_out_response_json"
+    t.boolean "include_unsettled_donations", default: false
+    t.boolean "waive_unsettled_donations_fee", default: false
+    t.boolean "waive_additional_transfer_fee", default: false
+    t.integer "unsettled_donations_fee_in_cents"
+    t.integer "additional_transfer_fee_in_cents"
+    t.integer "total_fee_in_cents"
+    t.string "currency_code", default: "USD"
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }
+    t.string "slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_distributions_on_created_by_id"
+    t.index ["paid_out_by_id"], name: "index_distributions_on_paid_out_by_id"
+    t.index ["transfer_requested_by_id"], name: "index_distributions_on_transfer_requested_by_id"
+    t.index ["transferred_by_id"], name: "index_distributions_on_transferred_by_id"
+    t.index ["transferred_to_id"], name: "index_distributions_on_transferred_to_id"
   end
 
   create_table "entities", force: :cascade do |t|
@@ -680,6 +713,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_10_050710) do
   add_foreign_key "context_capabilities", "capabilities"
   add_foreign_key "context_locations", "locations"
   add_foreign_key "context_topics", "topics"
+  add_foreign_key "distributions", "users", column: "created_by_id"
+  add_foreign_key "distributions", "users", column: "paid_out_by_id"
+  add_foreign_key "distributions", "users", column: "transfer_requested_by_id"
+  add_foreign_key "distributions", "users", column: "transferred_by_id"
+  add_foreign_key "distributions", "users", column: "transferred_to_id"
   add_foreign_key "entities", "entities", column: "parent_id"
   add_foreign_key "groups", "users", column: "created_by_id"
   add_foreign_key "groups", "workspaces"

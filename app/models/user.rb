@@ -9,20 +9,25 @@ class User < ApplicationRecord
 
   belongs_to :mailing_address, class_name: "Address", optional: true
 
-  has_many :social_profiles,      as: :profilable, dependent: :destroy
-  has_many :reactions,            dependent: :destroy
-  has_many :messages,             dependent: :destroy
-  has_many :user_participations,  dependent: :destroy
-  has_many :pathway_runs,         dependent: :destroy
-  has_many :created_chats,        class_name: "Chat",      foreign_key: :created_by_id, dependent: :nullify
-  has_many :created_workspaces,   class_name: "Workspace", foreign_key: :created_by_id, dependent: :nullify
-  has_many :created_campaigns,    class_name: "Campaign",  foreign_key: :created_by_id, dependent: :nullify
-  has_many :accepted_task_offers, class_name: "TaskOffer", foreign_key: :accepted_by_id
-  has_one  :admin_chat,           class_name: "Chat", as: :chattable, dependent: :destroy
-  has_many :chats,                through: :user_participations, source: :participatable, source_type: "Chat"
+  has_many :social_profiles,           as: :profilable, dependent: :destroy
+  has_many :distributions,             as: :donatable,  dependent: :destroy
+  has_many :reactions,                 dependent: :destroy
+  has_many :messages,                  dependent: :destroy
+  has_many :user_participations,       dependent: :destroy
+  has_many :pathway_runs,              dependent: :destroy
+  has_many :recurring_schedules,       dependent: :destroy
+  has_one  :admin_chat,                class_name: "Chat",         as: :chattable, dependent: :destroy
+  has_many :created_chats,             class_name: "Chat",         foreign_key: :created_by_id, dependent: :nullify
+  has_many :created_workspaces,        class_name: "Workspace",    foreign_key: :created_by_id, dependent: :nullify
+  has_many :created_campaigns,         class_name: "Campaign",     foreign_key: :created_by_id, dependent: :nullify
+  has_many :accepted_task_offers,      class_name: "TaskOffer",    foreign_key: :accepted_by_id
+  has_many :received_distributions,    class_name: "Distribution", foreign_key: :transferred_to_id
+  has_many :created_distributions,     class_name: "Distribution", foreign_key: :created_by_id
+  has_many :transferred_distributions, class_name: "Distribution", foreign_key: :transferred_by_id
+  has_many :paid_out_distributions,    class_name: "Distribution", foreign_key: :paid_out_by_id
+  has_many :chats,                     through: :user_participations, source: :participatable, source_type: "Chat"
   has_many :task_offers
   has_many :reminders
-  has_many :recurring_schedules, dependent: :destroy
 
   accepts_nested_attributes_for :mailing_address
 

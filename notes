@@ -16,9 +16,99 @@
 - allow browsing and 'new' from templates (tasklists, campaigns, taskoffers etc)
 - task action on reminders (complete, snoose, dismiss)
 - task schedules
+- add reactions to "stuff" (tasks, etc)
+- change all 'in_dollars' to 'in_cents'
 
 # DOCS
 - keyboard shortcuts
+
+
+rails g scaffold Distribution created_by:references distributionable:references{polymorphic} name:string slug:string uuid:uuid visibility:integer is_priority:boolean base_processing_fee_percentage:decimal base_roundup_percentage:decimal base_donation_schedule_fee_percentage:decimal base_donation_schedule_fee_in_dollars:decimal base_donation_schedule_fee_type:integer default_donation_amount_in_dollars:decimal default_locale default_timezone currency_code status:integer archived_at:datetime archived_by:references
+rails g scaffold Distribution \
+  created_by:references \
+  transfer_requested_by:references \
+  transfer_requested_at:datetime \
+  transferred_at:datetime \
+  transferred_by:references \
+  transferred_to:references \
+  transferred_in_cents:integer \
+  transferred_processor_id:string \
+  transferred_response_json:jsonb \
+  paid_out_at:datetime \
+  paid_out_by:references \
+  paid_out_in_cents:integer \
+  paid_out_processor_id:string \
+  paid_out_response_json:jsonb \
+  paid_out_notes:text \
+  currency_code:string \
+  uuid:uuid \
+  slug:string \
+  include_unsettled_donations:boolean \
+  waive_unsettled_donations_fee:boolean \
+  waive_additional_transfer_fee:boolean \
+  unsettled_donations_fee_in_cents:integer \
+  additional_transfer_fee_in_cents:integer \
+  total_fee_in_cents:integer
+
+====
+
+
+DONATIONS
+transfer:references
+payment_method:references
+donatable:references{polymorphic} (workspace, campaign, user)
+user:references
+created_by:references
+source_schedule:references (if recurring)
+taskable:references{polymorphic} (task, task_type)
+comment:references (a message)
+
+intended_gift_in_cents:integer
+roundup_in_cents:integer
+actual_gift_in_cents:integer
+net_income_in_cents:integer
+currency_code
+
+public_processing_fees_in_cents:decimal
+actual_processing_fees_in_cents:decimal
+processing_fees_deducted_in_cents:decimal
+
+charged_in_cents:decimal
+charged_processor_response_json
+charged_at:datetime
+charge_processor_id
+
+payment_intent_processor_json
+payment_method_processor_json
+payment_method_processor_id
+payment_intent_processor_id
+processor_balance_transaction_json:jsonb
+
+deleted_at:datetime
+terms_accepted_at:datetime
+
+refunded_at:datetime
+refunded_by:references
+refunded_in_dollars:decimal
+refund_processor_response_json:jsonb
+refund_processor_id
+
+processor:integer (stripe)
+
+is_anonymous:boolean
+has_roundup:boolean
+
+dedicated_to:references
+
+uuid:uuid
+slug
+
+displayed_roundup_percentage:decimal
+
+donation_group:references
+gift_card:references
+===
+
 
 rails g scaffold Reminder remindable:references{polymorphic} user:references name:string remind_at:datetime sent_at:datetime completed_at:datetime dismissed_at:datetime snoozed_at:datetime slug uuid:uuid
 Reminder
@@ -43,20 +133,32 @@ create_table "reminders", force: :cascade do |t|
   t.index ["remindable_type", "remindable_id"], name: "index_reminders_on_remindable"
   t.index ["user_id"], name: "index_reminders_on_user_id"
 
+rails g scaffold RecurringSchedule scheduleable:references{polymorphic} scheduled_from:references{polymorphic} kind:string user:references created_by:references meta_data:jsonb frequency:integer days_of_week:integer days_of_month:integer date_of_year:date start_at:datetime end_at:datetime runs_count:integer runs_limit:integer last_run_at:datetime next_run_at:datetime timezone:string is_active:boolean uuid:uuid slug:string
 RecurringSchedule
-attached_to:references{polymorphic} (workspace, campaign, user)
-recurrable_type:string (task, reminder, donation)
+scheduleable:references{polymorphic} (workspace, campaign, user)
+scheduled_from:references{polymorphic}
+kind:string (task, reminder, donation)
 user:references
-name
-description
+created_by:references
+meta_data:jsonb
+
 frequency:integer (daily, weekly, monthly, yearly)
 days_of_week:integer (1-7)
 days_of_month:integer (1-31)
 date_of_year:date (11/11)
+
 start_at:datetime
 end_at:datetime
+runs_count:integer
+runs_limit:integer
+last_run_at:datetime
+next_run_at:datetime
 timezone:string
-last_generated_at:datetime
+is_active:boolean
+uuid:uuid
+slug:string
+
+
 
 ======
 

@@ -33,6 +33,10 @@ class Setting < RailsSettings::Base
     "Thank you.",
   ].map { |x| "<p>#{x}</p>" }.join("\n")
 
+  field :free_monthly_transfers_count,                type: :integer, default: 2
+  field :default_transfer_float_fee_percentage,       type: :decimal, default: 3.0
+  field :additional_monthly_transfers_fee_percentage, type: :integer, default: 2.0
+
   def self.default_message_user
     begin 
       User.find(default_message_user_id)

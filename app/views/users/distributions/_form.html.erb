@@ -1,0 +1,36 @@
+
+<%= simple_form_for(@distribution) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <%= f.association :created_by %>
+    <%= f.association :transfer_requested_by %>
+    <%= f.input :transfer_requested_at %>
+    <%= f.input :transferred_at %>
+    <%= f.association :transferred_by %>
+    <%= f.association :transferred_to %>
+    <%= f.input :transferred_in_cents %>
+    <%= f.input :transferred_processor_id %>
+    <%= f.input :transferred_response_json %>
+    <%= f.input :paid_out_at %>
+    <%= f.association :paid_out_by %>
+    <%= f.input :paid_out_in_cents %>
+    <%= f.input :paid_out_processor_id %>
+    <%= f.input :paid_out_response_json %>
+    <%= f.input :paid_out_notes %>
+    <%= f.input :currency_code %>
+    <%= f.input :uuid %>
+    <%= f.input :slug %>
+    <%= f.input :include_unsettled_donations %>
+    <%= f.input :waive_unsettled_donations_fee %>
+    <%= f.input :waive_additional_transfer_fee %>
+    <%= f.input :unsettled_donations_fee_in_cents %>
+    <%= f.input :additional_transfer_fee_in_cents %>
+    <%= f.input :total_fee_in_cents %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+<% end %>

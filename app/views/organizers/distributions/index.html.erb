@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Distributions" %>
+
+<h1>Distributions</h1>
+
+<div id="distributions">
+  <% @distributions.each do |distribution| %>
+    <%= render distribution %>
+    <p>
+      <%= link_to "Show this distribution", distribution %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New distribution", new_distribution_path %>

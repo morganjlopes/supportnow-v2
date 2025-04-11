@@ -1,0 +1,16 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Transfer To</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% distributions.each do |distribution| %>
+      <tr>
+        <td><%= distribution.transferred_to&.name %></td>
+        <td><%= link_to "Edit", edit_admin_distribution_path(distribution) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

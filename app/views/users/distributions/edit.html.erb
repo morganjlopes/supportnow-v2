@@ -1,0 +1,12 @@
+<% content_for :title, "Editing distribution" %>
+
+<h1>Editing distribution</h1>
+
+<%= render "form", distribution: @distribution %>
+
+<br>
+
+<div>
+  <%= link_to "Show this distribution", @distribution %> |
+  <%= link_to "Back to distributions", distributions_path %>
+</div>

@@ -23,6 +23,7 @@ en:
     light-mode: 'fa-light fa-sun-bright'
     supporters: 'fa-light fa-hand-holding-heart'
     organizers: 'fa-light fa-screwdriver-wrench'
+    distributions: 'fa-light fa-money-bill-transfer'
     feed: 'fa-light fa-rss'
     search: 'fa-light fa-search'
     filter: 'fa-light fa-filter'

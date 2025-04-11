@@ -15,6 +15,7 @@ Rails.application.routes.draw do
     resources :chats
     resources :messages, only: [:create, :destroy]
     resources :reminders
+    resources :distributions, only: [:index, :show]
     
     get 'feed', to: 'pages#feed'
   end
@@ -41,6 +42,7 @@ Rails.application.routes.draw do
     resources :pathway_steps, except: [:index]
     resources :pathway_runs
     resources :reminders
+    resources :distributions
   end
 
   namespace :organizers do
@@ -52,6 +54,7 @@ Rails.application.routes.draw do
       resources :tasks
       resources :posts
       resources :users
+      resources :distributions, only: [:index, :show]
     end
   end
 

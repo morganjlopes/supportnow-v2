@@ -122,6 +122,12 @@
                 <%= link_to admin_pathways_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/pathways'}" do %>
                   <%= icon('pathways', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Pathways</span>
                 <% end %>
+              </li>
+
+              <li class="nav-item w-100">
+                <%= link_to admin_distributions_path, class: "nav-link d-block #{'active' if params[:controller] == 'admin/distributions'}" do %>
+                  <%= icon('distributions', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Distributions</span>
+                <% end %>
               </li> 
             </ul>
           </div>

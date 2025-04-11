@@ -1,0 +1,53 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  created_by: one
+  transfer_requested_by: one
+  transfer_requested_at: 2025-04-10 16:23:23
+  transferred_at: 2025-04-10 16:23:23
+  transferred_by: one
+  transferred_to: one
+  transferred_in_cents: 1
+  transferred_processor_id: MyString
+  transferred_response_json: 
+  paid_out_at: 2025-04-10 16:23:23
+  paid_out_by: one
+  paid_out_in_cents: 1
+  paid_out_processor_id: MyString
+  paid_out_response_json: 
+  paid_out_notes: MyText
+  currency_code: MyString
+  uuid: 
+  slug: MyString
+  include_unsettled_donations: false
+  waive_unsettled_donations_fee: false
+  waive_additional_transfer_fee: false
+  unsettled_donations_fee_in_cents: 1
+  additional_transfer_fee_in_cents: 1
+  total_fee_in_cents: 1
+
+two:
+  created_by: two
+  transfer_requested_by: two
+  transfer_requested_at: 2025-04-10 16:23:23
+  transferred_at: 2025-04-10 16:23:23
+  transferred_by: two
+  transferred_to: two
+  transferred_in_cents: 1
+  transferred_processor_id: MyString
+  transferred_response_json: 
+  paid_out_at: 2025-04-10 16:23:23
+  paid_out_by: two
+  paid_out_in_cents: 1
+  paid_out_processor_id: MyString
+  paid_out_response_json: 
+  paid_out_notes: MyText
+  currency_code: MyString
+  uuid: 
+  slug: MyString
+  include_unsettled_donations: false
+  waive_unsettled_donations_fee: false
+  waive_additional_transfer_fee: false
+  unsettled_donations_fee_in_cents: 1
+  additional_transfer_fee_in_cents: 1
+  total_fee_in_cents: 1

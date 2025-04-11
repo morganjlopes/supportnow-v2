@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @distribution %>
+
+<div>
+  <%= link_to "Edit this distribution", edit_distribution_path(@distribution) %> |
+  <%= link_to "Back to distributions", distributions_path %>
+
+  <%= button_to "Destroy this distribution", @distribution, method: :delete %>
+</div>
