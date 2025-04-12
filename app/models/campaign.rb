@@ -13,8 +13,9 @@ class Campaign < ApplicationRecord
   belongs_to :duplicate_of,      class_name: 'Campaign', optional: true
   belongs_to :template_campaign, class_name: 'Campaign', optional: true
   belongs_to :created_by,        class_name: 'User'
-
+  
   has_many :templated_campaigns,  class_name: 'Campaign', foreign_key: :template_campaign_id
+  has_many :donations,            as: :donatable,      dependent: :destroy
   has_many :context_locations,    as: :context,        dependent: :destroy
   has_many :context_capabilities, as: :context,        dependent: :destroy
   has_many :context_topics,       as: :context,        dependent: :destroy
@@ -164,6 +165,7 @@ class Campaign < ApplicationRecord
         created_by_id: created_by.id
       },
       {
+        name:          "Donate",
         section_type:  :donations,
         section_size:  :large,
         is_pinned:     true,
@@ -206,6 +208,7 @@ class Campaign < ApplicationRecord
         created_by_id: created_by.id
       },
       {
+        name:          "Stay Updated",
         section_type:  :updates,
         section_size:  :large,
         is_pinned:     true,

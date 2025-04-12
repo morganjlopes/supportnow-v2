@@ -1,0 +1,90 @@
+class Public::DonationsController < ApplicationController
+  before_action :set_donation, only: %i[ show edit update destroy ]
+
+  def show
+  end
+
+  def new
+    @donation = Donation.new(
+      intended_gift_in_dollars: params[:intended_gift_in_dollars].to_i,
+    )
+  end
+
+  def edit
+  end
+
+  def create
+    @donation = Donation.new(donation_params)
+
+    respond_to do |format|
+      if @donation.save
+        format.html { redirect_to @donation, notice: "Donation was successfully created." }
+      else
+        format.html { render :new, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def update
+    respond_to do |format|
+      if @donation.update(donation_params)
+        format.html { redirect_to @donation, notice: "Donation was successfully updated." }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def destroy
+  end
+
+  private
+    def set_donation
+      @donation = Donation.find(params.expect(:id))
+    end
+
+    def donation_params
+      params.expect(donation: [
+        :distribution_id,
+        :donatable_id,
+        :donatable_type,
+        :user_id,
+        :source_schedule_id,
+        :taskable_id,
+        :taskable_type,
+        :comment_id,
+        :intended_gift_in_cents,
+        :roundup_in_cents,
+        :actual_gift_in_cents,
+        :net_income_in_cents,
+        :currency_code,
+        :public_processing_fees_in_cents,
+        :actual_processing_fees_in_cents,
+        :processing_fees_deducted_in_cents,
+        :charged_in_cents,
+        :charged_processor_response_json,
+        :charged_at,
+        :charge_processor_id,
+        :payment_method_processor_id,
+        :payment_intent_processor_id,
+        :balance_transaction_processor_id,
+        :payment_intent_processor_json,
+        :payment_method_processor_json,
+        :balance_transaction_processor_json,
+        :deleted_at,
+        :terms_accepted_at,
+        :refunded_at,
+        :refunded_by_id,
+        :refunded_in_cents,
+        :refund_processor_response_json,
+        :refund_processor_id,
+        :processor,
+        :is_anonymous,
+        :has_roundup,
+        :dedicated_to_id,
+        :uuid,
+        :slug, 
+        :displayed_roundup_percentage
+      ])
+    end
+end

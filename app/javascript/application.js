@@ -60,13 +60,44 @@ document.addEventListener('turbo:load', () => {
     });
   }
 
+  const intendedGiftInput = document.querySelector('#intended_gift_in_dollars');
+  if (intendedGiftInput) {
+    intendedGiftInput.addEventListener('input', () => {
+      const dataInsertElements = document.querySelectorAll('.data-insert');
+      dataInsertElements.forEach(element => {
+        element.classList.remove('active');
+      });
+    });
+  }
+
+  // only allow numbers in intendedGiftInput and add commas where appropriate
+  if (intendedGiftInput) {
+    intendedGiftInput.addEventListener('change', (event) => {
+      const value = event.target.value.replace(/[^0-9]/g, ''); // Remove non-numeric characters
+      const formattedValue = value.replace(/\B(?=(\d{3})+(?!\d))/g, ','); // Add commas
+      event.target.value = formattedValue; // Set the formatted value back to the input
+      const dataInsertElements = document.querySelectorAll('.data-insert');
+      dataInsertElements.forEach(element => {
+        element.classList.remove('active');
+      });
+    });
+  }
+  
   // when a link with class 'data-insert' is clicked, insert data-content from the link into data-target
   document.querySelectorAll('.data-insert').forEach(link => {
     link.addEventListener('click', (event) => {
       event.preventDefault()
       const target = document.querySelector(link.getAttribute('data-target'));
       const content = link.getAttribute('data-content');
-      
+
+      link.classList.add('active');
+
+      link.parentElement.querySelectorAll('.data-insert').forEach(sibling => {
+        if (sibling !== link) {
+          sibling.classList.remove('active');
+        }
+      });
+
       if (target && content) {
         if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') {
           target.value = content;

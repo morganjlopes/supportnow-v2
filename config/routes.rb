@@ -11,11 +11,24 @@ Rails.application.routes.draw do
     # omniauth_callbacks: 'users/omniauth_callbacks'
   }
 
+  scope module: 'public' do
+    resources :reactions,           only: [:create]
+    resources :posts,               only: [:index, :show]
+    resources :entities,            only: [:index, :show]
+    resources :campaigns,           only: [:index, :show, :new, :create]
+    resources :user_participations, only: [:new, :destroy], path: 'subscribe'
+    resources :pathway_runs,        path: 'runs'
+    resources :task_offers
+    resources :reminders, except: [:index]
+    resources :donations, except: [:index]
+  end
+
   namespace :users, path: '' do
     resources :chats
     resources :messages, only: [:create, :destroy]
     resources :reminders
     resources :distributions, only: [:index, :show]
+    resources :donations,     only: [:index, :show]
     
     get 'feed', to: 'pages#feed'
   end
@@ -43,6 +56,7 @@ Rails.application.routes.draw do
     resources :pathway_runs
     resources :reminders
     resources :distributions
+    resources :donations, except: [:new, :create]
   end
 
   namespace :organizers do
@@ -55,18 +69,8 @@ Rails.application.routes.draw do
       resources :posts
       resources :users
       resources :distributions, only: [:index, :show]
+      resources :donations,     only: [:index, :show]
     end
-  end
-
-  scope module: 'public' do
-    resources :reactions,           only: [:create]
-    resources :posts,               only: [:index, :show]
-    resources :entities,            only: [:index, :show]
-    resources :campaigns,           only: [:index, :show, :new, :create]
-    resources :user_participations, only: [:new, :destroy], path: 'subscribe'
-    resources :pathway_runs,        path: 'runs'
-    resources :task_offers
-    resources :reminders, except: [:index]
   end
 
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)

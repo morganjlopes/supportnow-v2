@@ -5,6 +5,7 @@ $primary: #0030b9;
 :root {
   --color-primary: #0030b9;
   --color-tertiary: #188aec;
+  --color-dark: #1a1a1a;
   --bs-link-color: var(--color-tertiary);
   --bs-border-radius: 0.75rem;
   --input-border-radius: 6px;
@@ -69,14 +70,14 @@ trix-editor,
   }
 }
 
-.card-header,
-.card-footer {
-  padding: 1rem 1rem;
+.card-header {
+  border: 0px;
+  padding: 1.5rem 1.5rem 1rem;
   background-color: white;
 }
 
-.card-header {
-  border: 0px;
+.card-body {
+  padding: 1.5rem;
 }
 
 .card-title {
@@ -84,11 +85,14 @@ trix-editor,
 }
 
 .card-footer {
+  padding: 1rem 1.5rem;
+  overflow: hidden;
+  text-align: right;
+  border-top: 0px;
   .row .btn {
     padding: 14px 10px;
     width: 100%;
   }
-  overflow: hidden;
 }
 
 .choices[data-type*=select-one] .choices__inner {
@@ -505,4 +509,62 @@ $color-mode-type: data;
 #calendar ul {
   font-size: 11px;
   padding-left: 20px;
+}
+
+.btn-group.btn-group-rounded {
+  .btn {
+    border-top-right-radius: 500px!important;
+    border-top-left-radius: 500px!important;
+    border-bottom-right-radius: 500px!important;
+    border-bottom-left-radius: 500px!important;
+    padding: 0.5rem 1.5rem;
+    margin-right: 0.5rem;
+  }
+  .btn-check:checked+.btn,
+  :not(.btn-check)+.btn:active,
+  .btn:first-child:active,
+  .btn.active, .btn.show {
+    background-color: var(--color-dark);
+    border-color: var(--color-dark);
+    color: white;
+    i {
+      color: white!important;
+    }
+  }
+  .btn:last-child {
+    margin-right: 0px;
+  }
+}
+
+.input-currency-wrapper {
+  position: relative;
+  .input-currency-unit,
+  .input-currency-decimal,
+  .form-control {
+    font-size: 40px;
+    font-weight: 700;
+  }
+  .input-currency-unit {
+    position: absolute;
+    border: 0px;
+    top: 0px;
+    left: 1px;
+    font-size: 20px;
+    text-align: center;
+    padding: 11px;
+  }
+
+  .form-control {
+    padding-left: 80px!important;
+    padding-right: 80px!important;
+  }
+
+  .input-currency-decimal {
+    position: absolute;
+    padding: 9px 16px;
+    top: 0px;
+    right: 0px;
+    border: 0px;
+    background: transparent;
+  }
 }

@@ -85,6 +85,19 @@ en:
     child-care: 'fa-light fa-child'
     prayer: 'fa-light fa-praying-hands'
     other: 'fa-light fa-box-heart'
+  pinned_section:
+    donations:
+      description: 'Support with a donation or gift card.'
+      call_to_action: 'Donate'
+    volunteer:
+      description: 'Volunteer for errands, childcare, or other needs.'
+      call_to_action: 'Choose'
+    meals:
+      description: 'Provide a meal, groceries, or send funds for food.'
+      call_to_action: 'Choose'
+    updates:
+      description: 'Stay informed with the latest updates.'
+      call_to_action: 'Read'
   topics:
     accident:
       icon: 'fa-light fa-person-falling-burst'

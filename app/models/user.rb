@@ -9,6 +9,9 @@ class User < ApplicationRecord
 
   belongs_to :mailing_address, class_name: "Address", optional: true
 
+  has_many :donations
+  has_many :task_offers
+  has_many :reminders
   has_many :social_profiles,           as: :profilable, dependent: :destroy
   has_many :distributions,             as: :donatable,  dependent: :destroy
   has_many :reactions,                 dependent: :destroy
@@ -26,8 +29,6 @@ class User < ApplicationRecord
   has_many :transferred_distributions, class_name: "Distribution", foreign_key: :transferred_by_id
   has_many :paid_out_distributions,    class_name: "Distribution", foreign_key: :paid_out_by_id
   has_many :chats,                     through: :user_participations, source: :participatable, source_type: "Chat"
-  has_many :task_offers
-  has_many :reminders
 
   accepts_nested_attributes_for :mailing_address
 

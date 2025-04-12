@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_11_022323) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_11_025924) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -303,6 +303,57 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_11_022323) do
     t.index ["transfer_requested_by_id"], name: "index_distributions_on_transfer_requested_by_id"
     t.index ["transferred_by_id"], name: "index_distributions_on_transferred_by_id"
     t.index ["transferred_to_id"], name: "index_distributions_on_transferred_to_id"
+  end
+
+  create_table "donations", force: :cascade do |t|
+    t.string "donatable_type", null: false
+    t.bigint "donatable_id", null: false
+    t.string "taskable_type"
+    t.bigint "taskable_id"
+    t.bigint "user_id", null: false
+    t.bigint "distribution_id"
+    t.bigint "source_schedule_id"
+    t.bigint "comment_id"
+    t.bigint "dedicated_to_id"
+    t.string "currency_code"
+    t.integer "intended_gift_in_cents"
+    t.integer "roundup_in_cents"
+    t.integer "actual_gift_in_cents"
+    t.integer "net_income_in_cents"
+    t.integer "public_processing_fees_in_cents"
+    t.integer "actual_processing_fees_in_cents"
+    t.integer "processing_fees_deducted_in_cents"
+    t.integer "charged_in_cents"
+    t.datetime "charged_at"
+    t.string "charge_processor_id"
+    t.jsonb "charged_processor_response_json", default: {}
+    t.string "payment_method_processor_id"
+    t.jsonb "payment_method_processor_json", default: {}
+    t.string "payment_intent_processor_id"
+    t.jsonb "payment_intent_processor_json", default: {}
+    t.string "balance_transaction_processor_id"
+    t.jsonb "balance_transaction_processor_json", default: {}
+    t.datetime "refunded_at"
+    t.bigint "refunded_by_id"
+    t.integer "refunded_in_cents"
+    t.jsonb "refund_processor_response_json", default: {}
+    t.string "refund_processor_id"
+    t.integer "processor", default: 0
+    t.boolean "is_anonymous", default: false
+    t.boolean "has_roundup", default: true
+    t.decimal "displayed_roundup_percentage"
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }
+    t.string "slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["comment_id"], name: "index_donations_on_comment_id"
+    t.index ["dedicated_to_id"], name: "index_donations_on_dedicated_to_id"
+    t.index ["distribution_id"], name: "index_donations_on_distribution_id"
+    t.index ["donatable_type", "donatable_id"], name: "index_donations_on_donatable"
+    t.index ["refunded_by_id"], name: "index_donations_on_refunded_by_id"
+    t.index ["source_schedule_id"], name: "index_donations_on_source_schedule_id"
+    t.index ["taskable_type", "taskable_id"], name: "index_donations_on_taskable"
+    t.index ["user_id"], name: "index_donations_on_user_id"
   end
 
   create_table "entities", force: :cascade do |t|
@@ -718,6 +769,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_11_022323) do
   add_foreign_key "distributions", "users", column: "transfer_requested_by_id"
   add_foreign_key "distributions", "users", column: "transferred_by_id"
   add_foreign_key "distributions", "users", column: "transferred_to_id"
+  add_foreign_key "donations", "distributions"
+  add_foreign_key "donations", "messages", column: "comment_id"
+  add_foreign_key "donations", "recurring_schedules", column: "source_schedule_id"
+  add_foreign_key "donations", "users"
+  add_foreign_key "donations", "users", column: "dedicated_to_id"
+  add_foreign_key "donations", "users", column: "refunded_by_id"
   add_foreign_key "entities", "entities", column: "parent_id"
   add_foreign_key "groups", "users", column: "created_by_id"
   add_foreign_key "groups", "workspaces"

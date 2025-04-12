@@ -1,0 +1,10 @@
+<% content_for :title, "New donation" %>
+
+<div class='container w-md'>
+  <h1 class='text-center my-4'>
+    New Donation
+  </h1>
+  <%= render "form", donation: @donation %>
+
+  <p class='text-center mt-4 small mx-auto w-sm'>By continuing, you agree to our <%= link_to 'Terms of Service', '#' %> and <%= link_to 'Privacy Policy', '#' %>. Learn more about pricing and fees.</p>
+</div>

@@ -1,0 +1,50 @@
+
+<%= simple_form_for([:admin, @donation]) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <%= f.association :distribution %>
+    <%= f.association :donatable %>
+    <%= f.association :user %>
+    <%= f.association :source_schedule %>
+    <%= f.association :taskable %>
+    <%= f.association :comment %>
+    <%= f.input :intended_gift_in_cents %>
+    <%= f.input :roundup_in_cents %>
+    <%= f.input :actual_gift_in_cents %>
+    <%= f.input :net_income_in_cents %>
+    <%= f.input :currency_code %>
+    <%= f.input :public_processing_fees_in_cents %>
+    <%= f.input :actual_processing_fees_in_cents %>
+    <%= f.input :processing_fees_deducted_in_cents %>
+    <%= f.input :charged_in_cents %>
+    <%= f.input :charged_processor_response_json %>
+    <%= f.input :charged_at %>
+    <%= f.input :charge_processor_id %>
+    <%= f.input :payment_method_processor_id %>
+    <%= f.input :payment_intent_processor_id %>
+    <%= f.input :balance_transaction_processor_id %>
+    <%= f.input :payment_intent_processor_json %>
+    <%= f.input :payment_method_processor_json %>
+    <%= f.input :balance_transaction_processor_json %>
+    <%= f.input :deleted_at %>
+    <%= f.input :terms_accepted_at %>
+    <%= f.input :refunded_at %>
+    <%= f.association :refunded_by %>
+    <%= f.input :refunded_in_cents %>
+    <%= f.input :refund_processor_response_json %>
+    <%= f.input :refund_processor_id %>
+    <%= f.input :processor %>
+    <%= f.input :is_anonymous %>
+    <%= f.input :has_roundup %>
+    <%= f.association :dedicated_to %>
+    <%= f.input :uuid %>
+    <%= f.input :slug %>
+    <%= f.input :displayed_roundup_percentage %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+<% end %>

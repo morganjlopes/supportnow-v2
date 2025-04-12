@@ -54,59 +54,49 @@ rails g scaffold Distribution \
 
 
 DONATIONS
-transfer:references
-payment_method:references
-donatable:references{polymorphic} (workspace, campaign, user)
-user:references
-created_by:references
-source_schedule:references (if recurring)
-taskable:references{polymorphic} (task, task_type)
-comment:references (a message)
-
-intended_gift_in_cents:integer
-roundup_in_cents:integer
-actual_gift_in_cents:integer
-net_income_in_cents:integer
-currency_code
-
-public_processing_fees_in_cents:decimal
-actual_processing_fees_in_cents:decimal
-processing_fees_deducted_in_cents:decimal
-
-charged_in_cents:decimal
-charged_processor_response_json
-charged_at:datetime
-charge_processor_id
-
-payment_intent_processor_json
-payment_method_processor_json
-payment_method_processor_id
-payment_intent_processor_id
-processor_balance_transaction_json:jsonb
-
-deleted_at:datetime
-terms_accepted_at:datetime
-
-refunded_at:datetime
-refunded_by:references
-refunded_in_dollars:decimal
-refund_processor_response_json:jsonb
-refund_processor_id
-
-processor:integer (stripe)
-
-is_anonymous:boolean
-has_roundup:boolean
-
-dedicated_to:references
-
-uuid:uuid
-slug
-
-displayed_roundup_percentage:decimal
+rails g scaffold Donation \
+  distribution:references \
+  donatable:references{polymorphic} \
+  user:references \
+  source_schedule:references \
+  taskable:references{polymorphic} \
+  comment:references \
+  intended_gift_in_cents:integer \
+  roundup_in_cents:integer \
+  actual_gift_in_cents:integer \
+  net_income_in_cents:integer \
+  currency_code:string \
+  public_processing_fees_in_cents:integer \
+  actual_processing_fees_in_cents:integer \
+  processing_fees_deducted_in_cents:integer \
+  charged_in_cents:integer \
+  charged_processor_response_json:jsonb \
+  charged_at:datetime \
+  charge_processor_id:string \
+  payment_method_processor_id:string \
+  payment_intent_processor_id:string \
+  balance_transaction_processor_id:string \
+  payment_intent_processor_json:jsonb \
+  payment_method_processor_json:jsonb \
+  balance_transaction_processor_json:jsonb \
+  deleted_at:datetime \
+  terms_accepted_at:datetime \
+  refunded_at:datetime \
+  refunded_by:references \
+  refunded_in_cents:integer \
+  refund_processor_response_json:jsonb \
+  refund_processor_id:string \
+  processor:integer \
+  is_anonymous:boolean \
+  has_roundup:boolean \
+  dedicated_to:references \
+  uuid:uuid \
+  slug:string \
+  displayed_roundup_percentage:decimal
 
 donation_group:references
 gift_card:references
+payment_method:references
 ===
 
 

@@ -1,0 +1,8 @@
+<div class="input-group-lg input-currency-wrapper">
+  <span class="input-currency-unit d-block">
+    $
+    <div class='small'><%= currency_code %></div>
+  </span>
+  <input id='intended_gift_in_dollars' name='intended_gift_in_dollars' value='<%= params[:intended_gift_in_dollars] || Setting.default_donation_amount_in_dollars.ceil(0) %>' class="form-control text-end">
+  <span class="input-currency-decimal">.00</span>
+</div>

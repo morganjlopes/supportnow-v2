@@ -1,0 +1,85 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  distribution: one
+  donatable: one
+  donatable_type: Donatable
+  user: one
+  source_schedule: one
+  taskable: one
+  taskable_type: Taskable
+  comment: one
+  intended_gift_in_cents: 1
+  roundup_in_cents: 1
+  actual_gift_in_cents: 1
+  net_income_in_cents: 1
+  currency_code: MyString
+  public_processing_fees_in_cents: 1
+  actual_processing_fees_in_cents: 1
+  processing_fees_deducted_in_cents: 1
+  charged_in_cents: 1
+  charged_processor_response_json: 
+  charged_at: 2025-04-10 16:59:24
+  charge_processor_id: MyString
+  payment_method_processor_id: MyString
+  payment_intent_processor_id: MyString
+  balance_transaction_processor_id: MyString
+  payment_intent_processor_json: 
+  payment_method_processor_json: 
+  balance_transaction_processor_json: 
+  deleted_at: 2025-04-10 16:59:24
+  terms_accepted_at: 2025-04-10 16:59:24
+  refunded_at: 2025-04-10 16:59:24
+  refunded_by: one
+  refunded_in_cents: 1
+  refund_processor_response_json: 
+  refund_processor_id: MyString
+  processor: 1
+  is_anonymous: false
+  has_roundup: false
+  dedicated_to: one
+  uuid: 
+  slug: MyString
+  displayed_roundup_percentage: 9.99
+
+two:
+  distribution: two
+  donatable: two
+  donatable_type: Donatable
+  user: two
+  source_schedule: two
+  taskable: two
+  taskable_type: Taskable
+  comment: two
+  intended_gift_in_cents: 1
+  roundup_in_cents: 1
+  actual_gift_in_cents: 1
+  net_income_in_cents: 1
+  currency_code: MyString
+  public_processing_fees_in_cents: 1
+  actual_processing_fees_in_cents: 1
+  processing_fees_deducted_in_cents: 1
+  charged_in_cents: 1
+  charged_processor_response_json: 
+  charged_at: 2025-04-10 16:59:24
+  charge_processor_id: MyString
+  payment_method_processor_id: MyString
+  payment_intent_processor_id: MyString
+  balance_transaction_processor_id: MyString
+  payment_intent_processor_json: 
+  payment_method_processor_json: 
+  balance_transaction_processor_json: 
+  deleted_at: 2025-04-10 16:59:24
+  terms_accepted_at: 2025-04-10 16:59:24
+  refunded_at: 2025-04-10 16:59:24
+  refunded_by: two
+  refunded_in_cents: 1
+  refund_processor_response_json: 
+  refund_processor_id: MyString
+  processor: 1
+  is_anonymous: false
+  has_roundup: false
+  dedicated_to: two
+  uuid: 
+  slug: MyString
+  displayed_roundup_percentage: 9.99
