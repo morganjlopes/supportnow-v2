@@ -2,7 +2,8 @@ class Admin::TaskOffersController < Admin::BaseController
   before_action :set_task_offer, only: %i[ show edit update destroy ]
 
   def index
-    @task_offers = TaskOffer.all
+    @task_offers        = _process_searchable_params(@workspace.all_task_offers)
+    @pagy, @taofferssts = pagy(@task_offers)
   end
 
   def show

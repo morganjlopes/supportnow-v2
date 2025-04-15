@@ -2,7 +2,8 @@ class Organizers::GroupsController < Organizers::BaseController
   before_action :set_group, only: %i[ show edit update destroy ]
 
   def index
-    @groups = @workspace.groups.all
+    @groups        = _process_searchable_params(@workspace.groups.all)
+    @pagy, @groups = pagy(@groups)
   end
 
   def show

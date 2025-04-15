@@ -3,7 +3,8 @@ class Organizers::CampaignsController < Organizers::BaseController
   before_action :set_campaign, only: %i[ show edit update destroy ]
 
   def index
-    @campaigns = @workspace.campaigns.all
+    @campaigns        = _process_searchable_params(@workspace.campaigns.all)
+    @pagy, @campaigns = pagy(@campaigns)
   end
 
   def show

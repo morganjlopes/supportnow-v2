@@ -2,7 +2,8 @@ class Organizers::PostsController < Organizers::BaseController
   before_action :set_post, only: %i[ show edit update destroy ]
 
   def index
-    @posts = @workspace.posts
+    @posts        = _process_searchable_params(@workspace.posts)
+    @pagy, @posts = pagy(@posts)
   end
 
   def show
@@ -20,7 +21,7 @@ class Organizers::PostsController < Organizers::BaseController
 
     respond_to do |format|
       if @post.save
-        format.html { redirect_to [:organizers, @workspace, @post], notice: "post was successfully created." }
+        format.html { redirect_to edit_organizers_workspace_post_path(@workspace, @post), notice: "post was successfully created." }
       else
         format.html { render :new, status: :unprocessable_entity }
       end
@@ -30,7 +31,7 @@ class Organizers::PostsController < Organizers::BaseController
   def update
     respond_to do |format|
       if @post.update(post_params)
-        format.html { redirect_to [:organizers, @workspace, @post], notice: "post was successfully updated." }
+        format.html { redirect_to edit_organizers_workspace_post_path(@workspace, @post), notice: "post was successfully updated." }
       else
         format.html { render :edit, status: :unprocessable_entity }
       end

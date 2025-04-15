@@ -1,13 +1,33 @@
-<%= render @workspace %>
-
-<h2>Campaigns</h2>
-<% @workspace.campaigns.each do |campaign| %>
-  <%= campaign.name %>
-  <%= link_to 'Edit', edit_organizers_workspace_campaign_path(campaign.workspace, campaign), class: 'btn' %>
-  <%= link_to 'Manage', organizers_workspace_campaign_path(campaign.workspace, campaign), class: 'btn' %>
-  <%= link_to 'Public View', campaign_path(campaign), class: 'btn' %>
+<% content_for :title, 'Dashboard' %>
+<% content_for :page_actions do %>
+  <%= link_to 'Edit Workspace', edit_organizers_workspace_path(@workspace), class: 'btn btn-outline-primary' %>
+  <%= link_to "Share", "#", class: 'btn btn-outline-primary' %>
 <% end %>
 
-<br>
-
-<%= link_to 'Edit', edit_organizers_workspace_path(@workspace) %>
+<div class='card'>
+  <div class='card-header bg-success text-white py-3'>
+    <i class='fa-light fa-party-horn me-1'></i>
+    Congratulations! You have successfully created your workspace.
+  </div>
+  
+  <div class='card-body'>
+    <div class='row'>
+      <div class='col-sm-6'>
+        progress bar
+      </div>
+      <div class='col-sm-6'>
+        <div class='row'>
+          <div class='col-sm-4'>
+            Metric
+          </div>
+          <div class='col-sm-4'>
+            Metric
+          </div>
+          <div class='col-sm-4'>
+            Metric
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

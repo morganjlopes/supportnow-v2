@@ -49,6 +49,16 @@ class Post < ApplicationRecord
   before_save :_parse_tags_array
   before_save :_ensure_ai_suggestions
 
+  def self.publishable_options
+    {
+      "ASAP"      => Time.now,
+      "In 1 hour" => Time.now + 1.hour,
+      "In 1 day"  => Time.now + 1.day,
+      "In 1 week" => Time.now + 1.week,
+      "Custom"    => nil
+    }
+  end
+
   def self.filter_options
     {
       'All'            => nil,

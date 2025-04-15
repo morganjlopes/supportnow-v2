@@ -10,8 +10,7 @@
       <tr>
         <td><%= campaign.name %></td>
         <td class='text-end'>
-          <%= link_to 'Edit', edit_organizers_workspace_campaign_path(campaign.workspace, campaign), class: 'btn btn-light' %>
-          <%= link_to 'Show', campaign_path(campaign.workspace, campaign), class: 'btn btn-light' %>
+          <%= render 'organizers/campaigns/actions', campaign: campaign %>
         </td>
       </tr>
     <% end %>

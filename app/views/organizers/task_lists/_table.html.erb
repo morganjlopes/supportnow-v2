@@ -14,8 +14,7 @@
         <td><%= task_list.listable_type %></td>
         <td><%= task_list.tasks.count %></td>
         <td class='text-end'>
-          <%= link_to 'Edit', edit_organizers_workspace_task_list_path(@workspace, task_list), class: 'btn btn-light' %>
-          <%= link_to 'Show', organizers_workspace_task_list_path(@workspace, task_list), class: 'btn btn-light' %>
+          <%= render 'organizers/task_lists/actions', task_list: task_list %>
         </td>
       </tr>
     <% end %>

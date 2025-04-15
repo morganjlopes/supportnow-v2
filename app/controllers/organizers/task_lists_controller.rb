@@ -2,7 +2,8 @@ class Organizers::TaskListsController < Organizers::BaseController
   before_action :set_task_list, only: %i[ show edit update destroy ]
 
   def index
-    @task_lists = @workspace.all_task_lists
+    @task_lists        = _process_searchable_params(@workspace.all_task_lists)
+    @pagy, @task_lists = pagy(@task_lists)
   end
 
   def show

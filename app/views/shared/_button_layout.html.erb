@@ -1,0 +1,21 @@
+<div class="dropdown">
+  <button class="btn btn-outline-secondary dropdown-toggle <%= 'disabled' if options.count <= 1 %> <%= 'active' if params[:layout].present? %>" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <%= icon("layout-#{@layout}", 'me-1') %>
+    <%= @layout.capitalize %>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <% options.each do |layout| %>
+      <li>
+        <%= link_to "#{icon("layout-#{layout}", 'me-1')} #{layout.capitalize}".html_safe, url_for(layout: layout, scope: params[:scope]), class: "dropdown-item #{'active' if @layout == layout}" %>
+      </li>
+    <% end %>
+    <li>
+      <hr class="dropdown-divider">
+    </li>
+    <li>
+      <%= link_to url_for(layout: nil), class: "dropdown-item #{'active' if @layout.nil?}" do %>
+        <i class='fa-light fa-refresh me-1'></i> Default
+      <% end %>
+    </li>
+  </ul>
+</div>

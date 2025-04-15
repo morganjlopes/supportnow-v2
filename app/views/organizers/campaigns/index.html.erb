@@ -5,4 +5,43 @@
   <% end %>
 <% end %>
 
-<%= render 'organizers/campaigns/table', campaigns: @campaigns %>
+<div class='card'>
+  <div class='card-header bg-light'>
+    <div class='row'>
+      <div class='col-sm-6'>
+        <ul class="nav nav-underline">
+          <% {
+            'All' => nil,
+            'Published' => 'published',
+            'Scheduled' => 'scheduled',
+            'Drafts' => 'drafted',
+          }.each do |name, scope| %>
+            <li class="nav-item">
+              <%= link_to name, url_for(scope: scope), class: "nav-link #{'active' if @scope == scope}" %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+      <div class='col-sm-6'>
+        <ul class='list-inline mb-0 text-end'>
+          <li class='list-inline-item'>
+            <%= link_to '#', class: 'btn btn-outline-secondary' do %>
+              <%= icon('search', 'me-1') %>
+              Search
+            <% end %>
+            <%= render 'shared/search', url: url_for() if false %>
+          </li>
+          <li class='list-inline-item'>
+            <%= render 'shared/button_layout', options: ["table"] %>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <div class='card-body'>
+    <%= render 'organizers/campaigns/table', campaigns: @campaigns %>
+  </div>
+</div>
+
+

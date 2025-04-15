@@ -20,11 +20,11 @@
           <%= group.users.count %>
         </td>
         <td class='text-end'>
-          <%= link_to 'Edit', edit_organizers_workspace_group_path(group.workspace, group), class: 'btn btn-light' %>
-          <%= link_to 'Show', organizers_workspace_group_path(group.workspace, group), class: 'btn btn-light' %>
+          <%= render 'organizers/groups/actions', group: group %>
         </td>
       </tr>
     <% end %>
+
     <% {
       "Organizers" => 'organizers',
       "Donors" => 'donors',

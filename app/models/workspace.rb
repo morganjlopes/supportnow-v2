@@ -22,8 +22,9 @@ class Workspace < ApplicationRecord
   has_many :topics,               through: :context_topics
   has_many :tasks,                through: :task_lists
   has_many :campaigns
-  has_many :posts
+  has_many :posts, as: :postable, dependent: :destroy
   has_many :groups
+  has_many :donations, through: :campaigns
 
   has_rich_text :description
 
@@ -33,7 +34,8 @@ class Workspace < ApplicationRecord
   before_save :_ensure_task_lists
 
   def users
-    UserParticipation.where(participatable: campaigns).map(&:user)
+    user_ids = UserParticipation.where(participatable: campaigns).pluck(&:user_ids)
+    User.where(id: user_ids)
   end
 
   def all_task_lists

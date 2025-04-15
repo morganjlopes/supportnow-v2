@@ -8,112 +8,123 @@
     <%= render 'layouts/flash_alerts' %>
     <%= render 'layouts/navigation' %>
 
-    <div class="container-fluid">
-      <div class="row flex-nowrap">
-        <div class="bg-dark-secondary col-auto col-md-3 col-xl-2 px-sm-2 px-0 border-end">
-          <div class="d-flex flex-column align-items-center align-items-sm-start pt-3 text-white min-vh-100" style='top: 4rem;'>
-            <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start w-100" id="menu">
-              <li class="nav-item w-100">
-                <%= link_to organizers_workspace_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/workspaces'}" do %>
-                  <%= icon('dashboard', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Dashboard</span>
-                <% end %>
-              </li>
+    <div class=''>
+      <div class='container w-xl'>
+        <header class='pt-5 pb-4'>
+          <div class='row'>
+            <div class='col-sm-8'>
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      <i class='fa-light fa-bars'></i>
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li class="">
+                        <%= link_to "#", class: 'dropdown-item' do %>
+                          <i class='fa-light fa-eye w-icon me-1'></i>
+                          <span class="ms-1 d-none d-sm-inline">Public View</span>
+                        <% end %>
+                      </li>
+                      
+                      <li class="">
+                        <%= link_to "#", class: 'dropdown-item' do %>
+                          <i class='fa-light fa-cogs w-icon me-1'></i>
+                          <span class="ms-1 d-none d-sm-inline">Edit Workspace</span>
+                        <% end %>
+                      </li>
+                      
+                      <li class="dropdown-divider"></li>
 
-              <li class="nav-item w-100">
-                <%= link_to organizers_workspace_campaigns_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/campaigns'}" do %>
-                  <%= icon('campaigns', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Campaigns</span>
-                <% end %>
-              </li>
+                      <li>
+                        <%= link_to organizers_workspace_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/workspaces'}" do %>
+                          <%= icon('dashboard', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Dashboard</span>
+                        <% end %>
+                      </li>
 
-              <li class="nav-item w-100">
-                <%= link_to organizers_workspace_posts_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/posts'}" do %>
-                  <%= icon('posts', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Posts</span>
-                <% end %>
-              </li>
+                      <li>
+                        <%= link_to organizers_workspace_campaigns_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/campaigns'}" do %>
+                          <%= icon('campaigns', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Campaigns</span>
+                        <% end %>
+                      </li>
 
-              <li class="nav-item w-100">
-                <%= link_to organizers_workspace_groups_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/groups'}" do %>
-                  <%= icon('groups', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Groups</span>
-                <% end %>
-              </li>
+                      <li>
+                        <%= link_to organizers_workspace_posts_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/posts'}" do %>
+                          <%= icon('posts', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Posts</span>
+                        <% end %>
+                      </li>
 
-              <li class="nav-item w-100">
-                <%= link_to "#", class: "nav-link d-block #{'active' if params[:controller] == 'organizers/donations'}" do %>
-                  <%= icon('donations', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Donations</span>
-                <% end %>
-              </li>
+                      <li>
+                        <%= link_to organizers_workspace_groups_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/groups'}" do %>
+                          <%= icon('groups', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Groups</span>
+                        <% end %>
+                      </li>
 
-              <li class="nav-item w-100">
-                <%= link_to organizers_workspace_task_lists_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/task_lists' && params[:scope] != 'meals'}" do %>
-                  <%= icon('task_lists', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Task Lists</span>
-                <% end %>
-              </li>
+                      <li>
+                        <%= link_to organizers_workspace_donations_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/donations'}" do %>
+                          <%= icon('donations', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Donations</span>
+                        <% end %>
+                      </li>
 
-              <li class="nav-item w-100">
-                <%= link_to organizers_workspace_tasks_path(@workspace, scope: :meals), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/tasks' && params[:scope] == 'meals'}" do %>
-                  <%= icon('meals', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Meals</span>
-                <% end %>
-              </li>
+                      <li>
+                        <%= link_to organizers_workspace_task_lists_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/task_lists' && params[:scope] != 'meals'}" do %>
+                          <%= icon('task_lists', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Task Lists</span>
+                        <% end %>
+                      </li>
 
-              <li class="nav-item w-100">
-                <%= link_to organizers_workspace_users_path(@workspace), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/users' && params[:scope] != 'organizers'}" do %>
-                  <%= icon('supporters', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Supporters</span>
-                <% end %>
-              </li>
+                      <li>
+                        <%= link_to organizers_workspace_tasks_path(@workspace, scope: :meals), class: "dropdown-item #{'active' if params[:controller] == 'organizers/tasks' && params[:scope] == 'meals'}" do %>
+                          <%= icon('meals', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Meals</span>
+                        <% end %>
+                      </li>
 
-              <li class="nav-item w-100">
-                <%= link_to organizers_workspace_users_path(@workspace, scope: :organizers), class: "nav-link d-block #{'active' if params[:controller] == 'organizers/users' && params[:scope] == 'organizers'}" do %>
-                  <%= icon('organizers', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Organizers</span>
-                <% end %>
-              </li>
+                      <li>
+                        <%= link_to organizers_workspace_users_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/users' && params[:scope] != 'organizers'}" do %>
+                          <%= icon('supporters', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Supporters</span>
+                        <% end %>
+                      </li>
 
-              <li class="nav-item w-100">
-                <%= link_to "#", class: "nav-link d-block #{'active' if params[:controller] == 'organizers'}" do %>
-                  <%= icon('faqs', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Faqs</span>
-                <% end %>
-              </li>
-
-              <li class="nav-item w-100 mt-3">
-                <%= link_to 'Public View', "#", class: 'btn btn-outline-primary w-100' %>
-              </li>
-              <li class="nav-item w-100 mt-2">
-                <%= link_to 'Edit', "#", class: 'btn btn-outline-secondary w-100' %>
-              </li>
-            </ul>
-
-          </div>
-        </div>
-        <div class="col py-3">
-          <header class='mb-3'>
-            <div class='row'>
-              <div class='col-sm-8'>
-                <h1><%= yield :title %></h1>
-              </div>
-              <div class='col-sm-4 text-end pt-2'>
-                <%= yield :page_actions %>
+                      <li>
+                        <%= link_to organizers_workspace_users_path(@workspace, scope: :organizers), class: "dropdown-item #{'active' if params[:controller] == 'organizers/users' && params[:scope] == 'organizers'}" do %>
+                          <%= icon('organizers', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Organizers</span>
+                        <% end %>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h1 class='mb-0'>
+                    <%= yield :title %>
+                  </h1>
+                </div>
               </div>
             </div>
-          </header>
-
-          <div id='main'>
-            <%= yield %>
-          </div>
-
-          <% if params[:action] == 'index' %>
-            <%= render 'shared/pagination' %>
-          <% else %>
-            <div class='sticky-bottom py-3'>
-              <nav aria-label="breadcrumb" class='breadcrumb bg-white shadow rounded p-3'>
-                <%= icon('breadcrumb', 'mt-1 me-1 text-muted') %>
-                <%= render_breadcrumbs tag: :li, separator: "/" %>
-              </nav>
+            <div class='col-sm-4 text-end pt-2'>
+              <%= yield :page_actions %>
             </div>
-          <% end %>
-
-          <%= render 'layouts/footer' %>
-          <%= yield :modals %>
-        </div>
+          </div>
+        </header>
       </div>
+    </div>
+
+    <div class="container w-xl">
+      <div id='main'>
+        <%= yield %>
+      </div>
+
+      <% if params[:action] == 'index' %>
+        <%= render 'shared/pagination' %>
+      <% else %>
+        <div class='sticky-bottom py-3'>
+          <nav aria-label="breadcrumb" class='breadcrumb bg-white shadow rounded p-3'>
+            <%= icon('breadcrumb', 'mt-1 me-1 text-muted') %>
+            <%= render_breadcrumbs tag: :li, separator: "/" %>
+          </nav>
+        </div>
+      <% end %>
+
+      <%= render 'layouts/footer' %>
+      <%= yield :modals %>
     </div>
   </body>
 </html>

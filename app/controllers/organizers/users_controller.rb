@@ -2,7 +2,8 @@ class Organizers::UsersController < Organizers::BaseController
   before_action :set_user, only: %i[ show edit update destroy ]
 
   def index
-    @users = @workspace.users
+    @users        = _process_searchable_params(@workspace.users)
+    @pagy, @users = pagy(@users)
   end
 
   def show
