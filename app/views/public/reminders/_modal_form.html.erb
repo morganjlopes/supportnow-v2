@@ -1,16 +1,16 @@
 <% title = 'Set a Reminder' %>
-<button type="button" class="<%= defined?(btn_classes) ? btn_classes : 'btn btn-outline-primary' %>" data-bs-toggle="modal" data-bs-target="#exampleModal">
+<button type="button" class="<%= defined?(btn_classes) ? btn_classes : 'btn btn-outline-primary' %>" data-bs-toggle="modal" data-bs-target="#newReminderModal">
   <%= icon('reminders', 'me-1') %>
   <%= title %>
 </button>
 
 <%= content_for :modals do %>
   <%= simple_form_for(reminder) do |f| %>
-    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal fade" id="newReminderModal" tabindex="-1" aria-labelledby="newReminderModalLabel" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
           <div class="modal-header">
-            <h3 class="modal-title fs-5" id="exampleModalLabel">
+            <h3 class="modal-title fs-5" id="newReminderModalLabel">
               <%= icon('reminders', 'me-1') %>
               <%= title %>
             </h3>

@@ -30,11 +30,9 @@
       <a class='btn btn-primary-light btn-lg btn-min' href='/campaigns/1/updates'>
         View all
       </a>
-      <a class='btn btn-light btn-lg btn-min' href='/campaigns/1/updates/new'>
-        Offer
-      </a>
+
+      <%= render 'public/task_offers/modal', offerable: section.campaign %>
     </div>
   </div>
 </section>
 
-<%= render 'public/task_offers/form', offerable: @campaign %>
