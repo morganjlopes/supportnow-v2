@@ -135,8 +135,15 @@ document.addEventListener('turbo:load', () => {
     });
   });
 
+  // make .flash-alerts slide up after 5 seconds
+  const flashAlerts = document.querySelectorAll('.flash-alert');
+  flashAlerts.forEach(alert => {
+    setTimeout(() => {
+      alert.classList.add('d-none');
+    }, 5000);
+  });
+
   document.addEventListener("keydown", function (event) {
-    
     // Detect Cmd + K on Mac or Ctrl + K on Windows/Linux
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
       event.preventDefault(); // Prevent default browser behavior

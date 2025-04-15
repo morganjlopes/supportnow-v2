@@ -4,18 +4,21 @@
 <section class='my-4'>
   <div class='card'>
     <div class='card-header'>
+      <div class='float-end btn-group'>
+        <%= link_to '#', class: "btn btn-outline-secondary px-3 active" do %>
+          <%= icon('layout-list') %>
+        <% end %>
+
+        <%= link_to '#', class: "btn btn-outline-secondary px-3" do %>
+          <%= icon('layout-calendar') %>
+        <% end %>
+      </div>
+
       <h3 class='card-title'>
         <%= icon('volunteer', 'me-1') %>
         <%= section.name.present? ? section.name : "Volunteer" %>
       </h3>
 
-      <%= link_to '#', class: 'btn btn-light' do %>
-        <%= icon('layout-list') %>
-      <% end %>
-
-      <%= link_to '#', class: 'btn btn-light' do %>
-        <%= icon('layout-calendar') %>
-      <% end %>
     </div>
 
     <div class='card-body'>
@@ -36,3 +39,15 @@
   </div>
 </section>
 
+<section class='my-4'>
+  <div class='card'>
+    <div class='card-body p-5'>
+      <%= link_to 'Choose', '#', class: 'btn btn-tertiary btn-lg btn-min float-end' %>
+
+      <h3 class='card-title mt-2'>
+        <%= icon('volunteer', 'me-1') %>
+        <%= section.name.present? ? section.name : "Volunteer" %>
+      </h3>
+    </div>
+  </div>
+</section>

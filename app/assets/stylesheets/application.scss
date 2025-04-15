@@ -132,6 +132,14 @@ trix-editor,
   margin-bottom: 0px;
 }
 
+.flash-alert {
+  z-index: 99999999;
+  font-size: 18px;
+  text-align: center;
+  position: fixed;
+  width: 100%;
+}
+
 .trix-inset-editor {
   position: relative;
   .trix-button {
