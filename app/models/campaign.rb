@@ -221,6 +221,13 @@ class Campaign < ApplicationRecord
         position:      11,
         created_by_id: created_by.id
       },
+      # {
+      #   name:          "Events",
+      #   section_type:  :events,
+      #   section_size:  :large,
+      #   position:      11,
+      #   created_by_id: created_by.id
+      # },
       {
         section_type: :comments,
         section_size: :large,

@@ -21,6 +21,7 @@ Rails.application.routes.draw do
     resources :task_offers
     resources :reminders, except: [:index]
     resources :donations, except: [:index]
+    resources :payment_methods
   end
 
   namespace :users, path: '' do
@@ -57,6 +58,7 @@ Rails.application.routes.draw do
     resources :reminders
     resources :distributions
     resources :donations, except: [:new, :create]
+    resources :payment_methods
   end
 
   namespace :organizers do

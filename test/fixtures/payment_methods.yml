@@ -1,0 +1,31 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  created_by: one
+  processor: MyString
+  processor_payment_method_id: MyString
+  processor_customer_id: MyString
+  brand: MyString
+  last4: MyString
+  exp_month: MyString
+  exp_year: MyString
+  is_default: false
+  is_active: false
+  deleted_at: 2025-04-15 15:06:49
+  uuid: 
+
+two:
+  user: two
+  created_by: two
+  processor: MyString
+  processor_payment_method_id: MyString
+  processor_customer_id: MyString
+  brand: MyString
+  last4: MyString
+  exp_month: MyString
+  exp_year: MyString
+  is_default: false
+  is_active: false
+  deleted_at: 2025-04-15 15:06:49
+  uuid: 

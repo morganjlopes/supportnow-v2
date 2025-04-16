@@ -1,0 +1,25 @@
+
+<%= simple_form_for(@payment_method) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <%= f.association :user %>
+    <%= f.association :created_by %>
+    <%= f.input :processor %>
+    <%= f.input :processor_payment_method_id %>
+    <%= f.input :processor_customer_id %>
+    <%= f.input :brand %>
+    <%= f.input :last4 %>
+    <%= f.input :exp_month %>
+    <%= f.input :exp_year %>
+    <%= f.input :is_default %>
+    <%= f.input :is_active %>
+    <%= f.input :deleted_at %>
+    <%= f.input :uuid %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+<% end %>

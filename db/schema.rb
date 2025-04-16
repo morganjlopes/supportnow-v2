@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_11_025924) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_16_010649) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -482,6 +482,28 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_11_025924) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "payment_methods", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "created_by_id", null: false
+    t.string "processor", default: "stripe"
+    t.boolean "is_default", default: false
+    t.boolean "is_active", default: true
+    t.string "payment_type", default: "card", null: false
+    t.string "processor_payment_method_id"
+    t.string "processor_customer_id"
+    t.string "brand"
+    t.string "last4"
+    t.string "exp_month"
+    t.string "exp_year"
+    t.datetime "deleted_at"
+    t.string "slug"
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_payment_methods_on_created_by_id"
+    t.index ["user_id"], name: "index_payment_methods_on_user_id"
+  end
+
   create_table "posts", force: :cascade do |t|
     t.string "postable_type"
     t.bigint "postable_id"
@@ -788,6 +810,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_11_025924) do
   add_foreign_key "pathway_step_progresses", "pathway_runs"
   add_foreign_key "pathway_step_progresses", "pathway_steps"
   add_foreign_key "pathway_steps", "pathways"
+  add_foreign_key "payment_methods", "users"
+  add_foreign_key "payment_methods", "users", column: "created_by_id"
   add_foreign_key "posts", "posts", column: "parent_id"
   add_foreign_key "reactions", "users"
   add_foreign_key "recurring_schedules", "users"

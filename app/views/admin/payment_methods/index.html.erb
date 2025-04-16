@@ -1,0 +1,12 @@
+<% content_for :title, "Payment Methods" %>
+
+<%= render 'admin/shared/index_menu', item_name: 'Payment Method', filter_options: PaymentMethod.filter_options %>
+
+<div id="payment_methods">
+  <% @payment_methods.each do |payment_method| %>
+    <%= render payment_method %>
+    <p>
+      <%= link_to "Show this payment method", payment_method %>
+    </p>
+  <% end %>
+</div>
