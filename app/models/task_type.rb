@@ -8,8 +8,9 @@ class TaskType < ApplicationRecord
   acts_as_list
   audited
 
+  has_many :merchants
+  
   validates :name, presence: true
-
   
   pg_search_scope :contains, 
                   against: [

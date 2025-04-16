@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  description: MyText
+  website_url: MyString
+  provider: MyString
+  provider_metadata_json: 
+  available_cards_json: 
+  categories_json: MyString
+  min_card_value: 1
+  max_card_value: 1
+  is_active: false
+  slug: MyString
+
+two:
+  name: MyString
+  description: MyText
+  website_url: MyString
+  provider: MyString
+  provider_metadata_json: 
+  available_cards_json: 
+  categories_json: MyString
+  min_card_value: 1
+  max_card_value: 1
+  is_active: false
+  slug: MyString

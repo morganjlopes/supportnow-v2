@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_16_010649) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_16_021951) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -407,6 +407,22 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_16_010649) do
     t.datetime "updated_at", null: false
     t.bigint "parent_id"
     t.index ["parent_id"], name: "index_locations_on_parent_id"
+  end
+
+  create_table "merchants", force: :cascade do |t|
+    t.string "name"
+    t.text "description"
+    t.string "website_url"
+    t.string "provider"
+    t.jsonb "provider_metadata_json"
+    t.jsonb "available_cards_json"
+    t.jsonb "categories_json"
+    t.integer "min_card_value"
+    t.integer "max_card_value"
+    t.boolean "is_active", default: false
+    t.string "slug"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "messages", force: :cascade do |t|

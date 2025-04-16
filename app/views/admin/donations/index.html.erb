@@ -1,3 +1,4 @@
 <% content_for :title, "Donations" %>
 
+<%= render 'admin/shared/index_menu', item_name: 'Donation', filter_options: Donation.filter_options %>
 <%= render 'admin/donations/table', donations: @donations %>

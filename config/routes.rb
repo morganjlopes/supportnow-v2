@@ -59,6 +59,7 @@ Rails.application.routes.draw do
     resources :distributions
     resources :donations, except: [:new, :create]
     resources :payment_methods
+    resources :merchants
   end
 
   namespace :organizers do
