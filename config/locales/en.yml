@@ -69,6 +69,8 @@ en:
     gift_cards: 'fa-light fa-gift-card'
     share: 'fa-light fa-share'
     updates: 'fa-light fa-newspaper'
+    events: 'fa-light fa-calendar'
+    grants: 'fa-light fa-hand-holding-dollar' 
     volunteer: 'fa-light fa-hand-sparkles'
     comments: 'fa-light fa-comment-heart'
     pathways: 'fa-light fa-code-pull-request-draft'

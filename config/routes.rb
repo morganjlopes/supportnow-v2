@@ -72,11 +72,13 @@ Rails.application.routes.draw do
       resources :task_lists
       resources :task_offers
       resources :tasks
-      resources :posts
       resources :users
       resources :distributions, only: [:index, :show]
       resources :donations,     only: [:index, :show]
       resources :gift_cards
+      resources :updates
+      resources :events
+      resources :grants, only: [:index, :show]
     end
   end
 

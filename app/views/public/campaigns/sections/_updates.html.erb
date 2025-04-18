@@ -9,9 +9,9 @@
       </div>
 
       <div class='card-body'>
-        <% section.campaign.workspace.posts.each do |post| %>
-          <h4><%= post.name %></h4>
-          <%= format_date(post.published_at) %>
+        <% section.campaign.workspace.updates.each do |update| %>
+          <h4><%= update.name %></h4>
+          <%= format_date(update.published_at) %>
         <% end %>
       </div>
 

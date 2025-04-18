@@ -1,0 +1,23 @@
+<table class='table'>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Published</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% updates.each do |update| %>
+      <tr>
+        <td>
+          <%= link_to update.name, organizers_workspace_update_path(update.postable, update), class: 'btn' %>
+        </td>
+        <td>
+        </td>
+        <td class='text-end'>
+          <%= render 'organizers/updates/actions', update: update %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

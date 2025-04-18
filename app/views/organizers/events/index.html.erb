@@ -1,8 +1,8 @@
-<% content_for :title, "Posts" %>
+<% content_for :title, "Events" %>
 <% content_for :page_actions do %>
-  <%= link_to new_organizers_workspace_post_path(@workspace), class: 'btn btn-primary' do %>
+  <%= link_to new_organizers_workspace_event_path(@workspace), class: 'btn btn-primary' do %>
     <%= icon('add', 'me-1') %>
-    New Post
+    New Event
   <% end %>
 <% end %>
 
@@ -18,7 +18,7 @@
             'Drafts' => 'drafted',    
           }.each do |name, scope| %>
             <li class="nav-item">
-              <%= link_to name, organizers_workspace_posts_path(@workspace, scope: scope), class: "nav-link #{'active' if @scope == scope}" %>
+              <%= link_to name, organizers_workspace_events_path(@workspace, scope: scope), class: "nav-link #{'active' if @scope == scope}" %>
             </li>
           <% end %>
         </ul>
@@ -41,6 +41,6 @@
   </div>
 
   <div class='card-body'>
-    <%= render 'organizers/posts/table', posts: @posts %>
+    <%= render 'organizers/events/table', events: @events %>
   </div>
 </div>

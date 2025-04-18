@@ -12,4 +12,13 @@ class Organizers::BaseController < ApplicationController
   def _set_default_layout
     @layout = params[:layout] || "table"
   end
+
+  def form_scope_for(post)
+    type = post.post_type
+    if post.new_record?
+      send("organizers_workspace_#{type.pluralize}_path", post.postable)
+    else
+      send("organizers_workspace_#{type}_path", post.postable, post)
+    end
+  end
 end

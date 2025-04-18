@@ -25,7 +25,7 @@ class Post < ApplicationRecord
     grant:   4,
     event:   5,
     update:  6,
-  }
+  }, prefix: true
 
   attr_accessor :tags_array
 

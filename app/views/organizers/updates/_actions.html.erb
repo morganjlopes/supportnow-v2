@@ -1,5 +1,5 @@
 <% standard_actions = [
-  { name: "Edit", path: edit_organizers_workspace_post_path(post.postable, post), icon: 'edit' },
+  { name: "Edit", path: edit_organizers_workspace_update_path(update.postable, update), icon: 'edit' },
 ] %>
 
 <ul class='list-inline mb-0 list-actions'>
@@ -21,15 +21,10 @@
             <%= link_with "#{icon(action[:icon], 'me-1')} #{action[:name]}", action[:path], 'dropdown-item' %>
           </li>
         <% end %>
-        <li>
-          <%= link_to post_path(post), class: 'dropdown-item', target: :_blank do %>
-            <%= icon('visibility.public', 'me-1') %> Public View
-          <% end %>
-        </li>
         <% if false %>
           <li><hr class="dropdown-divider"></li>
           <li>
-            <%= link_to organizers_workspace_post_path(post.workspace, post), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item text-danger' do %>
+            <%= link_to organizers_workspace_update_path(update.workspace, update), method: :delete, data: { confirm: 'Are you sure?' }, class: 'dropdown-item text-danger' do %>
               <%= icon('delete', 'me-1') %> Delete
             <% end %>
           </li>

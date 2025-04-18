@@ -22,9 +22,12 @@ class Workspace < ApplicationRecord
   has_many :topics,               through: :context_topics
   has_many :tasks,                through: :task_lists
   has_many :campaigns
-  has_many :posts, as: :postable, dependent: :destroy
   has_many :groups
   has_many :donations, through: :campaigns
+  has_many :updates, -> { where(post_type: :update) }, class_name: "Post", as: :postable
+  has_many :events,  -> { where(post_type: :event) },  class_name: "Post", as: :postable
+  has_many :grants,  -> { where(post_type: :grant) },  class_name: "Post", as: :postable
+
 
   has_rich_text :description
 

@@ -51,8 +51,14 @@
                       </li>
 
                       <li>
-                        <%= link_to organizers_workspace_posts_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/posts'}" do %>
-                          <%= icon('posts', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Posts</span>
+                        <%= link_to organizers_workspace_updates_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/updates'}" do %>
+                          <%= icon('updates', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Updates</span>
+                        <% end %>
+                      </li>
+
+                      <li>
+                        <%= link_to organizers_workspace_events_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/events'}" do %>
+                          <%= icon('events', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Events</span>
                         <% end %>
                       </li>
 
@@ -89,6 +95,12 @@
                       <li>
                         <%= link_to organizers_workspace_users_path(@workspace, scope: :organizers), class: "dropdown-item #{'active' if params[:controller] == 'organizers/users' && params[:scope] == 'organizers'}" do %>
                           <%= icon('organizers', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Organizers</span>
+                        <% end %>
+                      </li>
+                      
+                      <li>
+                        <%= link_to organizers_workspace_grants_path(@workspace), class: "dropdown-item #{'active' if params[:controller] == 'organizers/grants'}" do %>
+                          <%= icon('grants', 'me-1 w-icon') %> <span class="ms-1 d-none d-sm-inline">Grants</span>
                         <% end %>
                       </li>
                     </ul>

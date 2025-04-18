@@ -24,6 +24,7 @@ class CampaignSection < ApplicationRecord
     in_honor:       8,
     volunteer:      9,
     subordinates:   10,
+    events:         11,
   }
 
   enum :section_size, {

@@ -1,0 +1,38 @@
+<% if section.section_size == 'large' %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-header'>
+        <h3 class='card-title'>
+          <%= icon('events', 'me-1') %>
+          Events
+        </h3>
+      </div>
+
+      <div class='card-body'>
+        <% section.campaign.workspace.events.each do |event| %>
+          <h4><%= event.name %></h4>
+          <%= format_date(event.published_at) %>
+        <% end %>
+      </div>
+
+      <div class='card-footer'>
+        <a class='btn btn-primary-light btn-lg btn-min' href='/campaigns/1/events'>
+          View all
+        </a>
+      </div>
+    </div>
+  </section>
+<% else %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-body p-5'>
+        <%= link_to 'View events', '#', class: 'btn btn-tertiary btn-lg btn-min float-end' %>
+
+        <h3 class='card-title mt-2'>
+          <%= icon('events', 'me-1') %>
+          events
+        </h3>
+      </div>
+    </div>
+  </section>
+<% end %>
