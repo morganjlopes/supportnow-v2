@@ -21,15 +21,17 @@ Rails.application.routes.draw do
     resources :task_offers
     resources :reminders, except: [:index]
     resources :donations, except: [:index]
-    resources :payment_methods
+    resources :gift_cards
   end
-
+  
   namespace :users, path: '' do
     resources :chats
     resources :messages, only: [:create, :destroy]
     resources :reminders
     resources :distributions, only: [:index, :show]
     resources :donations,     only: [:index, :show]
+    resources :payment_methods
+    resources :gift_cards
     
     get 'feed', to: 'pages#feed'
   end
@@ -60,6 +62,7 @@ Rails.application.routes.draw do
     resources :donations, except: [:new, :create]
     resources :payment_methods
     resources :merchants
+    resources :gift_cards
   end
 
   namespace :organizers do
@@ -73,6 +76,7 @@ Rails.application.routes.draw do
       resources :users
       resources :distributions, only: [:index, :show]
       resources :donations,     only: [:index, :show]
+      resources :gift_cards
     end
   end
 

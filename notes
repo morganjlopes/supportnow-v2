@@ -22,6 +22,53 @@
 # DOCS
 - keyboard shortcuts
 
+===
+
+rails g scaffold Merchant name description:text website_url:string provider:string provider_metadata_json:jsonb available_cards_json:jsonb categories_json min_card_value:integer max_card_value:integer is_active:boolean slug:string
+rails g model MerchantTaskType merchant:references task_type:references
+rails g scaffold GiftCard provider:string provider_reference_id:string provider_metadata_json:jsonb created_by:references merchant:references donation:references donatable:references beneficiary:references task_type:references claimed_by:references claimed_at:datetime claim_url:string expires_at:datetime delivery_method:string token:string opening_balance_in_cents:integer current_balance_in_cents:integer status:string currency_code:string slug:string uuid:uuid
+
+Merchant
+name
+description
+website_url
+provider:string
+provider_metadata_json:jsonb
+available_cards_json:jsonb
+categories_json
+min_card_value
+max_card_value
+is_active:boolean
+slug
+image_assets_json:jsonb
+
+MerchantTaskType
+merchant:references
+task_type:references
+
+GiftCard
+provider:string
+provider_reference_id:string
+provider_metadata_json:jsonb
+created_by:references
+merchant:references
+donation:references
+donatable:references
+beneficiary:references
+task_type:references
+claimed_by:references
+claimed_at:datetime
+claim_url:string
+expires_at:datetime
+delivery_method:string
+token:string
+opening_balance_in_cents:integer
+current_balance_in_cents:integer
+status:string
+currency_code
+slug
+uuid:uuid
+
 
 rails g scaffold Distribution created_by:references distributionable:references{polymorphic} name:string slug:string uuid:uuid visibility:integer is_priority:boolean base_processing_fee_percentage:decimal base_roundup_percentage:decimal base_donation_schedule_fee_percentage:decimal base_donation_schedule_fee_in_dollars:decimal base_donation_schedule_fee_type:integer default_donation_amount_in_dollars:decimal default_locale default_timezone currency_code status:integer archived_at:datetime archived_by:references
 rails g scaffold Distribution \

@@ -1,0 +1,12 @@
+<% content_for :title, "Gift cards" %>
+
+<%= render 'admin/shared/index_menu', item_name: 'Gift Card', filter_options: GiftCard.filter_options %>
+
+<div id="gift_cards">
+  <% @gift_cards.each do |gift_card| %>
+    <%= render gift_card %>
+    <p>
+      <%= link_to "Show this gift card", gift_card %>
+    </p>
+  <% end %>
+</div>

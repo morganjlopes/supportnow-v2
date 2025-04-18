@@ -8,7 +8,9 @@ class Merchant < ApplicationRecord
   belongs_to :user
   belongs_to :created_by
 
-  enum provider: [
+  has_many :gift_cards, dependent: :destroy
+
+  enum :provider, [
     :gyft,
   ]
 

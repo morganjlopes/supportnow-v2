@@ -19,6 +19,7 @@ class Setting < RailsSettings::Base
   field :default_donation_schedule_fee_percentage, type: :decimal, default: 5.0
   field :default_donation_schedule_fee_in_dollars, type: :decimal, default: 5.0
   field :default_donation_amount_in_dollars,       type: :decimal, default: 100.0
+  field :default_gift_card_amount_in_dollars,      type: :decimal, default: 150.0
   field :default_processing_fee_percentage,        type: :decimal, default: 2.7
   field :default_roundup_percentage,               type: :decimal, default: 12.0
 

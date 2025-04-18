@@ -40,6 +40,10 @@ trix-editor,
   margin-bottom: 0px;
 }
 
+.text-italic {
+  font-style: italic;
+}
+
 .w-icon,
 .dropdown-menu i {
   width: 1.3rem;
@@ -89,10 +93,6 @@ trix-editor,
   overflow: hidden;
   text-align: right;
   border-top: 0px;
-  .row .btn {
-    padding: 14px 10px;
-    width: 100%;
-  }
 }
 
 .choices[data-type*=select-one] .choices__inner {
@@ -264,6 +264,20 @@ fieldset .btn {
   padding: 0.5rem 1.5rem;
 }
 
+.shadow-on-hover:hover {
+  box-shadow: var(--bs-box-shadow) !important;
+  position: relative;
+  z-index: 999999;
+}
+
+.border-primary-on-hover:hover {
+  border-color: var(--color-primary) !important;
+}
+
+.border-tertiary-on-hover:hover {
+  border-color: var(--color-tertiary) !important;
+}
+
 .breadcrumb {
   margin-bottom: 0px;
   li {
@@ -286,8 +300,10 @@ input.form-control::placeholder {
 
 label,
 .label {
-  font-size: 16px;
   font-weight: 500;
+  left: 10px;
+  font-size: 14px;
+  color: var(--bs-secondary);
 }
 
 .list-actions li.list-inline-item {
@@ -472,6 +488,21 @@ $color-mode-type: data;
   }
 }
 
+.calendar-preview-wrapper {
+  table {
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid white;
+    th {
+      background-color: white;
+    }
+    .btn {
+      font-size: 10px;
+      width: 100%;
+    }
+  }
+}
+
 #calendar .calendar {
   border-collapse: collapse;
   width: 100%;
@@ -480,11 +511,10 @@ $color-mode-type: data;
     font-family: "Lucida Grande", arial, helvetica, sans-serif;
     font-size: 10px;
     padding: 6px;
-    border: 1px solid #999;
+    border: 1px solid #ccc;
   }
 
   th {
-    background: #DDD;
     color: #666;
     text-align: center;
     width: 14.2857142857143%;
@@ -528,19 +558,20 @@ $color-mode-type: data;
     padding: 0.5rem 1.5rem;
     margin-right: 0.5rem;
   }
-  .btn-check:checked+.btn,
-  :not(.btn-check)+.btn:active,
-  .btn:first-child:active,
-  .btn.active, .btn.show {
-    background-color: var(--color-dark);
-    border-color: var(--color-dark);
-    color: white;
-    i {
-      color: white!important;
-    }
-  }
   .btn:last-child {
     margin-right: 0px;
+  }
+}
+
+.btn-check:checked+.btn,
+:not(.btn-check)+.btn:active,
+.btn:first-child:active,
+.btn.active, .btn.show {
+  background-color: var(--color-dark);
+  border-color: var(--color-dark);
+  color: white;
+  i {
+    color: white!important;
   }
 }
 

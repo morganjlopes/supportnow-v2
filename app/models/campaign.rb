@@ -27,12 +27,13 @@ class Campaign < ApplicationRecord
   has_many :task_lists,           as: :listable,       dependent: :destroy
   has_many :reminders,            as: :remindable,     dependent: :destroy
   has_many :distributions,        as: :donatable,      dependent: :destroy
+  has_many :gift_cards,           as: :donatable,      dependent: :destroy
   has_many :locations,            through: :context_locations
   has_many :capabilities,         through: :context_capabilities
   has_many :topics,               through: :context_topics
   has_many :users,                through: :user_participations
   has_many :sections, -> { order(:position) }, class_name: 'CampaignSection', dependent: :destroy
-  has_many :tasks,    -> { joins(:task_type).order('task_types.position ASC') }, through: :task_lists
+  has_many :tasks,    -> { joins(:task_type).order('tasks.start_at ASC, task_types.position ASC') }, through: :task_lists
 
   accepts_nested_attributes_for :subordinates, allow_destroy: true
 
@@ -69,7 +70,7 @@ class Campaign < ApplicationRecord
   def public_tasks
     public_ids = tasks.ids + workspace.tasks.ids
 
-    Task.where(id: public_ids)
+    Task.where(id: public_ids).joins(:task_type).order('tasks.start_at ASC, task_types.position ASC')
   end
 
   def is_template?
@@ -149,19 +150,16 @@ class Campaign < ApplicationRecord
       {
         section_type:  :featured_image,
         section_size:  :large,
-        position:      1,
         created_by_id: created_by.id
       },
       {
         section_type: :description,
         section_size: :large,
-        position:     2,
         created_by_id: created_by.id
       },
       {
         section_type: :beneficiary,
         section_size: :large,
-        position:     3,
         created_by_id: created_by.id
       },
       {
@@ -169,25 +167,28 @@ class Campaign < ApplicationRecord
         section_type:  :donations,
         section_size:  :large,
         is_pinned:     true,
-        position:      4,
         created_by_id: created_by.id
       },
       {
         section_type: :gift_cards,
-        section_size: :large,
-        position:      5,
+        section_size: :small,
         created_by_id: created_by.id
       },
       {
         section_type: :share,
         section_size: :large,
-        position:      6,
         created_by_id: created_by.id
       },
+      # {
+      #   section_type: :subordinates,
+      #   section_size: :large,
+      #   created_by_id: created_by.id
+      # },
       {
-        section_type: :subordinates,
-        section_size: :large,
-        position:      7,
+        name:          "Stay Updated",
+        section_type:  :updates,
+        section_size:  :large,
+        is_pinned:     true,
         created_by_id: created_by.id
       },
       {
@@ -195,7 +196,6 @@ class Campaign < ApplicationRecord
         is_pinned:     true,
         section_type: :volunteer,
         section_size: :large,
-        position:      8,
         created_by_id: created_by.id,
         scopes:       ['meals']
       },
@@ -204,21 +204,11 @@ class Campaign < ApplicationRecord
         section_type: :volunteer,
         is_pinned:     true,
         section_size: :large,
-        position:      9,
-        created_by_id: created_by.id
-      },
-      {
-        name:          "Stay Updated",
-        section_type:  :updates,
-        section_size:  :large,
-        is_pinned:     true,
-        position:      10,
         created_by_id: created_by.id
       },
       {
         section_type: :in_honor,
         section_size: :large,
-        position:      11,
         created_by_id: created_by.id
       },
       # {
@@ -231,7 +221,6 @@ class Campaign < ApplicationRecord
       {
         section_type: :comments,
         section_size: :large,
-        position:      12,
         created_by_id: created_by.id
       },
     ]

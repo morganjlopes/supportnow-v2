@@ -6,6 +6,7 @@ class Public::CampaignsController < ApplicationController
   end
 
   def show
+    @date          = params[:date].present? ? Date.parse(params[:date]) : Date.today
   end
 
   def new

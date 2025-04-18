@@ -135,6 +135,34 @@ document.addEventListener('turbo:load', () => {
     });
   });
 
+  // when .btn-check.data-toggle is clicked, I want to toggle the visibility of the elements .data-toggle-target AND hide the data-toggle-target of the sibling
+  document.querySelectorAll('.btn-check[data-toggle-target]').forEach(button => {
+    button.addEventListener('click', () => {
+      const targetSelector = button.dataset.toggleTarget;
+      const targetElement = document.querySelector(targetSelector);
+  
+      if (!targetElement) return;
+  
+      // Find all toggle buttons in the same group
+      const buttonGroup = button.closest('.btn-group');
+      const allButtons = buttonGroup.querySelectorAll('.btn-check[data-toggle-target]');
+  
+      allButtons.forEach(btn => {
+        const selector = btn.dataset.toggleTarget;
+        const element = document.querySelector(selector);
+        if (!element) return;
+        
+        btn.classList.remove('active');
+        
+        if (btn === button) {
+          element.classList.remove('d-none');
+        } else {
+          element.classList.add('d-none');
+        }
+      });
+    });
+  });
+
   // make .flash-alerts slide up after 5 seconds
   const flashAlerts = document.querySelectorAll('.flash-alert');
   flashAlerts.forEach(alert => {

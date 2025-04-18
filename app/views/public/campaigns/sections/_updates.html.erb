@@ -1,37 +1,41 @@
-<section class='my-4'>
-  <div class='card'>
-    <div class='card-header'>
-      <h3 class='card-title'>
-        <%= icon('updates', 'me-1') %>
-        Updates
-      </h3>
-    </div>
+<% if section.section_size == 'large' %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-header'>
+        <h3 class='card-title'>
+          <%= icon('updates', 'me-1') %>
+          Updates
+        </h3>
+      </div>
 
-    <div class='card-body'>
-      - recent update
-      - update photos
-    </div>
+      <div class='card-body'>
+        <% section.campaign.workspace.posts.each do |post| %>
+          <h4><%= post.name %></h4>
+          <%= format_date(post.published_at) %>
+        <% end %>
+      </div>
 
-    <div class='card-footer'>
-      <a class='btn btn-primary-light btn-lg btn-min' href='/campaigns/1/updates'>
-        View all
-      </a>
-      <a class='btn btn-light btn-lg btn-min' href='/campaigns/1/updates/new'>
-        Request an Update
-      </a>
+      <div class='card-footer'>
+        <a class='btn btn-primary-light btn-lg btn-min' href='/campaigns/1/updates'>
+          View all
+        </a>
+        <a class='btn btn-light btn-lg btn-min' href='/campaigns/1/updates/new'>
+          Request an Update
+        </a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+<% else %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-body p-5'>
+        <%= link_to 'View Updates', '#', class: 'btn btn-tertiary btn-lg btn-min float-end' %>
 
-<section class='my-4'>
-  <div class='card'>
-    <div class='card-body p-5'>
-      <%= link_to 'View Updates', '#', class: 'btn btn-tertiary btn-lg btn-min float-end' %>
-
-      <h3 class='card-title mt-2'>
-        <%= icon('updates', 'me-1') %>
-        Updates
-      </h3>
+        <h3 class='card-title mt-2'>
+          <%= icon('updates', 'me-1') %>
+          Updates
+        </h3>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+<% end %>

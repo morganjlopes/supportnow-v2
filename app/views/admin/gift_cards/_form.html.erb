@@ -1,0 +1,33 @@
+
+<%= simple_form_for(@gift_card) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <%= f.input :provider %>
+    <%= f.input :provider_reference_id %>
+    <%= f.input :provider_metadata_json %>
+    <%= f.association :created_by %>
+    <%= f.association :merchant %>
+    <%= f.association :donation %>
+    <%= f.association :donatable %>
+    <%= f.association :beneficiary %>
+    <%= f.association :task_type %>
+    <%= f.association :claimed_by %>
+    <%= f.input :claimed_at %>
+    <%= f.input :claim_url %>
+    <%= f.input :expires_at %>
+    <%= f.input :delivery_method %>
+    <%= f.input :token %>
+    <%= f.input :opening_balance_in_cents %>
+    <%= f.input :current_balance_in_cents %>
+    <%= f.input :status %>
+    <%= f.input :currency_code %>
+    <%= f.input :slug %>
+    <%= f.input :uuid %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+<% end %>

@@ -1,0 +1,16 @@
+<div class='field field-float'>
+  <%= f.association :task_type, collection: TaskType.order(:position), input_html: { class: 'form-control' }, include_blank: false, label: 'How would you like to help?' %>
+</div>
+
+<div class='field'>
+  <%= f.label :opening_balance_in_cents, 'Choose a Gift Amount', class: 'mb-2 d-block' %>
+
+  <% [25, 50, 100, 150, 200, 250].each_with_index do |amount, index| %>
+    <label class="btn btn-outline-secondary btn-lg mb-2 data-insert <%= 'active' if f.object.opening_balance_in_dollars.to_i == amount %>" for="option<%= index %>" style='width: calc(33% - 1.5px);' data-target='#gift_card_opening_balance_in_dollars' data-content="<%= amount %>">
+      <input type="radio" class="btn-check" name="options_base" id="option<%= index %>" autocomplete="off">
+      <%= format_currency(amount) %>
+    </label>
+  <% end %>
+
+  <%= f.hidden_field :opening_balance_in_dollars %>
+</div>

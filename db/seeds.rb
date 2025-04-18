@@ -293,9 +293,9 @@ TaskList.create!([
       { name: 'Notify Family and Friends',  task_type_id: 1, position: 1 },
       { name: 'Contact Hospital',           task_type_id: 2, position: 2 },
       { name: 'Arrange for Transportation', task_type_id: 3, position: 3 },
-      { name: 'Arrange for Child Care',    task_type_id: 4, position: 4 },
-      { name: 'Arrange for Pet Care',      task_type_id: 5, position: 5 },
-      { name: 'Arrange for Meals',         task_type_id: 6, position: 6 },
+      { name: 'Arrange for Child Care',     task_type_id: 4, position: 4 },
+      { name: 'Arrange for Pet Care',       task_type_id: 5, position: 5 },
+      { name: 'Arrange for Meals',          task_type_id: 6, position: 6 },
     ]
   },
   {
@@ -303,11 +303,11 @@ TaskList.create!([
     listable_type: 'Workspace',
     created_by: User.first,
     tasks_attributes: [
-      { name: 'Put away sharp objects', task_type_id: 1, position: 1 },
+      { name: 'Put away sharp objects',     task_type_id: 1, position: 1 },
       { name: 'Put away cleaning supplies', task_type_id: 2, position: 2 },
-      { name: 'Put away medications', task_type_id: 3, position: 3 },
-      { name: 'Put away small objects', task_type_id: 4, position: 4 },
-      { name: 'Put away cords', task_type_id: 5, position: 5 },
+      { name: 'Put away medications',       task_type_id: 3, position: 3 },
+      { name: 'Put away small objects',     task_type_id: 4, position: 4 },
+      { name: 'Put away cords',             task_type_id: 5, position: 5 },
     ]
   },
 ])
@@ -370,7 +370,7 @@ Campaign.all.each do |campaign|
         name:        "#{task_type.name}",
         description: "This is a description for #{task_type.name}",
         created_by:  User.first,
-        start_at:    1.week.from_now,
+        start_at:    (-5..0).to_a.sample.days.from_now,
       )
     end
   end

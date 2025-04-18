@@ -26,6 +26,8 @@ class User < ApplicationRecord
   has_many :accepted_task_offers,      class_name: "TaskOffer",    foreign_key: :accepted_by_id
   has_many :received_distributions,    class_name: "Distribution", foreign_key: :transferred_to_id
   has_many :created_distributions,     class_name: "Distribution", foreign_key: :created_by_id
+  has_many :created_gift_cards,        class_name: "GiftCard",     foreign_key: :created_by_id
+  has_many :claimed_gift_cards,        class_name: "GiftCard",     foreign_key: :claimed_by_id
   has_many :transferred_distributions, class_name: "Distribution", foreign_key: :transferred_by_id
   has_many :paid_out_distributions,    class_name: "Distribution", foreign_key: :paid_out_by_id
   has_many :chats,                     through: :user_participations, source: :participatable, source_type: "Chat"

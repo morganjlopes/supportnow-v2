@@ -1,39 +1,41 @@
-<section class='my-4'>
-  <div class='card shadow'>
-    <div class='card-header'>
-      <h3 class='card-title'>
-        <%= icon('donations', 'me-1') %>
-        Donate
-      </h3>
-    </div>
-
-    <form id="new_donation_form" action='<%= new_donation_path %>' method='get'>
-      <%= hidden_field_tag 'initialized_at', Time.now.to_i %>
-      
-      <div class='card-body'>
-        <%= render 'public/donations/fields/frequency' %>
-        <%= render 'public/donations/fields/intended_gift_options' %>
-        <%= render 'public/donations/fields/intended_gift_in_dollars', currency_code: @campaign.currency_code %>
-      </div>
-      
-      <div class='card-footer'>
-        <button class="btn btn-tertiary btn-lg btn-min" type="submit">
+<% if section.section_size == 'large' %>
+  <section class='my-4'>
+    <div class='card shadow'>
+      <div class='card-header'>
+        <h3 class='card-title'>
+          <%= icon('donations', 'me-1') %>
           Donate
-        </button>
+        </h3>
       </div>
-    </form>
-  </div>
-</section>
 
-<section class='my-4'>
-  <div class='card shadow'>
-    <div class='card-body p-5'>
-      <%= link_to 'Donate', new_donation_path, class: 'btn btn-tertiary btn-lg btn-min float-end' %>
-
-      <h3 class='card-title mt-2'>
-        <%= icon('donations', 'me-1') %>
-        Donate
-      </h3>
+      <form id="new_donation_form" action='<%= new_donation_path %>' method='get'>
+        <%= hidden_field_tag 'initialized_at', Time.now.to_i %>
+        
+        <div class='card-body'>
+          <%= render 'public/donations/fields/frequency' %>
+          <%= render 'public/donations/fields/intended_gift_options' %>
+          <%= render 'public/donations/fields/intended_gift_in_dollars', currency_code: @campaign.currency_code %>
+        </div>
+        
+        <div class='card-footer'>
+          <button class="btn btn-tertiary btn-lg btn-min" type="submit">
+            Donate
+          </button>
+        </div>
+      </form>
     </div>
-  </div>
-</section>
+  </section>
+<% else %>
+  <section class='my-4'>
+    <div class='card shadow'>
+      <div class='card-body p-5'>
+        <%= link_to 'Donate', new_donation_path, class: 'btn btn-outline-tertiary btn-lg btn-min float-end' %>
+
+        <h3 class='card-title mt-2'>
+          <%= icon('donations', 'me-1') %>
+          Donate
+        </h3>
+      </div>
+    </div>
+  </section>
+<% end %>

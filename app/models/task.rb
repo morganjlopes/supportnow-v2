@@ -20,6 +20,7 @@ class Task < ApplicationRecord
     joins(:task_type).where(task_types: { slug: slugs })
   }
   scope :meals, -> { by_task_types(['meals']) }
+  scope :by_date, -> { group_by(&:start_on) }
 
   enum :priority, {
     low: 0,

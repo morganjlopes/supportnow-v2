@@ -1,71 +1,73 @@
-<section class='my-4'>
-  <div class='card'>
-    <div class='card-header'>
-      <h3 class='card-title'>
-        <%= icon('share', 'me-1') %>
-        Share
-      </h3>
-    </div>
+<% if section.section_size == 'large' %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-header'>
+        <h3 class='card-title'>
+          <%= icon('share', 'me-1') %>
+          Share
+        </h3>
+      </div>
 
-    <div class='card-body'>
-      <div class='row text-center'>
-        <div class='col-4'>
-          <%= link_to '', class: 'btn py-3' do %>
-            <i class='fa-brands fa-facebook fa-xl'></i><br>
-            facebook
-          <% end %>
+      <div class='card-body'>
+        <div class='row text-center'>
+          <div class='col-4'>
+            <%= link_to '', class: 'btn py-3' do %>
+              <i class='fa-brands fa-facebook fa-xl'></i><br>
+              facebook
+            <% end %>
+          </div>
+          <div class='col-4'>
+            <%= link_to '', class: 'btn py-3' do %>
+              <i class='fa-brands fa-twitter fa-xl'></i><br>
+              twitter
+            <% end %>
+          </div>
+          <div class='col-4'>
+            <%= link_to '', class: 'btn py-3' do %>
+              <i class='fa-light fa-envelope fa-xl'></i><br>
+              envelope
+            <% end %>
+          </div>
+          <div class='col-4'>
+            <%= link_to '', class: 'btn py-3' do %>
+              <i class='fa-light fa-sms fa-xl'></i><br>
+              sms
+            <% end %>
+          </div>
+          <div class='col-4'>
+            <%= link_to '', class: 'btn py-3' do %>
+              <i class='fa-light fa-qrcode fa-xl'></i><br>
+              qrcode
+            <% end %>
+          </div>
+          <div class='col-4'>
+            <%= link_to '', class: 'btn py-3' do %>
+              <i class='fa-light fa-print fa-xl'></i><br>
+              print
+            <% end %>
+          </div>
         </div>
-        <div class='col-4'>
-          <%= link_to '', class: 'btn py-3' do %>
-            <i class='fa-brands fa-twitter fa-xl'></i><br>
-            twitter
-          <% end %>
-        </div>
-        <div class='col-4'>
-          <%= link_to '', class: 'btn py-3' do %>
-            <i class='fa-light fa-envelope fa-xl'></i><br>
-            envelope
-          <% end %>
-        </div>
-        <div class='col-4'>
-          <%= link_to '', class: 'btn py-3' do %>
-            <i class='fa-light fa-sms fa-xl'></i><br>
-            sms
-          <% end %>
-        </div>
-        <div class='col-4'>
-          <%= link_to '', class: 'btn py-3' do %>
-            <i class='fa-light fa-qrcode fa-xl'></i><br>
-            qrcode
-          <% end %>
-        </div>
-        <div class='col-4'>
-          <%= link_to '', class: 'btn py-3' do %>
-            <i class='fa-light fa-print fa-xl'></i><br>
-            print
-          <% end %>
+      </div>
+
+      <div class='card-footer'>
+        <div class="input-group">
+          <input type="text" class="form-control rounded-start-5" aria-label="Share URL" value="<%= url_for(only_path: false) %>" aria-describedby="button-addon2">
+          <button class="btn btn-tertiary btn-lg btn-min" type="button" id="button-addon2">Copy & Share</button>
         </div>
       </div>
     </div>
+  </section>
+<% else %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-body p-5'>
+        <%= link_to 'Share', '#', class: 'btn btn-tertiary btn-lg btn-min float-end' %>
 
-    <div class='card-footer'>
-      <div class="input-group">
-        <input type="text" class="form-control rounded-start-5" aria-label="Share URL" value="<%= url_for(only_path: false) %>" aria-describedby="button-addon2">
-        <button class="btn btn-tertiary btn-lg btn-min" type="button" id="button-addon2">Copy & Share</button>
+        <h3 class='card-title mt-2'>
+          <%= icon('share', 'me-1') %>
+          Share
+        </h3>
       </div>
     </div>
-  </div>
-</section>
-
-<section class='my-4'>
-  <div class='card'>
-    <div class='card-body p-5'>
-      <%= link_to 'Share', '#', class: 'btn btn-tertiary btn-lg btn-min float-end' %>
-
-      <h3 class='card-title mt-2'>
-        <%= icon('share', 'me-1') %>
-        Share
-      </h3>
-    </div>
-  </div>
-</section>
+  </section>
+<% end %>

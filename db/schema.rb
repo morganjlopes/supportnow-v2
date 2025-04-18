@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_16_021951) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_16_023614) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -381,6 +381,40 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_16_021951) do
     t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
   end
 
+  create_table "gift_cards", force: :cascade do |t|
+    t.bigint "created_by_id", null: false
+    t.bigint "donation_id", null: false
+    t.string "donatable_type"
+    t.bigint "donatable_id"
+    t.bigint "beneficiary_id"
+    t.bigint "merchant_id"
+    t.bigint "task_type_id"
+    t.bigint "claimed_by_id"
+    t.string "provider", default: "gyft"
+    t.string "delivery_method", default: "email"
+    t.string "currency_code", default: "USD"
+    t.string "provider_reference_id"
+    t.jsonb "provider_metadata_json"
+    t.datetime "claimed_at"
+    t.string "claim_url"
+    t.datetime "expires_at"
+    t.string "token"
+    t.integer "opening_balance_in_cents"
+    t.integer "current_balance_in_cents"
+    t.string "status"
+    t.string "slug"
+    t.uuid "uuid", default: -> { "gen_random_uuid()" }
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["beneficiary_id"], name: "index_gift_cards_on_beneficiary_id"
+    t.index ["claimed_by_id"], name: "index_gift_cards_on_claimed_by_id"
+    t.index ["created_by_id"], name: "index_gift_cards_on_created_by_id"
+    t.index ["donatable_type", "donatable_id"], name: "index_gift_cards_on_donatable"
+    t.index ["donation_id"], name: "index_gift_cards_on_donation_id"
+    t.index ["merchant_id"], name: "index_gift_cards_on_merchant_id"
+    t.index ["task_type_id"], name: "index_gift_cards_on_task_type_id"
+  end
+
   create_table "groups", force: :cascade do |t|
     t.bigint "workspace_id"
     t.string "name"
@@ -407,6 +441,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_16_021951) do
     t.datetime "updated_at", null: false
     t.bigint "parent_id"
     t.index ["parent_id"], name: "index_locations_on_parent_id"
+  end
+
+  create_table "merchant_task_types", force: :cascade do |t|
+    t.bigint "merchant_id", null: false
+    t.bigint "task_type_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["merchant_id"], name: "index_merchant_task_types_on_merchant_id"
+    t.index ["task_type_id"], name: "index_merchant_task_types_on_task_type_id"
   end
 
   create_table "merchants", force: :cascade do |t|
@@ -814,9 +857,17 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_16_021951) do
   add_foreign_key "donations", "users", column: "dedicated_to_id"
   add_foreign_key "donations", "users", column: "refunded_by_id"
   add_foreign_key "entities", "entities", column: "parent_id"
+  add_foreign_key "gift_cards", "donations"
+  add_foreign_key "gift_cards", "merchants"
+  add_foreign_key "gift_cards", "task_types"
+  add_foreign_key "gift_cards", "users", column: "beneficiary_id"
+  add_foreign_key "gift_cards", "users", column: "claimed_by_id"
+  add_foreign_key "gift_cards", "users", column: "created_by_id"
   add_foreign_key "groups", "users", column: "created_by_id"
   add_foreign_key "groups", "workspaces"
   add_foreign_key "locations", "locations", column: "parent_id"
+  add_foreign_key "merchant_task_types", "merchants"
+  add_foreign_key "merchant_task_types", "task_types"
   add_foreign_key "messages", "messages", column: "parent_id"
   add_foreign_key "messages", "users"
   add_foreign_key "pathway_runs", "ahoy_visits"

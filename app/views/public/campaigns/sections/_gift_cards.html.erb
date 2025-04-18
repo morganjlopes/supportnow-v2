@@ -1,43 +1,42 @@
-<section class='my-4'>
-  <div class='card'>
-    <div class='card-header'>
-      <h3 class='card-title'>
-        <%= icon('gift_cards', 'me-1') %>
-        Gift Cards
-      </h3>
-    </div>
-
-    <div class='card-body'>
-      <label>How would you like to help</label><br>
-      // Logos
-      <div class='row' style='--bs-gutter-x: 0.5rem;'>
-        <% ['25', '50', '100', '150', '200', '250'].each_with_index do |amount, index| %>
-          <div class='col-4'>
-            <input type="radio" class="btn-check" name="options_base" id="option<%= index %>" autocomplete="off">
-            <label class="btn btn-outline-secondary btn-lg w-100 mb-2 data-insert" for="option<%= index %>"><%= format_currency(amount) %></label>
-          </div>
-        <% end %>
+<% if section.section_size == 'large' %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-header'>
+        <h3 class='card-title'>
+          <%= icon('gift_cards', 'me-1') %>
+          Gift Cards
+        </h3>
       </div>
 
-    </div>
+      <%= simple_form_for([@campaign.gift_cards.new(opening_balance_in_dollars: Setting.default_gift_card_amount_in_dollars)]) do |f| %>
+        <%= f.error_notification %>
+        <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+        <%= f.input :donatable_type, as: :hidden %>
+        <%= f.input :donatable_id, as: :hidden %>
 
-    <div class='card-footer'>
-      <a class='btn btn-tertiary btn-lg btn-min' href='/campaigns/1/donations/new'>
-        Give
-      </a>
-    </div>
-  </div>
-</section>
+        <div class='card-body'>
+          <%= render 'public/gift_cards/fields_new', f: f %>
+        </div>
 
-<section class='my-4'>
-  <div class='card'>
-    <div class='card-body p-5'>
-      <%= link_to 'Give', new_donation_path, class: 'btn btn-tertiary btn-lg btn-min float-end' %>
-
-      <h3 class='card-title mt-2'>
-        <%= icon('gift_cards', 'me-1') %>
-        Gift Cards
-      </h3>
+        <div class='card-footer'>
+          <a class='btn btn-tertiary btn-lg btn-min' href='/campaigns/1/donations/new'>
+            Give
+          </a>
+        </div>
+      <% end %>
     </div>
-  </div>
-</section>
+  </section>
+<% else %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-body p-5'>
+        <%= link_to 'Give', new_gift_card_path, class: 'btn btn-primary-light btn-lg btn-min float-end' %>
+
+        <h3 class='card-title mt-2'>
+          <%= icon('gift_cards', 'me-1') %>
+          Gift Cards
+        </h3>
+      </div>
+    </div>
+  </section>
+<% end %>

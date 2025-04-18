@@ -1,0 +1,47 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  provider: MyString
+  provider_reference_id: MyString
+  provider_metadata_json: 
+  created_by: one
+  merchant: one
+  donation: one
+  donatable: one
+  beneficiary: one
+  task_type: one
+  claimed_by: one
+  claimed_at: 2025-04-15 16:36:14
+  claim_url: MyString
+  expires_at: 2025-04-15 16:36:14
+  delivery_method: MyString
+  token: MyString
+  opening_balance_in_cents: 1
+  current_balance_in_cents: 1
+  status: MyString
+  currency_code: MyString
+  slug: MyString
+  uuid: 
+
+two:
+  provider: MyString
+  provider_reference_id: MyString
+  provider_metadata_json: 
+  created_by: two
+  merchant: two
+  donation: two
+  donatable: two
+  beneficiary: two
+  task_type: two
+  claimed_by: two
+  claimed_at: 2025-04-15 16:36:14
+  claim_url: MyString
+  expires_at: 2025-04-15 16:36:14
+  delivery_method: MyString
+  token: MyString
+  opening_balance_in_cents: 1
+  current_balance_in_cents: 1
+  status: MyString
+  currency_code: MyString
+  slug: MyString
+  uuid: 

@@ -22,6 +22,9 @@ class Post < ApplicationRecord
     page:    1,
     faq:     2,
     product: 3,
+    grant:   4,
+    event:   5,
+    update:  6,
   }
 
   attr_accessor :tags_array

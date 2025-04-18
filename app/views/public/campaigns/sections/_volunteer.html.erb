@@ -1,53 +1,106 @@
-<% tasks = @campaign.public_tasks %>
-<% tasks = @campaign.public_tasks.by_task_types(section.scopes) if section.scopes.present? %>
+<% random_id      = SecureRandom.hex(4) %>
+<% default_layout = section.scopes.present? ? 'calendar' : 'list' %>
+<% tasks          = @campaign.public_tasks %>
+<% tasks          = @campaign.public_tasks.by_task_types(section.scopes) if section.scopes.present? %>
+<% tasks_by_date  = tasks.by_date %>
 
-<section class='my-4'>
-  <div class='card'>
-    <div class='card-header'>
-      <div class='float-end btn-group'>
-        <%= link_to '#', class: "btn btn-outline-secondary px-3 active" do %>
-          <%= icon('layout-list') %>
-        <% end %>
+<% if section.section_size == 'large' %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-header'>
+        <div class='float-end btn-group'>
+      
+          <div class="btn-group" role="group" aria-label="Toggle view">
+            <input type="radio" class="btn-check data-toggle" name="layoutToggle<%= random_id %>" id="listView<%= random_id %>" autocomplete="off" data-toggle-target='#formatList<%= random_id %>' <%= 'checked' if default_layout == 'list' %>>
+            <label class="btn btn-outline-secondary" for="listView<%= random_id %>">
+              <%= icon('layout-list') %>
+            </label>
 
-        <%= link_to '#', class: "btn btn-outline-secondary px-3" do %>
-          <%= icon('layout-calendar') %>
-        <% end %>
+            <input type="radio" class="btn-check data-toggle" name="layoutToggle<%= random_id %>" id="calendarView<%= random_id %>" autocomplete="off" data-toggle-target='#formatCalendar<%= random_id %>' <%= 'checked' if default_layout == 'calendar' %>>
+            <label class="btn btn-outline-secondary" for="calendarView<%= random_id %>">
+              <%= icon('layout-calendar') %>
+            </label>
+          </div>
+        </div>
+
+        <h3 class='card-title'>
+          <%= icon('volunteer', 'me-1') %>
+          <%= section.name.present? ? section.name : "Volunteer" %>
+        </h3>
       </div>
 
-      <h3 class='card-title'>
-        <%= icon('volunteer', 'me-1') %>
-        <%= section.name.present? ? section.name : "Volunteer" %>
-      </h3>
+      <div class='card-body'>
+        <div class="<%= 'd-none' unless default_layout == 'calendar' %>" id="formatCalendar<%= random_id %>">
+          <div id="calendar" class='calendar-preview-wrapper'>
+            <h2 id="month" class='mb-2'>
+              <%= link_to url_for(date: @date.prev_month), class: 'float-start' do %>
+                <i class='fa-light fa-chevron-left'></i>
+              <% end %>
+              <%= @date.strftime("%B %Y") %>
+              <%= link_to url_for(date: @date.next_month), class: 'float-end' do %>
+                <i class='fa-light fa-chevron-right'></i>
+              <% end %>
+            </h2>
 
+            <div class='card'>
+              <%= calendar @date do |date| %>
+                <p class='small'><%= date.day %></p>
+
+                <%= link_to pluralize(tasks_by_date[date]&.count, 'task'), '', class: 'btn btn-outline-dark btn-sm' if tasks_by_date[date].present? %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <div class="<%= 'd-none' unless default_layout == 'list' %>" id="formatList<%= random_id %>">
+          <% tasks.first(7).each do |task| %>
+            <div class='card mb-2 shadow-on-hover border-tertiary-on-hover'>
+              <div class='card-body p-2'>
+                <div class="d-flex align-items-center">
+                  <div class="flex-shrink-0 pe-3 me-3 border-1 border-end">
+                    <p class='mb-0' style='line-height: 20px;'>
+                      <strong class='d-block'><%= task.start_at.strftime('%b %e') %></strong>
+                      <%= task.start_at.strftime('%a') %>
+                    </p>
+                  </div>
+                  <div class="flex-grow-1">
+                    <%= link_to task.name, '#', class: 'stretched-link text-dark text-decoration-none' %>
+                    <div class='w-icon float-end text-center'>
+                      <%= icon(task.task_type.slug, 'me-1') %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class='card-footer text-center'>
+        <div class='row'>
+          <div class='col-sm-6'>
+            <p class='text-italic mb-0'>
+              Don't see anything that fits<br>your schedule or skills?
+            </p>
+          </div>
+          <div class='col-sm-6'>
+            <%= render 'public/task_offers/modal', offerable: section.campaign %>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
+<% else %>
+  <section class='my-4'>
+    <div class='card'>
+      <div class='card-body p-5'>
+        <%= link_to 'Choose', '#', class: 'btn btn-tertiary btn-lg btn-min float-end' %>
 
-    <div class='card-body'>
-      <%= tasks.count %> tasks available<br>
-      
-      <% tasks.each do |task| %>
-        <%= task.name %><br>
-      <% end %>
+        <h3 class='card-title mt-2'>
+          <%= icon('volunteer', 'me-1') %>
+          <%= section.name.present? ? section.name : "Volunteer" %>
+        </h3>
+      </div>
     </div>
-
-    <div class='card-footer'>
-      <a class='btn btn-primary-light btn-lg btn-min' href='/campaigns/1/updates'>
-        View all
-      </a>
-
-      <%= render 'public/task_offers/modal', offerable: section.campaign %>
-    </div>
-  </div>
-</section>
-
-<section class='my-4'>
-  <div class='card'>
-    <div class='card-body p-5'>
-      <%= link_to 'Choose', '#', class: 'btn btn-tertiary btn-lg btn-min float-end' %>
-
-      <h3 class='card-title mt-2'>
-        <%= icon('volunteer', 'me-1') %>
-        <%= section.name.present? ? section.name : "Volunteer" %>
-      </h3>
-    </div>
-  </div>
-</section>
+  </section>
+<% end %>
