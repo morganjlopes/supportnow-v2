@@ -1,0 +1,42 @@
+<div class='container w-md'>
+  <h1 class='text-center my-4'>
+    Payment Details
+  </h1>
+
+  <div class='card shadow'>
+    <div class='card-body'>
+      <label>
+        Incomplete
+        <em>- Awaiting Payment</em>
+      </label>
+
+      <table class='table'>
+        <tbody>
+          <tr>
+            <td>Your Donation Amount</td>
+            <td>
+              <%= link_to 'Edit Amount', edit_donation_path(@donation), class: 'btn btn-sm text-muted' %>
+            </td>
+            <td class='text-end'><%= cents_to_currency(@donation.intended_gift_in_cents) %></td>
+          </tr>
+          <tr>
+            <td>Roundup Amount</td>
+            <td>
+              <%= link_to 'Why roundup?', edit_donation_path(@donation), class: 'btn btn-sm text-muted' %>
+            </td>
+            <td class='text-end'><%= cents_to_currency(@donation.roundup_in_cents) %></td>
+          </tr>
+          <tr class='text-strong'>
+            <td class='border-bottom-0'>Total Charge</td>
+            <td class='border-bottom-0'>
+            </td>
+            <td class='border-bottom-0 text-end'><%= cents_to_currency(@donation.charged_in_cents) %></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <%= link_to 'Send Payment', '#', class: 'btn btn-primary btn-lg w-100' %>
+    </div>
+  </div>
+
+</div>

@@ -34,6 +34,39 @@ class Setting < RailsSettings::Base
     "Thank you.",
   ].map { |x| "<p>#{x}</p>" }.join("\n")
 
+  field :default_donation_comment_options,             type: :text, default: [
+    "You’re not alone in this.",
+    "Sending you strength for the road ahead.",
+    "Thinking of you and your family.",
+    "Wishing you peace and resilience.",
+    "Hoping this helps in a small way.",
+    "Here for you — in spirit and in support.",
+    "Wishing you steadier days soon.",
+    "With care from afar.",
+    "Pulling for you every step of the way.",
+    "Just a little light for the path ahead.",
+    "You've got more people rooting for you than you know.",
+    "Small gift, big heart behind it.",
+    "From one human to another — you matter.",
+    "No one gets through this stuff alone.",
+    "Hope today feels a little more possible.",
+    "You’re doing better than you think.",
+    "We're standing with you — even from here.",
+    "This comes with a lot of hope attached.",
+    "One step at a time. You’ve got this.",
+    "We all need each other sometimes.",
+    "Wishing you moments of calm and clarity.",
+    "Rooting for you quietly but consistently.",
+    "Take what you need, when you need it.",
+    "A little reminder that people care.",
+    "Even small support can ripple wide.",
+    "May this bring a moment of ease.",
+    "Hoping this helps you breathe a bit easier.",
+    "You’re seen. You’re supported.",
+    "Peace to you and your people.",
+    "Whatever this helps cover — we’re glad to help."
+  ]
+
   field :free_monthly_transfers_count,                type: :integer, default: 2
   field :default_transfer_float_fee_percentage,       type: :decimal, default: 3.0
   field :additional_monthly_transfers_fee_percentage, type: :integer, default: 2.0

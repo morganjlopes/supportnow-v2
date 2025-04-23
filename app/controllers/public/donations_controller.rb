@@ -1,5 +1,5 @@
 class Public::DonationsController < ApplicationController
-  before_action :set_donation, only: %i[ show edit update destroy ]
+  before_action :set_donation, only: %i[ show pay edit update destroy ]
 
   def show
   end
@@ -7,18 +7,25 @@ class Public::DonationsController < ApplicationController
   def new
     @donation = Donation.new(
       intended_gift_in_dollars: params[:intended_gift_in_dollars].to_i,
+      donatable_id: params[:donatable_id],
+      donatable_type: params[:donatable_type],
     )
+
+    @donation.build_comment
   end
 
   def edit
   end
 
+  def pay 
+  end
+
   def create
     @donation = Donation.new(donation_params)
-
+    
     respond_to do |format|
       if @donation.save
-        format.html { redirect_to @donation, notice: "Donation was successfully created." }
+        format.html { redirect_to pay_donation_path(@donation), notice: "Donation was successfully created." }
       else
         format.html { render :new, status: :unprocessable_entity }
       end
@@ -49,10 +56,15 @@ class Public::DonationsController < ApplicationController
         :donatable_id,
         :donatable_type,
         :user_id,
+        :user_first_name,
+        :user_last_name,
+        :user_email,
+        :user_comment,
         :source_schedule_id,
         :taskable_id,
         :taskable_type,
         :comment_id,
+        :intended_gift_in_dollars,
         :intended_gift_in_cents,
         :roundup_in_cents,
         :actual_gift_in_cents,
@@ -84,7 +96,11 @@ class Public::DonationsController < ApplicationController
         :dedicated_to_id,
         :uuid,
         :slug, 
-        :displayed_roundup_percentage
+        :displayed_roundup_percentage,
+        comment_attributes: [
+          :id,
+          :content
+        ]
       ])
     end
 end

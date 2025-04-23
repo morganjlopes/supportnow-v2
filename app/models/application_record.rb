@@ -6,6 +6,10 @@ class ApplicationRecord < ActiveRecord::Base
   scope :contains, -> (q) { where("name iLIKE ?", "%#{q}%") }
   scope :recent, -> { where('created_at > ?', 1.month.ago) }
 
+  def convert_dollars_to_cents(dollars)
+    (dollars.to_f * 100).round
+  end
+
   def self.filter_options
     {
       'All' => 'all',

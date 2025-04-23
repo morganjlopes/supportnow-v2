@@ -10,6 +10,8 @@
 
       <form id="new_donation_form" action='<%= new_donation_path %>' method='get'>
         <%= hidden_field_tag 'initialized_at', Time.now.to_i %>
+        <%= text_field_tag :donatable_id, @campaign.id %>
+        <%= text_field_tag :donatable_type, @campaign.class.name %>
         
         <div class='card-body'>
           <%= render 'public/donations/fields/frequency' %>

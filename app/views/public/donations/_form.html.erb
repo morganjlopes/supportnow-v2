@@ -6,25 +6,41 @@
       <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
       <%= f.hidden_field :taskable_type %>
       <%= f.hidden_field :taskable_id %>
+      <%= f.hidden_field :donatable_id %>
+      <%= f.hidden_field :donatable_type %>
 
       <div class="form-inputs">
         <%= render 'public/donations/fields/frequency' %>
-        <%= render 'public/donations/fields/intended_gift_in_dollars', currency_code: 'USD' %>
+        <%= render 'public/donations/fields/intended_gift_in_dollars', currency_code: 'USD', f: f %>
         
-        <div class='field mt-4'>
-          <label>Your Email</label><br>
+        <div class='row mt-4'>
+          <div class='col'>
+            <div class='field field-float'>
+              <%= f.input :user_first_name, label: 'First Name', input_html: { class: 'form-control', autofocus: true, autocomplete: 'given-name' } %>
+            </div>
+          </div>
+          <div class='col'>
+            <div class='field field-float'>
+              <%= f.input :user_last_name, label: 'Last Name', input_html: { class: 'form-control', autocomplete: 'family-name' } %>
+            </div>
+          </div>
+        </div>
+
+        <div class='field field-float'>
+          <%= f.input :user_email, label: 'Email', input_html: { class: 'form-control', autocomplete: 'email' } %>
+        </div>
+
+        <div class='field field-float'>
+          <%= f.input :user_comment, as: :text, input_html: { class: 'form-control h-form-control' }, label: 'Leave a few words of support' %>
+          <%= render 'shared/ai_suggestions/options_simple', suggestions_json: Setting.default_donation_comment_options.sample(10), input_selector: '#donation_comment_attributes_content' %>
         </div>
 
         <div class='field'>
-          <label>Words of Support</label><br>
+          <%= f.input :is_anonymous, wrapper: :switch, label: "Display my name publically as 'Anonymous'" %>
         </div>
 
         <div class='field'>
-          <label>Display my name publically as 'Anonymous'</label><br>
-        </div>
-
-        <div class='field'>
-          <label>Ensure this family keeps 100% of my donation</label><br>
+          <%= f.input :has_roundup, wrapper: :switch, label: "Ensure this family keeps 100% of my donation" %>
         </div>
       </div>
 

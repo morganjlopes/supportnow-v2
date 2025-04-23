@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_16_023614) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_23_012225) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -346,6 +346,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_16_023614) do
     t.string "slug"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "user_details_json"
     t.index ["comment_id"], name: "index_donations_on_comment_id"
     t.index ["dedicated_to_id"], name: "index_donations_on_dedicated_to_id"
     t.index ["distribution_id"], name: "index_donations_on_distribution_id"

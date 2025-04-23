@@ -24,4 +24,8 @@ module FormatHelper
       'Just now'
     end
   end
+
+  def cents_to_currency(cents, precision = 0)
+    format_currency(cents.to_f / 100, precision)
+  end
 end

@@ -20,7 +20,11 @@ Rails.application.routes.draw do
     resources :pathway_runs,        path: 'runs'
     resources :task_offers
     resources :reminders, except: [:index]
-    resources :donations, except: [:index]
+    resources :donations, except: [:index] do 
+      member do
+        get :pay
+      end
+    end
     resources :gift_cards
   end
   

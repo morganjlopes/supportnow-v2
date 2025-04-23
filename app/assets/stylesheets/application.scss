@@ -44,6 +44,10 @@ trix-editor,
   font-style: italic;
 }
 
+.text-strong {
+  font-weight: 600;
+}
+
 .w-icon,
 .dropdown-menu i {
   width: 1.3rem;
@@ -171,6 +175,15 @@ trix-editor,
   .h-form-control {
     min-height: 80px;
   }
+}
+
+.h-form-control {
+  height: 69px;
+}
+
+.form-switch,
+.form-check-label {
+  cursor: pointer;
 }
 
 .dropdown-toggle::after {
