@@ -1,5 +1,5 @@
 class Public::DonationsController < ApplicationController
-  before_action :set_donation, only: %i[ show pay edit update destroy ]
+  before_action :set_donation, only: %i[ show pay charge edit update destroy confirmation ]
 
   def show
   end
@@ -25,6 +25,7 @@ class Public::DonationsController < ApplicationController
     
     respond_to do |format|
       if @donation.save
+        # WIP: Build payment intent (for payment intent within the donation)
         format.html { redirect_to pay_donation_path(@donation), notice: "Donation was successfully created." }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -40,6 +41,19 @@ class Public::DonationsController < ApplicationController
         format.html { render :edit, status: :unprocessable_entity }
       end
     end
+  end
+
+  def charge
+    respond_to do |format|
+      if @donation.store_stripe_charge!
+        format.html { redirect_to confirmation_donation_path(@donation), notice: "Donation was successfully charged." }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def confirmation
   end
 
   def destroy
@@ -63,7 +77,6 @@ class Public::DonationsController < ApplicationController
         :source_schedule_id,
         :taskable_id,
         :taskable_type,
-        :comment_id,
         :intended_gift_in_dollars,
         :intended_gift_in_cents,
         :roundup_in_cents,

@@ -53,6 +53,7 @@ gem 'geocoder'
 gem "ahoy_matey"
 gem 'pg_search'
 gem 'acts_as_list'
+gem 'stripe'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_04_23_012225) do
+ActiveRecord::Schema[8.0].define(version: 2025_04_23_224455) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -347,10 +347,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_23_012225) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "user_details_json"
+    t.bigint "payment_method_id"
     t.index ["comment_id"], name: "index_donations_on_comment_id"
     t.index ["dedicated_to_id"], name: "index_donations_on_dedicated_to_id"
     t.index ["distribution_id"], name: "index_donations_on_distribution_id"
     t.index ["donatable_type", "donatable_id"], name: "index_donations_on_donatable"
+    t.index ["payment_method_id"], name: "index_donations_on_payment_method_id"
     t.index ["refunded_by_id"], name: "index_donations_on_refunded_by_id"
     t.index ["source_schedule_id"], name: "index_donations_on_source_schedule_id"
     t.index ["taskable_type", "taskable_id"], name: "index_donations_on_taskable"
@@ -560,6 +562,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_23_012225) do
     t.uuid "uuid", default: -> { "gen_random_uuid()" }
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "payment_setup_processor_id"
+    t.jsonb "payment_setup_processor_json"
     t.index ["created_by_id"], name: "index_payment_methods_on_created_by_id"
     t.index ["user_id"], name: "index_payment_methods_on_user_id"
   end
@@ -801,6 +805,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_23_012225) do
     t.uuid "uuid"
     t.boolean "is_admin", default: false
     t.bigint "mailing_address_id"
+    t.string "stripe_customer_id"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["mailing_address_id"], name: "index_users_on_mailing_address_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
@@ -853,6 +858,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_04_23_012225) do
   add_foreign_key "distributions", "users", column: "transferred_to_id"
   add_foreign_key "donations", "distributions"
   add_foreign_key "donations", "messages", column: "comment_id"
+  add_foreign_key "donations", "payment_methods"
   add_foreign_key "donations", "recurring_schedules", column: "source_schedule_id"
   add_foreign_key "donations", "users"
   add_foreign_key "donations", "users", column: "dedicated_to_id"

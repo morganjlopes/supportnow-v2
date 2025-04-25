@@ -23,6 +23,8 @@ Rails.application.routes.draw do
     resources :donations, except: [:index] do 
       member do
         get :pay
+        put :charge
+        get :confirmation
       end
     end
     resources :gift_cards

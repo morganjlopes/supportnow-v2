@@ -28,7 +28,6 @@ class Workspace < ApplicationRecord
   has_many :events,  -> { where(post_type: :event) },  class_name: "Post", as: :postable
   has_many :grants,  -> { where(post_type: :grant) },  class_name: "Post", as: :postable
 
-
   has_rich_text :description
 
   validates :name, presence: true, uniqueness: true

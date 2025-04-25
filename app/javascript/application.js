@@ -260,25 +260,85 @@ document.addEventListener('turbo:load', () => {
     });
   }
 
-  const pickerOptions = {
-    parent: document.querySelector('.emojiMart'),
-    onEmojiSelect: handleEmojiSelect,
-    icons: 'auto',
-    theme: currentTheme,
-  }
+  const cardElementDiv = document.getElementById("card-element");
+  const checkoutForm  = document.getElementById("donationPaymentMethod");
+  const submitButton  = document.getElementById("submit-button");
+  const errorDisplay  = document.getElementById("card-errors");
+
+  if (!cardElementDiv) return; // Exit if not on payment page
+
+  const publicKey    = cardElementDiv.dataset.publicKey;
+  const intentSecret = cardElementDiv.dataset.intentSecret;
+  const returnUrl    = cardElementDiv.dataset.returnUrl || "/thank_you";
   
-  const picker = new EmojiMart.Picker(pickerOptions);
+  const appearance = {
+    variables: {
+      colorPrimary:     '#3fa9f5',
+      colorPrimaryText: '#3fa9f5'
+    },
+    rules: {
+      '.AccordionItem': {
+        borderRadius: '1rem',
+        borderColor:  '#0000002d',
+      },
+    }
+  };
 
-  function handleEmojiSelect(emoji) {
-    const emoji_input    = document.querySelector('#reaction_emoji'),
-          unified_input  = document.querySelector('#reaction_unified'),
-          keywords_input = document.querySelector('#reaction_keywords'),
-          form           = emoji_input.closest('form');
+  const options = {
+    layout: {
+      type:                'accordion',
+      defaultCollapsed:    false,
+      radios:             false,
+      spacedAccordionItems: true
+    }
+  };
 
-    emoji_input.value    = emoji['native'];
-    unified_input.value  = emoji['unified'];
-    keywords_input.value = emoji['keywords'];
+  const stripe         = Stripe(publicKey);
+  const elements       = stripe.elements({ clientSecret: intentSecret, appearance });
+  const paymentElement = elements.create('payment', options);
 
-    form.requestSubmit();
-  }
+  paymentElement.mount("#card-element");
+
+  paymentElement.on("change", (event) => {
+    if (errorDisplay) {
+      errorDisplay.textContent = event.error ? event.error.message : "";
+    }
+  });
+
+  checkoutForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    
+    // Disable form submission to prevent double charges
+    submitButton.disabled = true;
+    if (errorDisplay) {
+      errorDisplay.textContent = "";
+    }
+
+    try {
+      const { error } = await stripe.confirmPayment({
+        elements,
+        confirmParams: {
+          return_url: returnUrl,
+        },
+        redirect:  'if_required',
+      });
+
+      if (error) {
+        if (errorDisplay) {
+          errorDisplay.textContent = error.message || "An unexpected error occurred.";
+        }
+        console.error("Payment failed:", error);
+        submitButton.disabled = false;
+      } else {
+        // allow the form to submit
+        checkoutForm.submit();
+      }
+    } catch (err) {
+      console.error("Payment error:", err);
+      if (errorDisplay) {
+        errorDisplay.textContent = "An unexpected error occurred. Please try again.";
+      }
+      submitButton.disabled = false;
+    }
+  });
 })

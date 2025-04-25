@@ -37,6 +37,7 @@ class User < ApplicationRecord
   scope :contains, ->(query) { where("first_name ILIKE ? OR last_name ILIKE ? OR email ILIKE ?", "%#{query}%", "%#{query}%", "%#{query}%") }
 
   before_save :_ensure_admin_chat
+  before_save :_ensure_stripe_customer_id
 
   def name
     "#{first_name} #{last_name}"
@@ -73,5 +74,22 @@ class User < ApplicationRecord
       name:          "SupportNow Team",
       first_message: Setting.default_message_content,
     )
+  end
+
+  def _ensure_stripe_customer_id
+    return if stripe_customer_id.present?
+
+    stripe_customer = Stripe::Customer.create(
+      name:     self.name,
+      email:    self.email,
+      metadata: {
+        uuid: self.uuid,
+      }
+    )
+
+    self.stripe_customer_id = stripe_customer.id
+
+    rescue Stripe::StripeError => e
+      Rails.logger.error("Stripe Error: #{e.message}")
   end
 end
