@@ -1,4 +1,21 @@
-<%= render 'public/reminders/modal_form', reminder: @campaign.reminders.new(name: "Check in on '#{@campaign.name}'"), btn_classes: 'btn btn-outline-primary btn-sm' %>
+
+<ul class='list-inline'>
+  <li class='list-inline-item'>
+    <%= link_to '#', class: 'btn text-success border-success btn-sm' do %>
+      <i class='fa-solid fa-lock me-1'></i>
+      Safe & Secure
+    <% end %>
+  </li>
+  <li class='list-inline-item'>
+    <%= link_to '#', class: 'btn text-warning border-warning btn-sm' do %>
+      <i class='fa-solid fa-star me-1'></i>
+      Rated Excellent
+    <% end %>
+  </li>
+  <li class='list-inline-item float-end'>
+    <%= render 'public/reminders/modal_form', reminder: @campaign.reminders.new(name: "Check in on '#{@campaign.name}'"), btn_classes: 'btn btn-outline-primary btn-sm' %>
+  </li>
+</ul>
 
 <section class='my-4'>
   <%= section.campaign.description %>

@@ -9,18 +9,20 @@
       </div>
 
       <div class='card-body'>
-        <% section.campaign.workspace.updates.each do |update| %>
-          <h4><%= update.name %></h4>
-          <%= format_date(update.published_at) %>
+        <% section.campaign.workspace.updates.each_with_index do |update, index| %>
+          <div class='mb-4 <%= index.zero? ? '' : 'border-top pt-4' %>'>
+            <em class='text-muted small float-end'><%= format_date(update.created_at) %></em>
+            <h4><%= update.name %></h4>
+          </div>
         <% end %>
       </div>
 
       <div class='card-footer'>
-        <a class='btn btn-primary-light btn-lg btn-min' href='/campaigns/1/updates'>
-          View all
-        </a>
         <a class='btn btn-light btn-lg btn-min' href='/campaigns/1/updates/new'>
           Request an Update
+        </a>
+        <a class='btn btn-primary-light btn-lg btn-min' href='/campaigns/1/updates'>
+          View all
         </a>
       </div>
     </div>

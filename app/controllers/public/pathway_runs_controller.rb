@@ -1,4 +1,5 @@
 class Public::PathwayRunsController < ApplicationController
+  before_action :set_hide_navigation
   before_action :set_pathway_run, only: %i[ show edit update destroy ]
 
   def index
@@ -73,8 +74,8 @@ class Public::PathwayRunsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_pathway_run
-      @pathway_run = PathwayRun.find(params.expect(:id))
-      @pathway     = @pathway_run.pathway
+      @pathway_run     = PathwayRun.find(params.expect(:id))
+      @pathway         = @pathway_run.pathway
     end
 
     # Only allow a list of trusted parameters through.
@@ -104,5 +105,9 @@ class Public::PathwayRunsController < ApplicationController
       else
         raise "PathwayRunController: Unknown pathable_type: #{params[:pathway_run][:pathable_type]}"
       end
+    end
+
+    def set_hide_navigation
+      @hide_navigation = true
     end
 end

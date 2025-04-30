@@ -2,6 +2,26 @@ $primary: #0030b9;
 
 @import "bootstrap";
 
+@import url('https://fonts.googleapis.com/css2?family=Gentium+Book+Basic:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@font-face {
+  font-family: 'PPAgrandir-WideRegular';
+  font-weight: 500;
+  src: url('PPAgrandir-WideRegular.ttf');
+}
+
+@font-face {
+  font-family: 'PPAgrandir-WideBold';
+  font-weight: 600;
+  src: url('PPAgrandir-WideBold.ttf');
+}
+
+@font-face {
+  font-family: 'FTPolar-Regular';
+  font-weight: 400;
+  src: url('FTPolar-Regular.ttf');
+}
+
 :root {
   --color-primary: #0030b9;
   --color-tertiary: #188aec;
@@ -25,6 +45,15 @@ a {
 
 #main {
   min-height: 80vh;
+}
+
+h1, .h1,
+h2, .h2,
+h3, .h3,
+h4, .h4,
+h5, .h5,
+h6, .h6 {
+  font-family: 'PPAgrandir-Regular', sans-serif;
 }
 
 trix-editor,

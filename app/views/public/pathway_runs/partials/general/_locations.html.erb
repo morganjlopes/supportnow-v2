@@ -1,11 +1,12 @@
 <div class='w-md mx-auto mt-5'>
+  <h1 class='mb-0 py-4 text-center'>Choose your location</h1>
+
   <div class='card mb-4'>
-    <div class='card-header'>
-      <h1>Choose a State</h1>
-    </div>
+    <%= render 'public/pathway_runs/partials/progress_bar', completion_percentage: @active_pathway_step_progress.pathway_step.progress_percentage %>
+
     <div class='card-body'>
-      <div class='field'>
-        <%= f.association :locations, input_html: { class: 'form-control choicesSelect' } %>
+      <div class='field field-float'>
+        <%= f.association :locations, collection: Location.all, input_html: { class: 'form-control choicesSelect' } %>
       </div>
     </div>
 
@@ -15,6 +16,8 @@
   </div>
 
   <% unless @pathway_run.current_pathway_step_progress.pathway_step.is_required %>
-    <%= link_to 'Skip', '', class: 'btn btn-outline-primary btn-lg' %>
+    <div class='text-center'>
+      <%= link_to 'Skip It', '', class: 'btn px-4' %>
+    </div>
   <% end %>
 </div>
