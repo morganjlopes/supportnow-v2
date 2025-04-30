@@ -44,7 +44,7 @@ gem 'friendly_id', '~> 5.5.0'
 gem 'rails-settings-cached'
 gem 'jquery-rails'
 gem 'dartsass-rails'
-gem 'bootstrap', '~> 5.3.3'
+gem 'bootstrap', '~> 5.3.5'
 gem 'pagy', '~> 6.0'
 gem "breadcrumbs_on_rails"
 gem "audited"
