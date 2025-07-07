@@ -45,7 +45,7 @@ gem 'rails-settings-cached'
 gem 'jquery-rails'
 gem 'dartsass-rails'
 gem 'bootstrap', '~> 5.3.3'
-gem 'pagy', '~> 6.0'
+gem 'pagy', '~> 9.3'
 gem "breadcrumbs_on_rails"
 gem "audited"
 gem 'devise'
